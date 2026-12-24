@@ -1,0 +1,28 @@
+DATA_BLOCK "DB_Timers_XY"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   STRUCT
+      TON_Estacion {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+      TON_PausaCiclo {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+      TON_Watchdog {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+      Prev_E9 : Bool;
+   END_STRUCT;
+BEGIN
+END_DATA_BLOCK
+
+FUNCTION "FC1_Timers_GEMMA" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+BEGIN
+    // Temporizadores IEC: 1.0s saca piston, 0.8s mete piston (reutiliza TON_Watchdog), 1.5s pausa entre ciclos
+    "DB_Timers_XY".TON_Estacion(IN := "M_T_EST_IN", PT := T#1000MS, Q => "M_T_EST_DN");
+    "DB_Timers_XY".TON_PausaCiclo(IN := "M_T_PAUSA_IN", PT := T#1500MS, Q => "M_T_PAUSA_DN");
+    "DB_Timers_XY".TON_Watchdog(IN := "M_T_WD_IN", PT := T#800MS, Q => "M_T_WD_DN");
+
+    // Contador de ciclos completados (flanco positivo de E9_EVAL_CICLO)
+    IF "E9_EVAL_CICLO" AND NOT "DB_Timers_XY".Prev_E9 THEN
+        "MW_CONT_CICLOS" := "MW_CONT_CICLOS" + 1;
+    END_IF;
+    "DB_Timers_XY".Prev_E9 := "E9_EVAL_CICLO";
+END_FUNCTION

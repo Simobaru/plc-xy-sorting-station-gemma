@@ -1,0 +1,2910 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V21"/>
+  <SW.Blocks.FC ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <HeaderAuthor>Simon Barrera Ruiz</HeaderAuthor>
+      <HeaderFamily>BaruCourier_GEMMA</HeaderFamily>
+      <HeaderName>FC4_Salidas_Y_Manual</HeaderName>
+      <HeaderVersion>1.0</HeaderVersion>
+      <Interface>
+        <Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+          <Section Name="Input"/>
+          <Section Name="Output"/>
+          <Section Name="InOut"/>
+          <Section Name="Temp"/>
+          <Section Name="Constant"/>
+          <Section Name="Return">
+            <Member Name="Ret_Val" Datatype="Void" Accessibility="Public"/>
+          </Section>
+        </Sections>
+      </Interface>
+      <IsIECCheckEnabled>false</IsIECCheckEnabled>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <Name>FC4_Salidas_Y_Manual</Name>
+      <Namespace/>
+      <Number>4</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+      <SetENOAutomatically>false</SetENOAutomatically>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text>Selector Manual F4, Enclavamientos y Asignacion de Salidas Q0.0..Q1.1</Text>
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <SW.Blocks.CompileUnit ID="3" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_F4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_FP_Rearme"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="30"/>
+                <Access Scope="GlobalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="34"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                </Wire>
+                <Wire UId="32">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="35">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="34" Name="operand"/>
+                </Wire>
+                <Wire UId="36">
+                  <NameCon UId="30" Name="out"/>
+                  <NameCon UId="34" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="4" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="5" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>En F4, cada pulsacion de S_REARME rota al siguiente actuador (1..7).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="6" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="7" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 1: Pulso selector de actuador en Modo Manual F4 (S_REARME)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="8" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_Man_Idx7"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="SCoil" UId="30"/>
+                <Access Scope="GlobalVariable" UId="32">
+                  <Symbol>
+                    <Component Name="M_Man_Idx7"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="33"/>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="36"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="32"/>
+                  <NameCon UId="33" Name="operand"/>
+                </Wire>
+                <Wire UId="37">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="36" Name="operand"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                  <NameCon UId="33" Name="in"/>
+                  <NameCon UId="36" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="9" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="10" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="11" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="12" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 2: Anillo Manual F4 (Actuador 7 -&gt; 1 (X+))</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="13" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_Man_Idx6"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx7"/>
+                  </Symbol>
+                </Access>
+                <Part Name="SCoil" UId="30"/>
+                <Access Scope="GlobalVariable" UId="32">
+                  <Symbol>
+                    <Component Name="M_Man_Idx6"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="33"/>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="36"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="32"/>
+                  <NameCon UId="33" Name="operand"/>
+                </Wire>
+                <Wire UId="37">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="36" Name="operand"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                  <NameCon UId="33" Name="in"/>
+                  <NameCon UId="36" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="14" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="15" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="16" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="17" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 3: Anillo Manual F4 (Actuador 6 -&gt; 7 (Induccion))</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="18" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_Man_Idx5"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx6"/>
+                  </Symbol>
+                </Access>
+                <Part Name="SCoil" UId="30"/>
+                <Access Scope="GlobalVariable" UId="32">
+                  <Symbol>
+                    <Component Name="M_Man_Idx5"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="33"/>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="36"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="32"/>
+                  <NameCon UId="33" Name="operand"/>
+                </Wire>
+                <Wire UId="37">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="36" Name="operand"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                  <NameCon UId="33" Name="in"/>
+                  <NameCon UId="36" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="19" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="20" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="21" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="22" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 4: Anillo Manual F4 (Actuador 5 -&gt; 6 (Pinza))</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="23" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_Man_Idx4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx5"/>
+                  </Symbol>
+                </Access>
+                <Part Name="SCoil" UId="30"/>
+                <Access Scope="GlobalVariable" UId="32">
+                  <Symbol>
+                    <Component Name="M_Man_Idx4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="33"/>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="36"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="32"/>
+                  <NameCon UId="33" Name="operand"/>
+                </Wire>
+                <Wire UId="37">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="36" Name="operand"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                  <NameCon UId="33" Name="in"/>
+                  <NameCon UId="36" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="24" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="25" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="26" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="27" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 5: Anillo Manual F4 (Actuador 4 -&gt; 5 (Cilindro Z))</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="28" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_Man_Idx3"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="SCoil" UId="30"/>
+                <Access Scope="GlobalVariable" UId="32">
+                  <Symbol>
+                    <Component Name="M_Man_Idx3"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="33"/>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="36"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="32"/>
+                  <NameCon UId="33" Name="operand"/>
+                </Wire>
+                <Wire UId="37">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="36" Name="operand"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                  <NameCon UId="33" Name="in"/>
+                  <NameCon UId="36" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="29" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="30" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="31" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="32" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 6: Anillo Manual F4 (Actuador 3 -&gt; 4 (Y-))</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="33" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_Man_Idx2"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx3"/>
+                  </Symbol>
+                </Access>
+                <Part Name="SCoil" UId="30"/>
+                <Access Scope="GlobalVariable" UId="32">
+                  <Symbol>
+                    <Component Name="M_Man_Idx2"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="33"/>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="36"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="32"/>
+                  <NameCon UId="33" Name="operand"/>
+                </Wire>
+                <Wire UId="37">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="36" Name="operand"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                  <NameCon UId="33" Name="in"/>
+                  <NameCon UId="36" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="34" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="35" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="36" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="37" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 7: Anillo Manual F4 (Actuador 2 -&gt; 3 (Y+))</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="38" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_Man_Idx1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx2"/>
+                  </Symbol>
+                </Access>
+                <Part Name="SCoil" UId="30"/>
+                <Access Scope="GlobalVariable" UId="32">
+                  <Symbol>
+                    <Component Name="M_Man_Idx1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="33"/>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="M_Man_Step"/>
+                  </Symbol>
+                </Access>
+                <Part Name="RCoil" UId="36"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="32"/>
+                  <NameCon UId="33" Name="operand"/>
+                </Wire>
+                <Wire UId="37">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="36" Name="operand"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                  <NameCon UId="33" Name="in"/>
+                  <NameCon UId="36" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="39" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="40" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="41" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="42" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 8: Anillo Manual F4 (Actuador 1 -&gt; 2 (X-))</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="43" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_F4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="30"/>
+                <Access Scope="GlobalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="S_MARCHA"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="34"/>
+                <Access Scope="GlobalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_XPos"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="38"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                </Wire>
+                <Wire UId="32">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="30" Name="out"/>
+                  <NameCon UId="34" Name="in"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="34" Name="operand"/>
+                </Wire>
+                <Wire UId="39">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="38" Name="operand"/>
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="34" Name="out"/>
+                  <NameCon UId="38" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="44" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="45" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="46" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="47" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 9: Habilitacion comando manual JOG X+</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="48" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_F4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx2"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="30"/>
+                <Access Scope="GlobalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="S_MARCHA"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="34"/>
+                <Access Scope="GlobalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_XNeg"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="38"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                </Wire>
+                <Wire UId="32">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="30" Name="out"/>
+                  <NameCon UId="34" Name="in"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="34" Name="operand"/>
+                </Wire>
+                <Wire UId="39">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="38" Name="operand"/>
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="34" Name="out"/>
+                  <NameCon UId="38" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="49" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="50" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="51" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="52" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 10: Habilitacion comando manual JOG X-</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="53" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_F4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx3"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="30"/>
+                <Access Scope="GlobalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="S_MARCHA"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="34"/>
+                <Access Scope="GlobalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_YPos"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="38"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                </Wire>
+                <Wire UId="32">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="30" Name="out"/>
+                  <NameCon UId="34" Name="in"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="34" Name="operand"/>
+                </Wire>
+                <Wire UId="39">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="38" Name="operand"/>
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="34" Name="out"/>
+                  <NameCon UId="38" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="54" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="55" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="56" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="57" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 11: Habilitacion comando manual JOG Y+</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="58" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_F4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="30"/>
+                <Access Scope="GlobalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="S_MARCHA"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="34"/>
+                <Access Scope="GlobalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_YNeg"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="38"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                </Wire>
+                <Wire UId="32">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="30" Name="out"/>
+                  <NameCon UId="34" Name="in"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="34" Name="operand"/>
+                </Wire>
+                <Wire UId="39">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="38" Name="operand"/>
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="34" Name="out"/>
+                  <NameCon UId="38" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="59" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="60" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="61" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="62" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 12: Habilitacion comando manual JOG Y-</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="63" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_F4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx5"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="30"/>
+                <Access Scope="GlobalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="S_MARCHA"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="34"/>
+                <Access Scope="GlobalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_Z"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="38"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                </Wire>
+                <Wire UId="32">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="30" Name="out"/>
+                  <NameCon UId="34" Name="in"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="34" Name="operand"/>
+                </Wire>
+                <Wire UId="39">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="38" Name="operand"/>
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="34" Name="out"/>
+                  <NameCon UId="38" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="64" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="65" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="66" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="67" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 13: Habilitacion comando manual JOG Cilindro Z</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="68" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_F4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx6"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="30"/>
+                <Access Scope="GlobalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="S_MARCHA"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="34"/>
+                <Access Scope="GlobalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_Grip"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="38"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                </Wire>
+                <Wire UId="32">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="30" Name="out"/>
+                  <NameCon UId="34" Name="in"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="34" Name="operand"/>
+                </Wire>
+                <Wire UId="39">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="38" Name="operand"/>
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="34" Name="out"/>
+                  <NameCon UId="38" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="69" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="70" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="71" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="72" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 14: Habilitacion comando manual JOG Pinza/Ventosa</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="73" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="22"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_F4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="29">
+                  <Symbol>
+                    <Component Name="M_Man_Idx7"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="30"/>
+                <Access Scope="GlobalVariable" UId="33">
+                  <Symbol>
+                    <Component Name="S_MARCHA"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="34"/>
+                <Access Scope="GlobalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_Ind"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="38"/>
+              </Parts>
+              <Wires>
+                <Wire UId="23">
+                  <Powerrail/>
+                  <NameCon UId="22" Name="in"/>
+                </Wire>
+                <Wire UId="24">
+                  <IdentCon UId="21"/>
+                  <NameCon UId="22" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <NameCon UId="22" Name="out"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="28">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="30" Name="in"/>
+                </Wire>
+                <Wire UId="32">
+                  <IdentCon UId="29"/>
+                  <NameCon UId="30" Name="operand"/>
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="30" Name="out"/>
+                  <NameCon UId="34" Name="in"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="33"/>
+                  <NameCon UId="34" Name="operand"/>
+                </Wire>
+                <Wire UId="39">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="38" Name="operand"/>
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="34" Name="out"/>
+                  <NameCon UId="38" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="74" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="75" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="76" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="77" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 15: Habilitacion comando manual JOG Tope Induccion</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="78" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="O" UId="21">
+                  <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+                </Part>
+                <Access Scope="GlobalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="M_E_P4A"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="23"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_XPos"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="31">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="32"/>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="FC_X1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="36">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="GlobalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="KM_X_NEG"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="40">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="GlobalVariable" UId="43">
+                  <Symbol>
+                    <Component Name="KM_X_POS"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="44"/>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <IdentCon UId="22"/>
+                  <NameCon UId="23" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="28">
+                  <Powerrail/>
+                  <NameCon UId="23" Name="in"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="29">
+                  <NameCon UId="23" Name="out"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="30">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="33">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="32" Name="in"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="31"/>
+                  <NameCon UId="32" Name="operand"/>
+                </Wire>
+                <Wire UId="37">
+                  <NameCon UId="32" Name="out"/>
+                  <NameCon UId="36" Name="in"/>
+                </Wire>
+                <Wire UId="38">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="36" Name="operand"/>
+                </Wire>
+                <Wire UId="41">
+                  <NameCon UId="36" Name="out"/>
+                  <NameCon UId="40" Name="in"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="40" Name="operand"/>
+                </Wire>
+                <Wire UId="45">
+                  <IdentCon UId="43"/>
+                  <NameCon UId="44" Name="operand"/>
+                </Wire>
+                <Wire UId="46">
+                  <NameCon UId="40" Name="out"/>
+                  <NameCon UId="44" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="79" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="80" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Activa X+ en P4A o Manual F4, protegida por FC_X1 y enclavamiento contra KM_X_NEG.</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="81" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="82" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 16: Salida %Q0.0 KM_X_POS (Motor Eje X Avance X+)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="83" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="O" UId="21">
+                  <TemplateValue Name="Card" Type="Cardinality">3</TemplateValue>
+                </Part>
+                <Access Scope="GlobalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="M_E_P7"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="23"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_A6"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="28">
+                  <Symbol>
+                    <Component Name="FC_Z1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="29">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="GlobalVariable" UId="32">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_XNeg"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="33"/>
+                <Access Scope="GlobalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="40"/>
+                <Access Scope="GlobalVariable" UId="43">
+                  <Symbol>
+                    <Component Name="FC_X0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="44">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="GlobalVariable" UId="47">
+                  <Symbol>
+                    <Component Name="KM_X_POS"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="48">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="GlobalVariable" UId="51">
+                  <Symbol>
+                    <Component Name="KM_X_NEG"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="52"/>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <IdentCon UId="22"/>
+                  <NameCon UId="23" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="30">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="29" Name="in"/>
+                </Wire>
+                <Wire UId="31">
+                  <IdentCon UId="28"/>
+                  <NameCon UId="29" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="32"/>
+                  <NameCon UId="33" Name="operand"/>
+                </Wire>
+                <Wire UId="35">
+                  <Powerrail/>
+                  <NameCon UId="23" Name="in"/>
+                  <NameCon UId="26" Name="in"/>
+                  <NameCon UId="33" Name="in"/>
+                </Wire>
+                <Wire UId="36">
+                  <NameCon UId="23" Name="out"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="37">
+                  <NameCon UId="29" Name="out"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="33" Name="out"/>
+                  <NameCon UId="21" Name="in3"/>
+                </Wire>
+                <Wire UId="41">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="40" Name="in"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="40" Name="operand"/>
+                </Wire>
+                <Wire UId="45">
+                  <NameCon UId="40" Name="out"/>
+                  <NameCon UId="44" Name="in"/>
+                </Wire>
+                <Wire UId="46">
+                  <IdentCon UId="43"/>
+                  <NameCon UId="44" Name="operand"/>
+                </Wire>
+                <Wire UId="49">
+                  <NameCon UId="44" Name="out"/>
+                  <NameCon UId="48" Name="in"/>
+                </Wire>
+                <Wire UId="50">
+                  <IdentCon UId="47"/>
+                  <NameCon UId="48" Name="operand"/>
+                </Wire>
+                <Wire UId="53">
+                  <IdentCon UId="51"/>
+                  <NameCon UId="52" Name="operand"/>
+                </Wire>
+                <Wire UId="54">
+                  <NameCon UId="48" Name="out"/>
+                  <NameCon UId="52" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="84" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="85" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Activa X- en P7, Homing A6 (con Z arriba) o Manual F4, protegida por FC_X0.</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="86" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="87" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 17: Salida %Q0.1 KM_X_NEG (Motor Eje X Retorno X-)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="88" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="O" UId="21">
+                  <TemplateValue Name="Card" Type="Cardinality">3</TemplateValue>
+                </Part>
+                <Access Scope="GlobalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="M_E_P4A"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="23"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_P4B"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="28">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_YPos"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="29"/>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="36"/>
+                <Access Scope="GlobalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="FC_Y1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="40">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="GlobalVariable" UId="43">
+                  <Symbol>
+                    <Component Name="KM_Y_NEG"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="44">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="GlobalVariable" UId="47">
+                  <Symbol>
+                    <Component Name="KM_Y_POS"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="48"/>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <IdentCon UId="22"/>
+                  <NameCon UId="23" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="28"/>
+                  <NameCon UId="29" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <Powerrail/>
+                  <NameCon UId="23" Name="in"/>
+                  <NameCon UId="26" Name="in"/>
+                  <NameCon UId="29" Name="in"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="23" Name="out"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="33">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="34">
+                  <NameCon UId="29" Name="out"/>
+                  <NameCon UId="21" Name="in3"/>
+                </Wire>
+                <Wire UId="37">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="36" Name="in"/>
+                </Wire>
+                <Wire UId="38">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="36" Name="operand"/>
+                </Wire>
+                <Wire UId="41">
+                  <NameCon UId="36" Name="out"/>
+                  <NameCon UId="40" Name="in"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="40" Name="operand"/>
+                </Wire>
+                <Wire UId="45">
+                  <NameCon UId="40" Name="out"/>
+                  <NameCon UId="44" Name="in"/>
+                </Wire>
+                <Wire UId="46">
+                  <IdentCon UId="43"/>
+                  <NameCon UId="44" Name="operand"/>
+                </Wire>
+                <Wire UId="49">
+                  <IdentCon UId="47"/>
+                  <NameCon UId="48" Name="operand"/>
+                </Wire>
+                <Wire UId="50">
+                  <NameCon UId="44" Name="out"/>
+                  <NameCon UId="48" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="89" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="90" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Activa Y+ en P4A, P4B o Manual F4, protegida por FC_Y1 y enclavamiento contra KM_Y_NEG.</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="91" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="92" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 18: Salida %Q0.2 KM_Y_POS (Motor Eje Y Avance Y+)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="93" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="O" UId="21">
+                  <TemplateValue Name="Card" Type="Cardinality">3</TemplateValue>
+                </Part>
+                <Access Scope="GlobalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="M_E_P7"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="23"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_A6"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="28">
+                  <Symbol>
+                    <Component Name="FC_Z1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="29">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="GlobalVariable" UId="32">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_YNeg"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="33"/>
+                <Access Scope="GlobalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="40"/>
+                <Access Scope="GlobalVariable" UId="43">
+                  <Symbol>
+                    <Component Name="FC_Y0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="44">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="GlobalVariable" UId="47">
+                  <Symbol>
+                    <Component Name="KM_Y_POS"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="48">
+                  <Negated Name="operand"/>
+                </Part>
+                <Access Scope="GlobalVariable" UId="51">
+                  <Symbol>
+                    <Component Name="KM_Y_NEG"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="52"/>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <IdentCon UId="22"/>
+                  <NameCon UId="23" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="30">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="29" Name="in"/>
+                </Wire>
+                <Wire UId="31">
+                  <IdentCon UId="28"/>
+                  <NameCon UId="29" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <IdentCon UId="32"/>
+                  <NameCon UId="33" Name="operand"/>
+                </Wire>
+                <Wire UId="35">
+                  <Powerrail/>
+                  <NameCon UId="23" Name="in"/>
+                  <NameCon UId="26" Name="in"/>
+                  <NameCon UId="33" Name="in"/>
+                </Wire>
+                <Wire UId="36">
+                  <NameCon UId="23" Name="out"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="37">
+                  <NameCon UId="29" Name="out"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="33" Name="out"/>
+                  <NameCon UId="21" Name="in3"/>
+                </Wire>
+                <Wire UId="41">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="40" Name="in"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="40" Name="operand"/>
+                </Wire>
+                <Wire UId="45">
+                  <NameCon UId="40" Name="out"/>
+                  <NameCon UId="44" Name="in"/>
+                </Wire>
+                <Wire UId="46">
+                  <IdentCon UId="43"/>
+                  <NameCon UId="44" Name="operand"/>
+                </Wire>
+                <Wire UId="49">
+                  <NameCon UId="44" Name="out"/>
+                  <NameCon UId="48" Name="in"/>
+                </Wire>
+                <Wire UId="50">
+                  <IdentCon UId="47"/>
+                  <NameCon UId="48" Name="operand"/>
+                </Wire>
+                <Wire UId="53">
+                  <IdentCon UId="51"/>
+                  <NameCon UId="52" Name="operand"/>
+                </Wire>
+                <Wire UId="54">
+                  <NameCon UId="48" Name="out"/>
+                  <NameCon UId="52" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="94" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="95" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Activa Y- en P7, Homing A6 (con Z arriba) o Manual F4, protegida por FC_Y0.</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="96" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="97" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 19: Salida %Q0.3 KM_Y_NEG (Motor Eje Y Retorno Y-)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="98" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="O" UId="21">
+                  <TemplateValue Name="Card" Type="Cardinality">4</TemplateValue>
+                </Part>
+                <Access Scope="GlobalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="M_E_P2"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="23"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_P3"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="28">
+                  <Symbol>
+                    <Component Name="M_E_P5"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="29"/>
+                <Access Scope="GlobalVariable" UId="31">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_Z"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="32"/>
+                <Access Scope="GlobalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="40"/>
+                <Access Scope="GlobalVariable" UId="43">
+                  <Symbol>
+                    <Component Name="EV_Z"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="44"/>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <IdentCon UId="22"/>
+                  <NameCon UId="23" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="28"/>
+                  <NameCon UId="29" Name="operand"/>
+                </Wire>
+                <Wire UId="33">
+                  <IdentCon UId="31"/>
+                  <NameCon UId="32" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <Powerrail/>
+                  <NameCon UId="23" Name="in"/>
+                  <NameCon UId="26" Name="in"/>
+                  <NameCon UId="29" Name="in"/>
+                  <NameCon UId="32" Name="in"/>
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="23" Name="out"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="36">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="37">
+                  <NameCon UId="29" Name="out"/>
+                  <NameCon UId="21" Name="in3"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="32" Name="out"/>
+                  <NameCon UId="21" Name="in4"/>
+                </Wire>
+                <Wire UId="41">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="40" Name="in"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="40" Name="operand"/>
+                </Wire>
+                <Wire UId="45">
+                  <IdentCon UId="43"/>
+                  <NameCon UId="44" Name="operand"/>
+                </Wire>
+                <Wire UId="46">
+                  <NameCon UId="40" Name="out"/>
+                  <NameCon UId="44" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="99" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="100" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Interactua 2 veces por ciclo: toma en induccion (P2-P3) y deposito en estiba (P5).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="101" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="102" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 20: Salida %Q0.4 EV_Z (Cilindro Neumatico Z - Descenso Cabezal)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="103" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="O" UId="21">
+                  <TemplateValue Name="Card" Type="Cardinality">6</TemplateValue>
+                </Part>
+                <Access Scope="GlobalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="M_E_P3"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="23"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_P3B"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="28">
+                  <Symbol>
+                    <Component Name="M_E_P4A"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="29"/>
+                <Access Scope="GlobalVariable" UId="31">
+                  <Symbol>
+                    <Component Name="M_E_P4B"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="32"/>
+                <Access Scope="GlobalVariable" UId="34">
+                  <Symbol>
+                    <Component Name="M_E_P5"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="35"/>
+                <Access Scope="GlobalVariable" UId="37">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_Grip"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="38"/>
+                <Access Scope="GlobalVariable" UId="47">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="48"/>
+                <Access Scope="GlobalVariable" UId="51">
+                  <Symbol>
+                    <Component Name="EV_GRIP"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="52"/>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <IdentCon UId="22"/>
+                  <NameCon UId="23" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="28"/>
+                  <NameCon UId="29" Name="operand"/>
+                </Wire>
+                <Wire UId="33">
+                  <IdentCon UId="31"/>
+                  <NameCon UId="32" Name="operand"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="34"/>
+                  <NameCon UId="35" Name="operand"/>
+                </Wire>
+                <Wire UId="39">
+                  <IdentCon UId="37"/>
+                  <NameCon UId="38" Name="operand"/>
+                </Wire>
+                <Wire UId="40">
+                  <Powerrail/>
+                  <NameCon UId="23" Name="in"/>
+                  <NameCon UId="26" Name="in"/>
+                  <NameCon UId="29" Name="in"/>
+                  <NameCon UId="32" Name="in"/>
+                  <NameCon UId="35" Name="in"/>
+                  <NameCon UId="38" Name="in"/>
+                </Wire>
+                <Wire UId="41">
+                  <NameCon UId="23" Name="out"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="42">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="43">
+                  <NameCon UId="29" Name="out"/>
+                  <NameCon UId="21" Name="in3"/>
+                </Wire>
+                <Wire UId="44">
+                  <NameCon UId="32" Name="out"/>
+                  <NameCon UId="21" Name="in4"/>
+                </Wire>
+                <Wire UId="45">
+                  <NameCon UId="35" Name="out"/>
+                  <NameCon UId="21" Name="in5"/>
+                </Wire>
+                <Wire UId="46">
+                  <NameCon UId="38" Name="out"/>
+                  <NameCon UId="21" Name="in6"/>
+                </Wire>
+                <Wire UId="49">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="48" Name="in"/>
+                </Wire>
+                <Wire UId="50">
+                  <IdentCon UId="47"/>
+                  <NameCon UId="48" Name="operand"/>
+                </Wire>
+                <Wire UId="53">
+                  <IdentCon UId="51"/>
+                  <NameCon UId="52" Name="operand"/>
+                </Wire>
+                <Wire UId="54">
+                  <NameCon UId="48" Name="out"/>
+                  <NameCon UId="52" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="104" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="105" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Mantiene sujecion firme durante toma, ascenso, traslado XY y descenso en destino.</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="106" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="107" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 21: Salida %Q0.5 EV_GRIP (Pinza / Ventosa de Sujecion de Bolsa)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="108" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="O" UId="21">
+                  <TemplateValue Name="Card" Type="Cardinality">4</TemplateValue>
+                </Part>
+                <Access Scope="GlobalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="M_E_P1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="23"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_P2"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="28">
+                  <Symbol>
+                    <Component Name="M_E_P3"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="29"/>
+                <Access Scope="GlobalVariable" UId="31">
+                  <Symbol>
+                    <Component Name="M_Man_Jog_Ind"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="32"/>
+                <Access Scope="GlobalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="40"/>
+                <Access Scope="GlobalVariable" UId="43">
+                  <Symbol>
+                    <Component Name="EV_IND"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="44"/>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <IdentCon UId="22"/>
+                  <NameCon UId="23" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="28"/>
+                  <NameCon UId="29" Name="operand"/>
+                </Wire>
+                <Wire UId="33">
+                  <IdentCon UId="31"/>
+                  <NameCon UId="32" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <Powerrail/>
+                  <NameCon UId="23" Name="in"/>
+                  <NameCon UId="26" Name="in"/>
+                  <NameCon UId="29" Name="in"/>
+                  <NameCon UId="32" Name="in"/>
+                </Wire>
+                <Wire UId="35">
+                  <NameCon UId="23" Name="out"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="36">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="37">
+                  <NameCon UId="29" Name="out"/>
+                  <NameCon UId="21" Name="in3"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="32" Name="out"/>
+                  <NameCon UId="21" Name="in4"/>
+                </Wire>
+                <Wire UId="41">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="40" Name="in"/>
+                </Wire>
+                <Wire UId="42">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="40" Name="operand"/>
+                </Wire>
+                <Wire UId="45">
+                  <IdentCon UId="43"/>
+                  <NameCon UId="44" Name="operand"/>
+                </Wire>
+                <Wire UId="46">
+                  <NameCon UId="40" Name="out"/>
+                  <NameCon UId="44" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="109" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="110" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Retiene y posiciona la bolsa durante lectura QR y toma (P1..P3).</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="111" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="112" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 22: Salida %Q0.6 EV_IND (Cilindro Tope / Singulador de Induccion)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="113" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="O" UId="21">
+                  <TemplateValue Name="Card" Type="Cardinality">3</TemplateValue>
+                </Part>
+                <Access Scope="GlobalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="M_E_A1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="23"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_F1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="28">
+                  <Symbol>
+                    <Component Name="M_E_A2"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="29"/>
+                <Access Scope="GlobalVariable" UId="35">
+                  <Symbol>
+                    <Component Name="M_E_SEG0"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="36"/>
+                <Access Scope="GlobalVariable" UId="39">
+                  <Symbol>
+                    <Component Name="H_VERDE"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="40"/>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <IdentCon UId="22"/>
+                  <NameCon UId="23" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="28"/>
+                  <NameCon UId="29" Name="operand"/>
+                </Wire>
+                <Wire UId="31">
+                  <Powerrail/>
+                  <NameCon UId="23" Name="in"/>
+                  <NameCon UId="26" Name="in"/>
+                  <NameCon UId="29" Name="in"/>
+                </Wire>
+                <Wire UId="32">
+                  <NameCon UId="23" Name="out"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="33">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="34">
+                  <NameCon UId="29" Name="out"/>
+                  <NameCon UId="21" Name="in3"/>
+                </Wire>
+                <Wire UId="37">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="36" Name="in"/>
+                </Wire>
+                <Wire UId="38">
+                  <IdentCon UId="35"/>
+                  <NameCon UId="36" Name="operand"/>
+                </Wire>
+                <Wire UId="41">
+                  <IdentCon UId="39"/>
+                  <NameCon UId="40" Name="operand"/>
+                </Wire>
+                <Wire UId="42">
+                  <NameCon UId="36" Name="out"/>
+                  <NameCon UId="40" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="114" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="115" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="116" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="117" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 23: Salida %Q0.7 H_VERDE (Piloto Verde - Sistema Listo / Produccion)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="118" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="O" UId="21">
+                  <TemplateValue Name="Card" Type="Cardinality">2</TemplateValue>
+                </Part>
+                <Access Scope="GlobalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="M_E_D1"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="23"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_D2"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="31">
+                  <Symbol>
+                    <Component Name="H_ROJO"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="32"/>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <IdentCon UId="22"/>
+                  <NameCon UId="23" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="28">
+                  <Powerrail/>
+                  <NameCon UId="23" Name="in"/>
+                  <NameCon UId="26" Name="in"/>
+                </Wire>
+                <Wire UId="29">
+                  <NameCon UId="23" Name="out"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="30">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="33">
+                  <IdentCon UId="31"/>
+                  <NameCon UId="32" Name="operand"/>
+                </Wire>
+                <Wire UId="34">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="32" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="119" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="120" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="121" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="122" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 24: Salida %Q1.0 H_ROJO (Piloto Rojo - Parada Emergencia D1 / Falla D2)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="123" CompositionName="CompileUnits">
+        <AttributeList>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Part Name="O" UId="21">
+                  <TemplateValue Name="Card" Type="Cardinality">5</TemplateValue>
+                </Part>
+                <Access Scope="GlobalVariable" UId="22">
+                  <Symbol>
+                    <Component Name="M_E_F4"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="23"/>
+                <Access Scope="GlobalVariable" UId="25">
+                  <Symbol>
+                    <Component Name="M_E_F5"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="26"/>
+                <Access Scope="GlobalVariable" UId="28">
+                  <Symbol>
+                    <Component Name="M_E_A6"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="29"/>
+                <Access Scope="GlobalVariable" UId="31">
+                  <Symbol>
+                    <Component Name="M_E_D2"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="32"/>
+                <Access Scope="GlobalVariable" UId="34">
+                  <Symbol>
+                    <Component Name="M_E_P4B"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="35"/>
+                <Access Scope="GlobalVariable" UId="43">
+                  <Symbol>
+                    <Component Name="H_AMBAR"/>
+                  </Symbol>
+                </Access>
+                <Part Name="Coil" UId="44"/>
+              </Parts>
+              <Wires>
+                <Wire UId="24">
+                  <IdentCon UId="22"/>
+                  <NameCon UId="23" Name="operand"/>
+                </Wire>
+                <Wire UId="27">
+                  <IdentCon UId="25"/>
+                  <NameCon UId="26" Name="operand"/>
+                </Wire>
+                <Wire UId="30">
+                  <IdentCon UId="28"/>
+                  <NameCon UId="29" Name="operand"/>
+                </Wire>
+                <Wire UId="33">
+                  <IdentCon UId="31"/>
+                  <NameCon UId="32" Name="operand"/>
+                </Wire>
+                <Wire UId="36">
+                  <IdentCon UId="34"/>
+                  <NameCon UId="35" Name="operand"/>
+                </Wire>
+                <Wire UId="37">
+                  <Powerrail/>
+                  <NameCon UId="23" Name="in"/>
+                  <NameCon UId="26" Name="in"/>
+                  <NameCon UId="29" Name="in"/>
+                  <NameCon UId="32" Name="in"/>
+                  <NameCon UId="35" Name="in"/>
+                </Wire>
+                <Wire UId="38">
+                  <NameCon UId="23" Name="out"/>
+                  <NameCon UId="21" Name="in1"/>
+                </Wire>
+                <Wire UId="39">
+                  <NameCon UId="26" Name="out"/>
+                  <NameCon UId="21" Name="in2"/>
+                </Wire>
+                <Wire UId="40">
+                  <NameCon UId="29" Name="out"/>
+                  <NameCon UId="21" Name="in3"/>
+                </Wire>
+                <Wire UId="41">
+                  <NameCon UId="32" Name="out"/>
+                  <NameCon UId="21" Name="in4"/>
+                </Wire>
+                <Wire UId="42">
+                  <NameCon UId="35" Name="out"/>
+                  <NameCon UId="21" Name="in5"/>
+                </Wire>
+                <Wire UId="45">
+                  <IdentCon UId="43"/>
+                  <NameCon UId="44" Name="operand"/>
+                </Wire>
+                <Wire UId="46">
+                  <NameCon UId="21" Name="out"/>
+                  <NameCon UId="44" Name="in"/>
+                </Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+        </AttributeList>
+        <ObjectList>
+          <MultilingualText ID="124" CompositionName="Comment">
+            <ObjectList>
+              <MultilingualTextItem ID="125" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text/>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+          <MultilingualText ID="126" CompositionName="Title">
+            <ObjectList>
+              <MultilingualTextItem ID="127" CompositionName="Items">
+                <AttributeList>
+                  <Culture>en-US</Culture>
+                  <Text>Red 25: Salida %Q1.1 H_AMBAR (Piloto Ambar - F4, F5, A6, Diagnostico D2 o Auditoria)</Text>
+                </AttributeList>
+              </MultilingualTextItem>
+            </ObjectList>
+          </MultilingualText>
+        </ObjectList>
+      </SW.Blocks.CompileUnit>
+    </ObjectList>
+  </SW.Blocks.FC>
+</Document>

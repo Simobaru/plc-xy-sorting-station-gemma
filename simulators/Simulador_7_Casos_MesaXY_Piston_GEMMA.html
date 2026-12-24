@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gemelo Digital PLC S7-1200 | Mesa XY #3 + Pistón V1 + GEMMA (7 Casos)</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --panel: #0f172a;
+    --panel-alt: #111b30;
+    --card: #1b2740;
+    --border: #2c3e5e;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --purple: #a855f7;
+    --orange: #fb923c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 12px; }
+
+  /* Header */
+  header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    background: linear-gradient(135deg, #0f172a 0%, #17233b 100%);
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; margin-bottom: 10px;
+  }
+  header h1 { font-size: 1.08rem; color: #fff; letter-spacing: 0.2px; }
+  header p { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  .hdr-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+    font-weight: 700; font-size: 0.76rem; border: 1px solid var(--border); background: var(--card);
+  }
+  .btn-sm {
+    padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); font-weight: 700; font-size: 0.74rem; cursor: pointer; transition: 0.15s;
+  }
+  .btn-sm:hover { filter: brightness(1.18); }
+  .btn-sm.active { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+
+  /* 7 Cases Bar */
+  .cases-wrap {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 10px;
+  }
+  .cases-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cases-head span { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent); }
+  .cases-bar {
+    display: grid; grid-template-columns: repeat(7, minmax(120px, 1fr)); gap: 6px;
+  }
+  @media (max-width: 1200px) { .cases-bar { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 680px) { .cases-bar { grid-template-columns: repeat(2, 1fr); } }
+  .case-btn {
+    padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--card);
+    color: #cbd5e1; font-size: 0.73rem; font-weight: 700; cursor: pointer; text-align: left;
+    transition: 0.15s; line-height: 1.25;
+  }
+  .case-btn small { display: block; font-size: 0.65rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .case-btn:hover { border-color: var(--accent); filter: brightness(1.15); }
+  .case-btn.active {
+    background: linear-gradient(135deg, #0c4a6e 0%, #1d4ed8 100%);
+    border-color: #7dd3fc; color: #fff; box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+  }
+  .case-btn.active small { color: #dbeafe; }
+
+  /* Guided Live Explainer Banner */
+  .guide-banner {
+    margin-top: 8px; background: #091326; border: 1px solid #1e3a5f; border-left: 4px solid var(--accent);
+    border-radius: 8px; padding: 9px 12px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .guide-main { flex: 1; min-width: 280px; }
+  .guide-title { font-size: 0.84rem; font-weight: 800; color: #e0f2fe; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .guide-desc { font-size: 0.75rem; color: #cbd5e1; margin-bottom: 6px; }
+  .guide-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gstep {
+    font-size: 0.71rem; padding: 4px 8px; border-radius: 6px; border: 1px solid #334155;
+    background: #0f172a; color: #94a3b8; font-weight: 600; transition: 0.2s;
+  }
+  .gstep.done { background: #14532d; border-color: #22c55e; color: #dcfce7; }
+  .gstep.current {
+    background: #0c4a6e; border-color: #38bdf8; color: #fff;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.35);
+  }
+  .guide-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .btn-demo {
+    padding: 8px 13px; border-radius: 8px; border: 1px solid #38bdf8; background: #0369a1;
+    color: #fff; font-weight: 800; font-size: 0.76rem; cursor: pointer; transition: 0.15s;
+  }
+  .btn-demo:hover { filter: brightness(1.15); }
+  .btn-demo.running { background: #991b1b; border-color: #f87171; }
+  .btn-aux {
+    padding: 7px 10px; border-radius: 8px; border: 1px solid #475569; background: #1e293b;
+    color: #e2e8f0; font-weight: 700; font-size: 0.72rem; cursor: pointer;
+  }
+  .btn-aux:hover { border-color: var(--amber); color: #fde68a; }
+
+  /* Main Layout */
+  .grid-main { display: grid; grid-template-columns: 1.32fr 1fr; gap: 10px; align-items: start; }
+  @media (max-width: 1120px) { .grid-main { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .panel h2 {
+    font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent);
+    margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+  }
+
+  /* Canvas */
+  #plantCanvas {
+    width: 100%; height: auto; aspect-ratio: 880 / 460;
+    background: #080f1e; border-radius: 8px; border: 1px solid var(--border); display: block;
+    cursor: grab;
+  }
+  #plantCanvas:active { cursor: grabbing; }
+
+  /* Timers + Metrics */
+  .telemetry-row {
+    display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 8px; margin-top: 9px;
+  }
+  @media (max-width: 720px) { .telemetry-row { grid-template-columns: 1fr 1fr; } }
+  .counter-card {
+    background: #080f1e; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    display: flex; flex-direction: column; justify-content: center; text-align: center;
+  }
+  .counter-card .val { font-size: 1.55rem; font-weight: 900; color: #4ade80; font-family: monospace; line-height: 1.1; }
+  .counter-card .lbl { font-size: 0.67rem; color: var(--muted); margin-top: 3px; }
+  .timer-card {
+    background: #080f1e; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  }
+  .timer-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 700; }
+  .timer-sub { font-size: 0.65rem; color: var(--muted); margin: 2px 0 5px; display: flex; justify-content: space-between; }
+  .tbar-bg { width: 100%; height: 9px; background: #1e293b; border-radius: 999px; overflow: hidden; border: 1px solid #334155; }
+  .tbar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0284c7, #38bdf8); transition: width 0.04s linear; }
+  .tbar-fill.done { background: linear-gradient(90deg, #16a34a, #4ade80); }
+  .tbar-fill.retract { background: linear-gradient(90deg, #d97706, #fbbf24); }
+  .tbar-fill.pause { background: linear-gradient(90deg, #7c3aed, #c084fc); }
+
+  /* Log */
+  .log {
+    margin-top: 9px; background: #030712; border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 10px; height: 94px; overflow-y: auto; font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.72rem; color: #a7f3d0; line-height: 1.4;
+  }
+
+  /* Tablero Negro (BANCO DE NEUMATICA 4) */
+  .tablero-negro {
+    background: linear-gradient(180deg, #141416 0%, #0b0b0d 100%);
+    border: 2px solid #3f3f46; border-radius: 10px; padding: 11px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 16px rgba(0,0,0,0.5);
+  }
+  .tablero-plate {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #27272a; padding-bottom: 6px; margin-bottom: 9px;
+  }
+  .plate-title {
+    font-family: monospace; font-weight: 900; font-size: 0.82rem; letter-spacing: 1px;
+    color: #f4f4f5; background: #27272a; padding: 3px 9px; border-radius: 4px; border: 1px solid #52525b;
+  }
+  .tablero-body { display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: stretch; }
+  @media (max-width: 540px) { .tablero-body { grid-template-columns: 1fr; } }
+
+  /* Torreta Luminosa */
+  .torreta-box {
+    background: #18181b; border: 1px solid #3f3f46; border-radius: 8px; padding: 8px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .torreta-stack {
+    display: flex; flex-direction: column; align-items: center; background: #09090b;
+    padding: 5px; border-radius: 8px; border: 1px solid #3f3f46; gap: 4px;
+  }
+  .tlamp {
+    width: 34px; height: 26px; border-radius: 5px; border: 1px solid #52525b;
+    background: #1f2937; transition: 0.12s; position: relative;
+    display: flex; align-items: center; justify-content: center; font-size: 0.58rem; font-weight: 800; color: rgba(255,255,255,0.35);
+  }
+  .tlamp.green-on { background: #22c55e; color: #052e16; border-color: #bbf7d0; box-shadow: 0 0 18px #22c55e; }
+  .tlamp.red-on { background: #ef4444; color: #450a0a; border-color: #fecaca; box-shadow: 0 0 18px #ef4444; }
+  .tlamp.amber-on { background: #f59e0b; color: #451a03; border-color: #fde68a; box-shadow: 0 0 18px #f59e0b; }
+  .torreta-pole { width: 10px; height: 14px; background: linear-gradient(90deg, #52525b, #a1a1aa, #52525b); border-radius: 2px; }
+
+  /* Switches & Buttons on Tablero */
+  .tablero-controls { display: flex; flex-direction: column; gap: 8px; }
+  .switches-row { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 7px; align-items: center; }
+  @media (max-width: 540px) { .switches-row { grid-template-columns: 1fr 1fr; } }
+
+  .sw-card {
+    background: #18181b; border: 1px solid #3f3f46; border-radius: 8px; padding: 7px 8px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; user-select: none;
+    transition: 0.15s;
+  }
+  .sw-card:hover { border-color: #71717a; }
+  .sw-card.hint-pulse { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.45); }
+  .sw-lbl { font-size: 0.69rem; font-weight: 800; color: #e4e4e7; text-align: center; }
+  .sw-lbl span { display: block; font-size: 0.61rem; color: #a1a1aa; font-family: monospace; }
+  .rocker {
+    width: 54px; height: 24px; border-radius: 999px; background: #27272a; border: 2px solid #52525b;
+    position: relative; transition: 0.18s;
+  }
+  .rocker-knob {
+    width: 18px; height: 18px; border-radius: 50%; background: #cbd5e1; position: absolute;
+    top: 1px; left: 2px; transition: 0.18s; box-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  }
+  .rocker.on { background: #0369a1; border-color: #38bdf8; }
+  .rocker.on .rocker-knob { left: 30px; background: #fff; }
+  .sw-state { font-size: 0.64rem; font-family: monospace; font-weight: 700; color: #94a3b8; }
+  .sw-state.on { color: #38bdf8; }
+
+  .mode-decode-box {
+    background: #09090b; border: 1px solid #3f3f46; border-radius: 8px; padding: 6px 8px; font-size: 0.65rem;
+  }
+  .mode-row { display: flex; justify-content: space-between; padding: 1.5px 4px; border-radius: 4px; color: #71717a; cursor: pointer; }
+  .mode-row:hover { color: #e4e4e7; background: #18181b; }
+  .mode-row.active { color: #fff; background: #1d4ed8; font-weight: 800; }
+
+  .stations-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .station-box {
+    background: #18181b; border: 1px solid #3f3f46; border-radius: 8px; padding: 8px;
+  }
+  .station-title {
+    font-size: 0.68rem; font-weight: 800; color: #d4d4d8; text-transform: uppercase;
+    letter-spacing: 0.4px; margin-bottom: 6px; text-align: center; border-bottom: 1px solid #27272a; padding-bottom: 3px;
+  }
+  .pb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pb-btn {
+    border-radius: 8px; padding: 8px 5px; border: 2px solid #52525b; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; user-select: none;
+    transition: 0.1s; font-family: inherit;
+  }
+  .pb-btn:active, .pb-btn.pressed { transform: translateY(2px); }
+  .pb-btn.hint-pulse { box-shadow: 0 0 0 2px #38bdf8, 0 0 14px rgba(56,189,248,0.65); }
+  .pb-black { background: linear-gradient(180deg, #27272a 0%, #09090b 100%); color: #f4f4f5; border-color: #71717a; }
+  .pb-black.pressed { background: #3f3f46; border-color: #38bdf8; }
+  .pb-red { background: linear-gradient(180deg, #991b1b 0%, #450a0a 100%); color: #fee2e2; border-color: #ef4444; }
+  .pb-red.pressed { background: #dc2626; border-color: #fca5a5; box-shadow: 0 0 12px rgba(239,68,68,0.65); }
+  .pb-cap {
+    width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.28);
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.25), 0 2px 4px rgba(0,0,0,0.6);
+  }
+  .pb-black .pb-cap { background: radial-gradient(circle at 35% 30%, #52525b, #09090b); }
+  .pb-red .pb-cap { background: radial-gradient(circle at 35% 30%, #f87171, #991b1b); }
+  .pb-name { font-size: 0.69rem; font-weight: 800; line-height: 1.15; text-align: center; }
+  .pb-addr { font-size: 0.6rem; font-family: monospace; color: #a1a1aa; text-align: center; }
+  .pb-red .pb-addr { color: #fecaca; }
+
+  /* GEMMA Matrix */
+  .gemma-matrix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 9px; }
+  .gbox {
+    border: 1px solid var(--border); border-radius: 6px; padding: 5px 4px; text-align: center;
+    background: #080f1e; font-size: 0.66rem; color: var(--muted); transition: 0.15s;
+  }
+  .gbox b { display: block; font-size: 0.82rem; color: #cbd5e1; }
+  .gbox.on-a { background: #1e3a8a; border-color: #60a5fa; color: #fff; box-shadow: 0 0 10px rgba(59,130,246,0.35); }
+  .gbox.on-f { background: #14532d; border-color: #4ade80; color: #fff; box-shadow: 0 0 10px rgba(34,197,94,0.35); }
+  .gbox.on-d { background: #7f1d1d; border-color: #f87171; color: #fff; box-shadow: 0 0 12px rgba(239,68,68,0.45); }
+  .gbox.on-a b, .gbox.on-f b, .gbox.on-d b { color: #fff; }
+
+  /* GRAFCET Stages */
+  .grafcet-box {
+    background: #080f1e; border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-bottom: 9px;
+  }
+  .grafcet-group { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 5px; }
+  .grafcet-group:last-child { margin-bottom: 0; }
+  .glbl { font-size: 0.64rem; font-weight: 800; color: var(--muted); min-width: 68px; text-transform: uppercase; }
+  .st {
+    padding: 3px 6px; border-radius: 5px; font-size: 0.67rem; font-weight: 700; font-family: monospace;
+    background: #0f172a; border: 1px solid #334155; color: #64748b; transition: 0.12s;
+  }
+  .st.on { background: #0284c7; border-color: #7dd3fc; color: #fff; box-shadow: 0 0 8px rgba(56,189,248,0.4); }
+  .st.on-piston { background: #c2410c; border-color: #fdba74; color: #fff; box-shadow: 0 0 8px rgba(251,146,60,0.45); }
+  .st.on-a6 { background: #b45309; border-color: #fde68a; color: #fff; }
+  .st.on-d { background: #b91c1c; border-color: #fca5a5; color: #fff; }
+
+  /* PLC S7-1200 Faceplate LEDs */
+  .plc-face {
+    background: #0b1324; border: 1px solid var(--border); border-radius: 8px; padding: 8px;
+  }
+  .plc-top {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;
+  }
+  .cpu-leds { display: flex; gap: 10px; font-size: 0.65rem; font-family: monospace; color: #cbd5e1; }
+  .cpu-led { display: flex; align-items: center; gap: 4px; }
+  .led-sq { width: 8px; height: 8px; border-radius: 2px; background: #334155; display: inline-block; }
+  .led-sq.run { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+  .led-sq.err { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+  .led-sq.maint { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+
+  .led-banks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 7px; }
+  @media (max-width: 600px) { .led-banks { grid-template-columns: repeat(2, 1fr); } }
+  .bank {
+    background: #060b16; border: 1px solid #1e293b; border-radius: 6px; padding: 5px 6px;
+  }
+  .bank-name { font-size: 0.66rem; font-weight: 800; color: var(--accent); font-family: monospace; margin-bottom: 4px; }
+  .bank-dots { display: flex; gap: 3px; justify-content: space-between; }
+  .bit-col { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.57rem; color: #64748b; font-family: monospace; }
+  .plc-led { width: 9px; height: 9px; border-radius: 50%; background: #1e293b; border: 1px solid #334155; }
+  .plc-led.on-di { background: #22c55e; border-color: #bbf7d0; box-shadow: 0 0 6px #22c55e; }
+  .plc-led.on-dq { background: #38bdf8; border-color: #bae6fd; box-shadow: 0 0 6px #38bdf8; }
+  .plc-led.unused { opacity: 0.35; }
+
+  .io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .io-list { background: #060b16; border: 1px solid #1e293b; border-radius: 6px; padding: 6px 8px; font-size: 0.67rem; }
+  .io-row { display: flex; justify-content: space-between; align-items: center; padding: 2px 2px; border-bottom: 1px solid #0f172a; }
+  .io-row:last-child { border-bottom: none; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #334155; display: inline-block; }
+  .dot.on { background: #22c55e; box-shadow: 0 0 5px #22c55e; }
+  .dot.out-on { background: #38bdf8; box-shadow: 0 0 5px #38bdf8; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Gemelo Digital PLC S7-1200 — Mesa XY #3 + Pistón V1 + GEMMA (7 Casos de Prueba)</h1>
+    <p>CPU 1214C AC/DC/Rly (PLC 9 · 172.16.49.185) · Lógica Fiel OB1 (Main.xml) + FC1_Timers_GEMMA.scl + Tablero Negro BANCO DE NEUMÁTICA 4</p>
+  </div>
+  <div class="hdr-badges">
+    <span class="badge" id="hdrRecipe" style="color:#38bdf8;">RECETA: CUADRADO (0)</span>
+    <span class="badge" id="hdrGemma" style="color:#4ade80;">GEMMA: A1</span>
+    <span class="badge" id="hdrStage" style="color:#e2e8f0;">ETAPA: E0_REPOSO</span>
+    <button class="btn-sm active" id="btnSpd1" onclick="setSpeed(1)">1.0x</button>
+    <button class="btn-sm" id="btnSpd2" onclick="setSpeed(1.5)">1.5x</button>
+    <button class="btn-sm" onclick="resetPlant()" style="border-color:#ef4444; color:#fecaca;">↺ Reiniciar</button>
+  </div>
+</header>
+
+<!-- 1-CLICK 7 CASOS BAR + GUIDED LIVE EXPLAINER -->
+<section class="cases-wrap">
+  <div class="cases-head">
+    <span>Protocolo Interactivo: 7 Casos de Prueba (Laboratorio Mesa XY #3 + Neumática)</span>
+    <span style="font-size:0.71rem; color:var(--muted); font-weight:500;">Selecciona un caso para configurar selectores y seguir la guía en vivo, o pulsa "Auto-Demo".</span>
+  </div>
+  <div class="cases-bar">
+    <button class="case-btn active" id="caseBtn1" onclick="selectCase(1)">
+      Caso 1: F1 Cuadrado<small>Auto continuo · 3 esquinas V1</small>
+    </button>
+    <button class="case-btn" id="caseBtn2" onclick="selectCase(2)">
+      Caso 2: F1 Diagonal 45°<small>Negro 2 · X+/Y+ simultáneos</small>
+    </button>
+    <button class="case-btn" id="caseBtn3" onclick="selectCase(3)">
+      Caso 3: A2 Paro Fin Ciclo<small>Botón Rojo 1 NC (%I1.0=0)</small>
+    </button>
+    <button class="case-btn" id="caseBtn4" onclick="selectCase(4)">
+      Caso 4: A2 Ciclo a Ciclo<small>Selector 10 · 1 vuelta y para</small>
+    </button>
+    <button class="case-btn" id="caseBtn5" onclick="selectCase(5)">
+      Caso 5: F5 Etapa a Etapa<small>Selector 01 · Avance por pulso</small>
+    </button>
+    <button class="case-btn" id="caseBtn6" onclick="selectCase(6)">
+      Caso 6: D1/D2 Emerg. + A6<small>Rojo 2 (%I0.6) + Rearme Rojo 1</small>
+    </button>
+    <button class="case-btn" id="caseBtn7" onclick="selectCase(7)">
+      Caso 7: F4 Manual + A6<small>Selector 11 · Pistón V1 → A6</small>
+    </button>
+  </div>
+
+  <div class="guide-banner">
+    <div class="guide-main">
+      <div class="guide-title">
+        <span id="guideTitle">Caso 1: F1 — Automático Continuo (Cuadrado + Pistón en 3 esquinas)</span>
+      </div>
+      <div class="guide-desc" id="guideDesc">
+        Configura selectores en 00 y pulsa Botón Negro 1 (%I0.7) para iniciar ciclo continuo Cuadrado. El pistón actúa en Esquina 1 (Xmax,Ymin), Esquina 2 (Xmax,Ymax) y Esquina 3 (Xmin,Ymax), y NUNCA en Origen (Xmin,Ymin).
+      </div>
+      <div class="guide-steps" id="guideSteps"></div>
+    </div>
+    <div class="guide-actions">
+      <button class="btn-aux" id="btnDisplace" onclick="displaceManualCarriage()" title="Mover carro manualmente fuera de origen (útil para ver retorno A6 en Caso 7)">↔ Desplazar Carro (58%, 64%)</button>
+      <button class="btn-demo" id="btnAutoDemo" onclick="toggleAutoDemo()">⚡ Auto-Demo del Caso</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN 2-COLUMN WORKSPACE -->
+<div class="grid-main">
+  <!-- LEFT: VISUAL PLANT TWIN + TIMERS + LOG -->
+  <div class="panel">
+    <h2>
+      <span>Gemelo Físico 2D: Mesa XY #3 + Cilindro Doble Efecto + Válvula 5/2 Biestable V1</span>
+      <span id="posLabel" style="font-size:0.74rem; color:#cbd5e1; font-family:monospace;">X=0% Y=0% | Pistón=0% (Retraído)</span>
+    </h2>
+    <canvas id="plantCanvas" width="880" height="460"></canvas>
+
+    <div class="telemetry-row">
+      <div class="counter-card">
+        <div class="val" id="mCiclos">0</div>
+        <div class="lbl"><b>MW_CONT_CICLOS</b> (%MW20)<br>Flanco + E9_EVAL_CICLO</div>
+      </div>
+      <div class="timer-card">
+        <div class="timer-top"><span>TON_Estacion (1.0 s)</span><span id="tEstVal">0.00 s</span></div>
+        <div class="timer-sub"><span>Saca Pistón (%Q0.4)</span><span id="tEstBits">IN=0 Q=0</span></div>
+        <div class="tbar-bg"><div class="tbar-fill" id="tEstBar"></div></div>
+      </div>
+      <div class="timer-card">
+        <div class="timer-top"><span>TON_Retract (0.8 s)</span><span id="tRetVal">0.00 s</span></div>
+        <div class="timer-sub"><span>Mete Pistón [TON_Watchdog]</span><span id="tRetBits">IN=0 Q=0</span></div>
+        <div class="tbar-bg"><div class="tbar-fill retract" id="tRetBar"></div></div>
+      </div>
+      <div class="timer-card">
+        <div class="timer-top"><span>TON_PausaCiclo (1.5 s)</span><span id="tPauVal">0.00 s</span></div>
+        <div class="timer-sub"><span>Pausa entre ciclos F1</span><span id="tPauBits">IN=0 Q=0</span></div>
+        <div class="tbar-bg"><div class="tbar-fill pause" id="tPauBar"></div></div>
+      </div>
+    </div>
+
+    <div class="log" id="eventLog"></div>
+  </div>
+
+  <!-- RIGHT: TABLERO NEGRO + GEMMA + GRAFCET + PLC LEDs -->
+  <div class="panel">
+    <h2><span>Tablero Negro (BANCO DE NEUMÁTICA 4) &amp; Torreta Luminosa</span></h2>
+
+    <div class="tablero-negro">
+      <div class="tablero-plate">
+        <span class="plate-title">BANCO DE NEUMATICA 4</span>
+        <span style="font-size:0.68rem; color:#a1a1aa; font-family:monospace;">24 VDC · PLC 9 S7-1200</span>
+      </div>
+
+      <div class="tablero-body">
+        <!-- Torreta Luminosa 3 Colores -->
+        <div class="torreta-box">
+          <div style="font-size:0.62rem; font-weight:800; color:#a1a1aa; text-align:center;">TORRETA</div>
+          <div class="torreta-stack">
+            <div class="tlamp" id="lampRojo" title="H_ROJO %Q1.0 (D1/D2)">Q1.0</div>
+            <div class="tlamp" id="lampAmbar" title="H_AMBAR %Q1.1 (A2/F5/F4/A6/V1)">Q1.1</div>
+            <div class="tlamp" id="lampVerde" title="H_VERDE %Q0.7 (A1/F1)">Q0.7</div>
+          </div>
+          <div class="torreta-pole"></div>
+          <div style="font-size:0.59rem; color:#71717a; text-align:center; line-height:1.2;">
+            R / A / V
+          </div>
+        </div>
+
+        <!-- Selectors + Start/Stop 1 & 2 -->
+        <div class="tablero-controls">
+          <div class="switches-row">
+            <div class="sw-card" id="swCard1" onclick="toggleSel(0)">
+              <div class="sw-lbl">Interruptor-1<span>SEL_M0 (%I1.3)</span></div>
+              <div class="rocker" id="rocker1"><div class="rocker-knob"></div></div>
+              <div class="sw-state" id="swState1">0 (Izq)</div>
+            </div>
+            <div class="sw-card" id="swCard2" onclick="toggleSel(1)">
+              <div class="sw-lbl">Interruptor-2<span>SEL_M1 (%I1.4)</span></div>
+              <div class="rocker" id="rocker2"><div class="rocker-knob"></div></div>
+              <div class="sw-state" id="swState2">0 (Izq)</div>
+            </div>
+            <div class="mode-decode-box">
+              <div class="mode-row active" id="mr00" onclick="setMode(0,0)"><span>00: F1 Auto</span><span>(%M0.0)</span></div>
+              <div class="mode-row" id="mr10" onclick="setMode(1,0)"><span>10: A2 Ciclo</span><span>(%M0.1)</span></div>
+              <div class="mode-row" id="mr01" onclick="setMode(0,1)"><span>01: F5 Etapa</span><span>(%M0.2)</span></div>
+              <div class="mode-row" id="mr11" onclick="setMode(1,1)"><span>11: F4 Manual</span><span>(%M0.3)</span></div>
+            </div>
+          </div>
+
+          <div class="stations-grid">
+            <!-- Start/stop-1 -->
+            <div class="station-box">
+              <div class="station-title">Start/stop-1</div>
+              <div class="pb-pair">
+                <button class="pb-btn pb-black" id="btnNegro1"
+                        onpointerdown="holdBtn('negro1', true, event)" onpointerup="holdBtn('negro1', false, event)"
+                        onpointerleave="holdBtn('negro1', false, event)" onpointercancel="holdBtn('negro1', false, event)">
+                  <div class="pb-cap"></div>
+                  <div class="pb-name">Negro 1 (NA)<br>Start □ / F5 / Saca</div>
+                  <div class="pb-addr">%I0.7 S_MARCHA</div>
+                </button>
+                <button class="pb-btn pb-red" id="btnRojo1"
+                        onpointerdown="holdBtn('rojo1', true, event)" onpointerup="holdBtn('rojo1', false, event)"
+                        onpointerleave="holdBtn('rojo1', false, event)" onpointercancel="holdBtn('rojo1', false, event)">
+                  <div class="pb-cap"></div>
+                  <div class="pb-name">Rojo 1 (NC)<br>Paro A2 / Rearme A6</div>
+                  <div class="pb-addr">%I1.0 S_PARO (1→0)</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Start/stop-2 -->
+            <div class="station-box">
+              <div class="station-title">Start/stop-2</div>
+              <div class="pb-pair">
+                <button class="pb-btn pb-black" id="btnNegro2"
+                        onpointerdown="holdBtn('negro2', true, event)" onpointerup="holdBtn('negro2', false, event)"
+                        onpointerleave="holdBtn('negro2', false, event)" onpointercancel="holdBtn('negro2', false, event)">
+                  <div class="pb-cap"></div>
+                  <div class="pb-name">Negro 2 (NA)<br>Diag 45° / Mete F4</div>
+                  <div class="pb-addr">%I1.1 S_EMERG</div>
+                </button>
+                <button class="pb-btn pb-red" id="btnRojo2" onclick="toggleEmerg()">
+                  <div class="pb-cap"></div>
+                  <div class="pb-name" id="lblRojo2">Rojo 2 (NC)<br>Emerg. D1/D2</div>
+                  <div class="pb-addr" id="addrRojo2">%I0.6 = 1 (Suelto)</div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE GEMMA MATRIX -->
+    <h2 style="margin-top:10px;">
+      <span>Matriz GEMMA en Vivo</span>
+      <span id="paroFinBadge" style="font-size:0.68rem; color:#64748b; font-family:monospace;">M_PARO_FIN_CICLO=0</span>
+    </h2>
+    <div class="gemma-matrix">
+      <div class="gbox" id="gA1"><b>A1</b>Parada Inicial</div>
+      <div class="gbox" id="gA2"><b>A2</b>Parada Fin Ciclo</div>
+      <div class="gbox" id="gA6"><b>A6</b>Puesta en Origen</div>
+      <div class="gbox" id="gF1"><b>F1</b>Prod. Normal</div>
+      <div class="gbox" id="gF4"><b>F4</b>Manual s/Orden</div>
+      <div class="gbox" id="gF5"><b>F5</b>Etapa a Etapa</div>
+      <div class="gbox" id="gD1"><b>D1</b>Parada Emerg.</div>
+      <div class="gbox" id="gD2"><b>D2</b>Diagnóstico / Rearme</div>
+    </div>
+
+    <!-- LIVE GRAFCET STAGES -->
+    <h2><span>Etapas GRAFCET (OB1) &amp; Estados Auxiliares</span></h2>
+    <div class="grafcet-box">
+      <div class="grafcet-group">
+        <span class="glbl">Base / Eval:</span>
+        <span class="st" id="st_E0">E0_REPOSO</span>
+        <span class="st" id="st_E1">E1_HOMING</span>
+        <span class="st" id="st_E9">E9_EVAL_CICLO</span>
+        <span class="st" id="st_A6">M_ESTADO_A6</span>
+        <span class="st" id="st_D">M_ESTADO_D</span>
+      </div>
+      <div class="grafcet-group">
+        <span class="glbl">Cuadrado:</span>
+        <span class="st" id="st_E3A">E3A</span>
+        <span class="st" id="st_E4A">E4A</span>
+        <span class="st" id="st_E4B">E4B</span>
+        <span class="st" id="st_E5A">E5A</span>
+        <span class="st" id="st_E6_sq">E6</span>
+        <span class="st" id="st_E6B_sq">E6B</span>
+        <span class="st" id="st_E7A">E7A</span>
+        <span class="st" id="st_E7C">E7C</span>
+        <span class="st" id="st_E7D">E7D</span>
+        <span class="st" id="st_E8A">E8A</span>
+      </div>
+      <div class="grafcet-group">
+        <span class="glbl">Diagonal 45°:</span>
+        <span class="st" id="st_E3B">E3B</span>
+        <span class="st" id="st_E6_dg">E6</span>
+        <span class="st" id="st_E6B_dg">E6B</span>
+        <span class="st" id="st_E7B">E7B</span>
+      </div>
+    </div>
+
+    <!-- PLC S7-1200 LEDs & I/O -->
+    <div class="plc-face">
+      <div class="plc-top">
+        <span style="font-size:0.74rem; font-weight:800; color:var(--accent);">SIMATIC S7-1200 CPU 1214C LEDs</span>
+        <div class="cpu-leds">
+          <span class="cpu-led"><span class="led-sq run" id="ledRun"></span>RUN</span>
+          <span class="cpu-led"><span class="led-sq" id="ledErr"></span>ERROR</span>
+          <span class="cpu-led"><span class="led-sq" id="ledMaint"></span>MAINT</span>
+        </div>
+      </div>
+
+      <div class="led-banks" id="ledBanks"></div>
+
+      <div class="io-grid">
+        <div class="io-list" id="diList"></div>
+        <div class="io-list" id="doList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. ESTADO FÍSICO DE LA PLANTA Y REGISTROS EXACTOS DEL PLC S7-1200 (OB1/FC1)
+// =========================================================================
+const phys = {
+  x: 0.0,            // 0 = Xmin (FC_X0), 1 = Xmax (FC_X1)
+  y: 0.0,            // 0 = Ymin (FC_Y0), 1 = Ymax (FC_Y1)
+  piston: 0.0,       // 0 = retraído, 1 = extendido
+  v1Spool: 'ret',    // 'ext' (Bobina 14 %Q0.4) o 'ret' (Bobina 12 %Q0.5) - biestable
+  trail: [],         // [{x, y, type}]
+  cornerStamps: [],  // [{x, y, alpha, label}]
+  dragging: false,
+  airPhase: 0,
+  simSpeed: 1.0
+};
+
+// Entradas Digitales exactas (PLC_Tags_GEMMA_XY.csv)
+const I = {
+  FC_X0: true,         // %I0.0 Azul Xmin
+  FC_X1: false,        // %I0.1 Verde Xmax
+  FC_Y0: true,         // %I0.2 Naranja Ymin
+  FC_Y1: false,        // %I0.3 Amarilla Ymax
+  SEL_DIAGONAL: true,  // %I0.6 Botón Rojo Start/stop-2 (NC: 1=Suelto, 0=Emergencia D1/D2)
+  S_MARCHA: false,     // %I0.7 Botón Negro Start/stop-1 (NA: Start Cuadrado / F5 / Saca F4)
+  S_PARO_REARME: true, // %I1.0 Botón Rojo Start/stop-1 (NC: 1=Reposo, 0=Paro A2 / Rearme A6)
+  S_EMERG: false,      // %I1.1 Botón Negro Start/stop-2 (NA: Start Diagonal 45 / Mete F4)
+  SEL_M0: false,       // %I1.3 Interruptor-1 Bit 0
+  SEL_M1: false        // %I1.4 Interruptor-2 Bit 1
+};
+
+// Salidas Digitales exactas
+const Q = {
+  KM_X_POS: false,     // %Q0.0 K2x X+
+  KM_X_NEG: false,     // %Q0.1 K1x X-
+  KM_Y_POS: false,     // %Q0.2 K2y Y+
+  KM_Y_NEG: false,     // %Q0.3 K1y Y-
+  EV_PISTON: false,    // %Q0.4 V1 Bobina 14 Saca Pistón
+  EV_PISTON_IN: false, // %Q0.5 V1 Bobina 12 Mete Pistón
+  H_VERDE: false,      // %Q0.7 Torreta Verde
+  H_ROJO: false,       // %Q1.0 Torreta Roja
+  H_AMBAR: false       // %Q1.1 Torreta Amarilla
+};
+
+// Memorias internas y Etapas GRAFCET exactas (generate_gemma_xy.py + FC1_Timers_GEMMA.scl)
+const M = {
+  M_MODO_F1: true,
+  M_MODO_A2: false,
+  M_MODO_F5: false,
+  M_MODO_F4: false,
+  M_PREV_F4: false,
+  M_ESTADO_D: false,
+  M_ESTADO_A6: false,
+  M_PARO_FIN_CICLO: false,
+
+  M_FP_MARCHA: false,
+  M_PREV_MARCHA: false,
+  M_PERM_AVANCE: false,
+
+  M_T_EST_IN: false,
+  M_T_EST_DN: false,
+  M_T_PAUSA_IN: false,
+  M_T_PAUSA_DN: false,
+  M_T_WD_IN: false,
+  M_T_WD_DN: false,
+
+  E0_REPOSO: true,
+  E1_HOMING: false,
+  E3A_DERECHA: false,
+  E4A_PISTON_ESQ1: false,
+  E4B_METE_ESQ1: false,
+  E5A_ARRIBA: false,
+  E3B_DIAG_IDA: false,
+  E6_PISTON_DEST: false,
+  E6B_METE_DEST: false,
+  E7A_IZQUIERDA: false,
+  E7C_PISTON_ESQ3: false,
+  E7D_METE_ESQ3: false,
+  E8A_ABAJO: false,
+  E7B_DIAG_VUELTA: false,
+  E9_EVAL_CICLO: false,
+
+  M_STEP_LOCK: false,
+  M_RUTA_DIAG: false,
+  MW_CONT_CICLOS: 0
+};
+
+const ALL_STAGES = [
+  "E0_REPOSO", "E1_HOMING", "E3A_DERECHA", "E4A_PISTON_ESQ1", "E4B_METE_ESQ1",
+  "E5A_ARRIBA", "E3B_DIAG_IDA", "E6_PISTON_DEST", "E6B_METE_DEST", "E7A_IZQUIERDA",
+  "E7C_PISTON_ESQ3", "E7D_METE_ESQ3", "E8A_ABAJO", "E7B_DIAG_VUELTA", "E9_EVAL_CICLO"
+];
+
+// Instancia DB_Timers_XY (FC1_Timers_GEMMA.scl)
+const DB_Timers = {
+  estET: 0.0,    // PT = 1.0 s (TON_Estacion)
+  pausaET: 0.0,  // PT = 1.5 s (TON_PausaCiclo)
+  wdET: 0.0,     // PT = 0.8 s (TON_Watchdog / TON_Retract)
+  Prev_E9: false
+};
+
+// Control físico de pulsadores (soporta clicks rápidos y pulsación sostenida)
+const btnCtrl = {
+  negro1Held: false, negro1Until: 0,
+  negro2Held: false, negro2Until: 0,
+  rojo1Held: false,  rojo1Until: 0,
+  emergLatched: false
+};
+
+// Flags de guía / seguimiento para los 7 Casos
+const tracker = {
+  activeCase: 1,
+  startedSquare: false,
+  startedDiag: false,
+  hitEsq1: false,
+  hitDest: false,
+  hitEsq3: false,
+  completedCycle: false,
+  paroPressed: false,
+  f5Advanced: 0,
+  emergD1: false,
+  emergD2: false,
+  rearmedA6: false,
+  f4Extended: false,
+  f4Retracted: false,
+  exitedF4toA6: false
+};
+
+let autoDemo = {
+  running: false,
+  caseId: 0,
+  phase: 0,
+  waitUntil: 0
+};
+
+let lastStageName = "E0_REPOSO";
+let lastGemmaName = "A1";
+
+function logEv(msg) {
+  const box = document.getElementById("eventLog");
+  const t = new Date().toLocaleTimeString("es-CO", { hour12: false });
+  const row = document.createElement("div");
+  row.textContent = `[${t}] ${msg}`;
+  box.prepend(row);
+  while (box.children.length > 45) box.removeChild(box.lastChild);
+}
+
+// =========================================================================
+// 2. CONTROLES DEL TABLERO NEGRO & MESA XY
+// =========================================================================
+function setSpeed(sp) {
+  phys.simSpeed = sp;
+  document.getElementById("btnSpd1").classList.toggle("active", sp === 1);
+  document.getElementById("btnSpd2").classList.toggle("active", sp === 1.5);
+}
+
+function toggleSel(bit) {
+  stopAutoDemo();
+  if (bit === 0) I.SEL_M0 = !I.SEL_M0;
+  else I.SEL_M1 = !I.SEL_M1;
+  logEv(`Selector cambiado: Int-1=%I1.3=${I.SEL_M0?1:0}, Int-2=%I1.4=${I.SEL_M1?1:0}`);
+}
+
+function setMode(m0, m1) {
+  stopAutoDemo();
+  I.SEL_M0 = !!m0;
+  I.SEL_M1 = !!m1;
+  logEv(`Selector en ${m0?1:0}${m1?1:0} (${modeLabel(m0, m1)})`);
+}
+
+function modeLabel(m0, m1) {
+  if (!m0 && !m1) return "F1 Automático";
+  if (m0 && !m1) return "A2 Ciclo a Ciclo";
+  if (!m0 && m1) return "F5 Etapa a Etapa";
+  return "F4 Manual";
+}
+
+function holdBtn(name, down, ev) {
+  if (ev) ev.preventDefault();
+  if (down) stopAutoDemoIfManual(ev);
+  const now = performance.now();
+  if (name === "negro1") {
+    btnCtrl.negro1Held = down;
+    if (down) btnCtrl.negro1Until = now + 150;
+  } else if (name === "negro2") {
+    btnCtrl.negro2Held = down;
+    if (down) btnCtrl.negro2Until = now + 150;
+  } else if (name === "rojo1") {
+    btnCtrl.rojo1Held = down;
+    if (down) btnCtrl.rojo1Until = now + 160;
+  }
+}
+
+function stopAutoDemoIfManual(ev) {
+  if (ev && ev.isTrusted && autoDemo.running) stopAutoDemo();
+}
+
+function toggleEmerg() {
+  stopAutoDemo();
+  btnCtrl.emergLatched = !btnCtrl.emergLatched;
+  I.SEL_DIAGONAL = !btnCtrl.emergLatched;
+  logEv(btnCtrl.emergLatched
+    ? "🛑 Botón Rojo 2 (%I0.6) PULSADO/ENCLAVADO -> Emergencia D1"
+    : "🔓 Botón Rojo 2 (%I0.6) SUELTO -> D2 Diagnóstico (esperando Rearme Rojo 1)");
+}
+
+function pulseButtonVirtual(which, durationMs) {
+  const now = performance.now();
+  if (which === "negro1") btnCtrl.negro1Until = now + durationMs;
+  if (which === "negro2") btnCtrl.negro2Until = now + durationMs;
+  if (which === "rojo1")  btnCtrl.rojo1Until  = now + durationMs;
+}
+
+function displaceManualCarriage() {
+  phys.x = 0.58;
+  phys.y = 0.64;
+  phys.trail.push({ x: phys.x, y: phys.y, type: "manual" });
+  logEv("↔ Carro desplazado manualmente sobre Mesa XY a X=58%, Y=64%");
+}
+
+function resetPlant() {
+  stopAutoDemo();
+  phys.x = 0.0; phys.y = 0.0; phys.piston = 0.0; phys.v1Spool = "ret";
+  phys.trail = []; phys.cornerStamps = [];
+  btnCtrl.negro1Held = btnCtrl.negro2Held = btnCtrl.rojo1Held = false;
+  btnCtrl.negro1Until = btnCtrl.negro2Until = btnCtrl.rojo1Until = 0;
+  btnCtrl.emergLatched = false;
+  I.SEL_DIAGONAL = true; I.S_MARCHA = false; I.S_PARO_REARME = true; I.S_EMERG = false;
+  I.SEL_M0 = false; I.SEL_M1 = false;
+  M.M_ESTADO_D = false; M.M_ESTADO_A6 = false; M.M_PARO_FIN_CICLO = false;
+  M.M_MODO_F1 = true; M.M_MODO_A2 = false; M.M_MODO_F5 = false; M.M_MODO_F4 = false;
+  M.M_PREV_F4 = false; M.M_PREV_MARCHA = false; M.M_FP_MARCHA = false; M.M_RUTA_DIAG = false; M.MW_CONT_CICLOS = 0;
+  ALL_STAGES.forEach(s => M[s] = false);
+  M.E0_REPOSO = true;
+  DB_Timers.estET = DB_Timers.pausaET = DB_Timers.wdET = 0;
+  DB_Timers.Prev_E9 = false;
+  resetTracker(tracker.activeCase);
+  plcScan(0);
+  logEv("↺ Planta reiniciada en origen (Xmin, Ymin), Pistón retraído y GEMMA A1.");
+}
+
+function resetTracker(caseId) {
+  tracker.activeCase = caseId;
+  tracker.startedSquare = false;
+  tracker.startedDiag = false;
+  tracker.hitEsq1 = false;
+  tracker.hitDest = false;
+  tracker.hitEsq3 = false;
+  tracker.completedCycle = false;
+  tracker.paroPressed = false;
+  tracker.f5Advanced = 0;
+  tracker.emergD1 = false;
+  tracker.emergD2 = false;
+  tracker.rearmedA6 = false;
+  tracker.f4Extended = false;
+  tracker.f4Retracted = false;
+  tracker.exitedF4toA6 = false;
+}
+
+// =========================================================================
+// 3. MOTOR DE ESCANEO PLC S7-1200 (FIEL RED POR RED A generate_gemma_xy.py)
+// =========================================================================
+function plcScan(dt) {
+  const now = performance.now();
+
+  // Lectura de pulsadores con retención mínima para clicks rápidos
+  I.S_MARCHA      = btnCtrl.negro1Held || (now < btnCtrl.negro1Until);
+  I.S_EMERG       = btnCtrl.negro2Held || (now < btnCtrl.negro2Until);
+  I.S_PARO_REARME = !(btnCtrl.rojo1Held || (now < btnCtrl.rojo1Until));
+  I.SEL_DIAGONAL  = !btnCtrl.emergLatched;
+
+  // Lectura de finales de carrera físicos de la Mesa XY #3
+  I.FC_X0 = phys.x <= 0.006;
+  I.FC_X1 = phys.x >= 0.994;
+  I.FC_Y0 = phys.y <= 0.006;
+  I.FC_Y1 = phys.y >= 0.994;
+
+  // Red 1: Desbloqueo M_STEP_LOCK al inicio del scan
+  M.M_STEP_LOCK = false;
+
+  // Redes 2..5: Decodificación Modos GEMMA (Int-1=%I1.3, Int-2=%I1.4)
+  M.M_MODO_F1 = !I.SEL_M1 && !I.SEL_M0; // 00
+  M.M_MODO_A2 = !I.SEL_M1 &&  I.SEL_M0; // 10
+  M.M_MODO_F5 =  I.SEL_M1 && !I.SEL_M0; // 01
+  M.M_MODO_F4 =  I.SEL_M1 &&  I.SEL_M0; // 11
+
+  // Redes 6..7: Flanco positivo Start Negro 1 (%I0.7) o Negro 2 (%I1.1)
+  M.M_FP_MARCHA = (I.S_MARCHA && !M.M_PREV_MARCHA) || (I.S_EMERG && !M.M_PREV_MARCHA);
+  M.M_PREV_MARCHA = I.S_MARCHA || I.S_EMERG;
+
+  // Red 8: Permiso de transición GRAFCET
+  M.M_PERM_AVANCE = M.M_MODO_F1 || M.M_MODO_A2 || (M.M_MODO_F5 && M.M_FP_MARCHA);
+
+  // Red 8B: Receta Cuadrado (M_RUTA_DIAG = 0)
+  if ((M.E0_REPOSO && I.S_MARCHA) || (!M.M_MODO_F5 && I.S_MARCHA && !M.M_MODO_F4)) {
+    M.M_RUTA_DIAG = false;
+  }
+  // Red 8C: Receta Diagonal 45 (M_RUTA_DIAG = 1)
+  if (I.S_EMERG && !M.M_ESTADO_D && !M.M_MODO_F4) {
+    M.M_RUTA_DIAG = true;
+  }
+
+  // Red 9: Disparo Estado GEMMA D1/D2 (Botón Rojo 2 NC %I0.6 = 0)
+  if (!I.SEL_DIAGONAL) {
+    M.M_ESTADO_D = true;
+    M.M_ESTADO_A6 = false;
+    M.M_PARO_FIN_CICLO = false;
+    ALL_STAGES.forEach(s => M[s] = false);
+  }
+
+  // Red 10: Rearme D2->A6 (Botón Rojo 1 NC %I1.0 = 0 con Rojo 2 suelto) o Salida F4->A6
+  if ((M.M_ESTADO_D && I.SEL_DIAGONAL && !I.S_PARO_REARME) || (M.M_PREV_F4 && !M.M_MODO_F4)) {
+    if (M.M_PREV_F4 && !M.M_MODO_F4) {
+      tracker.exitedF4toA6 = true;
+      logEv("Red 10: Salida de F4 -> A6 Automático (retorno a origen y pistón retraído)");
+    } else {
+      logEv("Red 10: Rearme D2 -> A6 Automático");
+    }
+    M.M_ESTADO_D = false;
+    M.M_ESTADO_A6 = true;
+    M.M_PARO_FIN_CICLO = false;
+    ALL_STAGES.forEach(s => M[s] = false);
+  }
+
+  // Red 11: Memoria previa F4
+  M.M_PREV_F4 = M.M_MODO_F4;
+
+  // Red 12: Entrada a Modo Manual F4
+  if (M.M_MODO_F4) {
+    M.M_ESTADO_A6 = false;
+    M.M_PARO_FIN_CICLO = false;
+    ALL_STAGES.forEach(s => M[s] = false);
+  }
+
+  // Red 13: Fin de Puesta en Origen A6 -> A1 (E0_REPOSO)
+  if (M.M_ESTADO_A6 && I.FC_X0 && I.FC_Y0 && !M.M_ESTADO_D) {
+    M.M_ESTADO_A6 = false;
+    M.E0_REPOSO = true;
+    M.M_STEP_LOCK = true;
+  }
+
+  // Red 14: Inicialización automática en E0_REPOSO
+  const anyStage = ALL_STAGES.some(s => M[s]);
+  if (!M.M_ESTADO_D && !M.M_ESTADO_A6 && !M.M_MODO_F4 && !anyStage) {
+    M.E0_REPOSO = true;
+  }
+
+  // Red 15: Memoria Parada Solicitada Fin de Ciclo A2 (Botón Rojo 1 NC %I1.0 = 0)
+  if ((M.M_MODO_F1 || M.M_MODO_A2) && !M.E0_REPOSO && !M.M_ESTADO_A6 && !I.S_PARO_REARME && I.SEL_DIAGONAL && !M.M_ESTADO_D) {
+    if (!M.M_PARO_FIN_CICLO) {
+      tracker.paroPressed = true;
+      logEv("Red 15: Botón Rojo 1 pulsado -> M_PARO_FIN_CICLO=1 (terminará el ciclo actual y parará en origen)");
+    }
+    M.M_PARO_FIN_CICLO = true;
+  }
+
+  // Red 16: Retorno manual a origen A6 desde Reposo con Botón Rojo 1 (%I1.0=0)
+  if ((!I.FC_X0 || !I.FC_Y0) && M.E0_REPOSO && !I.S_PARO_REARME && I.SEL_DIAGONAL && !M.M_ESTADO_D && !M.M_MODO_F4 && !M.M_STEP_LOCK) {
+    M.M_ESTADO_A6 = true;
+    M.E0_REPOSO = false;
+    M.M_STEP_LOCK = true;
+  }
+
+  // Redes 17..31: Transiciones GRAFCET (máximo 1 transición por scan vía M_STEP_LOCK)
+  // Red 17: T0
+  if (M.E0_REPOSO && M.M_FP_MARCHA && !M.M_ESTADO_D && !M.M_ESTADO_A6 && !M.M_MODO_F4 && !M.M_STEP_LOCK) {
+    M.E1_HOMING = true; M.E0_REPOSO = false; M.M_PARO_FIN_CICLO = false; M.M_STEP_LOCK = true;
+    phys.trail = [{ x: phys.x, y: phys.y, type: M.M_RUTA_DIAG ? "diag" : "sq" }];
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 18: T1A Cuadrado
+  if (M.E1_HOMING && I.FC_X0 && I.FC_Y0 && !M.M_RUTA_DIAG && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E3A_DERECHA = true; M.E1_HOMING = false; M.M_STEP_LOCK = true;
+    tracker.startedSquare = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 19: T1B Diagonal 45
+  if (M.E1_HOMING && I.FC_X0 && I.FC_Y0 && M.M_RUTA_DIAG && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E3B_DIAG_IDA = true; M.E1_HOMING = false; M.M_STEP_LOCK = true;
+    tracker.startedDiag = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 21: T3A
+  if (M.E3A_DERECHA && I.FC_X1 && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E4A_PISTON_ESQ1 = true; M.E3A_DERECHA = false; M.M_STEP_LOCK = true;
+    tracker.hitEsq1 = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 22: T4A
+  if (M.E4A_PISTON_ESQ1 && M.M_T_EST_DN && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E4B_METE_ESQ1 = true; M.E4A_PISTON_ESQ1 = false; M.M_STEP_LOCK = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 22B: T4B
+  if (M.E4B_METE_ESQ1 && M.M_T_WD_DN && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E5A_ARRIBA = true; M.E4B_METE_ESQ1 = false; M.M_STEP_LOCK = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 23: T5A
+  if (M.E5A_ARRIBA && I.FC_Y1 && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E6_PISTON_DEST = true; M.E5A_ARRIBA = false; M.M_STEP_LOCK = true;
+    tracker.hitDest = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 24: T3B Diagonal
+  if (M.E3B_DIAG_IDA && I.FC_X1 && I.FC_Y1 && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E6_PISTON_DEST = true; M.E3B_DIAG_IDA = false; M.M_STEP_LOCK = true;
+    tracker.hitDest = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 24B: T6_EXT
+  if (M.E6_PISTON_DEST && M.M_T_EST_DN && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E6B_METE_DEST = true; M.E6_PISTON_DEST = false; M.M_STEP_LOCK = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 25: T6A Retorno Cuadrado
+  if (M.E6B_METE_DEST && M.M_T_WD_DN && !M.M_RUTA_DIAG && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E7A_IZQUIERDA = true; M.E6B_METE_DEST = false; M.M_STEP_LOCK = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 26: T6B Retorno Diagonal
+  if (M.E6B_METE_DEST && M.M_T_WD_DN && M.M_RUTA_DIAG && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E7B_DIAG_VUELTA = true; M.E6B_METE_DEST = false; M.M_STEP_LOCK = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 27: T7A
+  if (M.E7A_IZQUIERDA && I.FC_X0 && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E7C_PISTON_ESQ3 = true; M.E7A_IZQUIERDA = false; M.M_STEP_LOCK = true;
+    tracker.hitEsq3 = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 27B: T7C
+  if (M.E7C_PISTON_ESQ3 && M.M_T_EST_DN && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E7D_METE_ESQ3 = true; M.E7C_PISTON_ESQ3 = false; M.M_STEP_LOCK = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 27C: T7D
+  if (M.E7D_METE_ESQ3 && M.M_T_WD_DN && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E8A_ABAJO = true; M.E7D_METE_ESQ3 = false; M.M_STEP_LOCK = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 28: T8A
+  if (M.E8A_ABAJO && I.FC_Y0 && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E9_EVAL_CICLO = true; M.E8A_ABAJO = false; M.M_STEP_LOCK = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 29: T7B Diagonal
+  if (M.E7B_DIAG_VUELTA && I.FC_X0 && I.FC_Y0 && M.M_PERM_AVANCE && !M.M_STEP_LOCK) {
+    M.E9_EVAL_CICLO = true; M.E7B_DIAG_VUELTA = false; M.M_STEP_LOCK = true;
+    if (M.M_MODO_F5) tracker.f5Advanced++;
+  }
+  // Red 30: T9_AUTO (F1 sin paro)
+  if (M.E9_EVAL_CICLO && M.M_MODO_F1 && !M.M_PARO_FIN_CICLO && M.M_T_PAUSA_DN && !M.M_STEP_LOCK) {
+    M.E1_HOMING = true; M.E9_EVAL_CICLO = false; M.M_STEP_LOCK = true;
+    phys.trail = [{ x: phys.x, y: phys.y, type: M.M_RUTA_DIAG ? "diag" : "sq" }];
+  }
+  // Red 31: T9_STOP (A2, F5 o Paro Fin de Ciclo Memorizado)
+  if ((M.M_MODO_A2 || M.M_MODO_F5 || M.M_PARO_FIN_CICLO) && M.E9_EVAL_CICLO && !M.M_STEP_LOCK) {
+    M.E0_REPOSO = true; M.E9_EVAL_CICLO = false; M.M_PARO_FIN_CICLO = false; M.M_STEP_LOCK = true;
+    logEv("Red 31 (T9_STOP): Fin de ciclo -> Regreso ordenado a A1 (E0_REPOSO).");
+  }
+
+  // Redes 32..34: Habilitación de temporizadores
+  M.M_T_EST_IN   = M.E4A_PISTON_ESQ1 || M.E6_PISTON_DEST || M.E7C_PISTON_ESQ3;
+  M.M_T_PAUSA_IN = M.E9_EVAL_CICLO && M.M_MODO_F1 && !M.M_PARO_FIN_CICLO;
+  M.M_T_WD_IN    = M.E4B_METE_ESQ1 || M.E6B_METE_DEST || M.E7D_METE_ESQ3;
+
+  // Red 35: Llamada a FC1_Timers_GEMMA.scl
+  DB_Timers.estET   = M.M_T_EST_IN   ? Math.min(1.0, DB_Timers.estET + dt)   : 0.0;
+  DB_Timers.pausaET = M.M_T_PAUSA_IN ? Math.min(1.5, DB_Timers.pausaET + dt) : 0.0;
+  DB_Timers.wdET    = M.M_T_WD_IN    ? Math.min(0.8, DB_Timers.wdET + dt)    : 0.0;
+
+  M.M_T_EST_DN   = M.M_T_EST_IN   && (DB_Timers.estET >= 1.0);
+  M.M_T_PAUSA_DN = M.M_T_PAUSA_IN && (DB_Timers.pausaET >= 1.5);
+  M.M_T_WD_DN    = M.M_T_WD_IN    && (DB_Timers.wdET >= 0.8);
+
+  if (M.E9_EVAL_CICLO && !DB_Timers.Prev_E9) {
+    M.MW_CONT_CICLOS += 1;
+    tracker.completedCycle = true;
+    logEv(`✅ Ciclo #${M.MW_CONT_CICLOS} completado (MW_CONT_CICLOS=${M.MW_CONT_CICLOS}).`);
+  }
+  DB_Timers.Prev_E9 = M.E9_EVAL_CICLO;
+
+  // Redes 36..43: Salidas Físicas con interbloqueo y límites hardware
+  Q.KM_X_POS = (M.E3A_DERECHA || M.E3B_DIAG_IDA) && !I.FC_X1 && !Q.KM_X_NEG && !M.M_ESTADO_D;
+  Q.KM_X_NEG = (M.E1_HOMING || M.E7A_IZQUIERDA || M.E7B_DIAG_VUELTA || M.M_ESTADO_A6) && !I.FC_X0 && !Q.KM_X_POS && !M.M_ESTADO_D;
+  Q.KM_Y_POS = (M.E5A_ARRIBA || M.E3B_DIAG_IDA) && !I.FC_Y1 && !Q.KM_Y_NEG && !M.M_ESTADO_D;
+  Q.KM_Y_NEG = (M.E1_HOMING || M.E8A_ABAJO || M.E7B_DIAG_VUELTA || M.M_ESTADO_A6) && !I.FC_Y0 && !Q.KM_Y_POS && !M.M_ESTADO_D;
+
+  Q.EV_PISTON    = (M.E4A_PISTON_ESQ1 || M.E6_PISTON_DEST || M.E7C_PISTON_ESQ3 || (M.M_MODO_F4 && I.S_MARCHA)) && !M.M_ESTADO_D;
+  Q.EV_PISTON_IN = (M.E4B_METE_ESQ1 || M.E6B_METE_DEST || M.E7D_METE_ESQ3 || M.E1_HOMING || M.M_ESTADO_A6 || (M.M_MODO_F4 && I.S_EMERG)) && !Q.EV_PISTON && !M.M_ESTADO_D;
+
+  Q.H_VERDE = (M.E0_REPOSO || M.M_MODO_F1) && !M.M_ESTADO_D;
+  Q.H_ROJO  = M.M_ESTADO_D;
+  Q.H_AMBAR = (M.M_ESTADO_A6 || M.M_MODO_F5 || M.M_MODO_F4 || M.M_PARO_FIN_CICLO ||
+               M.E4A_PISTON_ESQ1 || M.E4B_METE_ESQ1 || M.E6_PISTON_DEST ||
+               M.E6B_METE_DEST || M.E7C_PISTON_ESQ3 || M.E7D_METE_ESQ3) && !M.M_ESTADO_D;
+
+  // Seguimiento de hitos para el Explainer
+  if (M.M_ESTADO_D && !I.SEL_DIAGONAL) tracker.emergD1 = true;
+  if (M.M_ESTADO_D && I.SEL_DIAGONAL) tracker.emergD2 = true;
+  if (M.M_ESTADO_A6 && tracker.emergD2) tracker.rearmedA6 = true;
+  if (M.M_MODO_F4 && phys.piston >= 0.92) tracker.f4Extended = true;
+  if (M.M_MODO_F4 && tracker.f4Extended && phys.piston <= 0.08) tracker.f4Retracted = true;
+  if (M.M_ESTADO_A6 && !M.M_MODO_F4) tracker.exitedF4toA6 = true;
+
+  // Registro de cambios de etapa / GEMMA en bitácora
+  const curStage = getActiveStageLabel();
+  if (curStage !== lastStageName) {
+    lastStageName = curStage;
+    logEv(`GRAFCET → ${curStage}`);
+  }
+  const curGemma = getActiveGemmaCode();
+  if (curGemma !== lastGemmaName) {
+    lastGemmaName = curGemma;
+    logEv(`GEMMA → ${curGemma}`);
+  }
+
+  // --- FÍSICA DE LA MESA XY #3 Y DEL CILINDRO + VÁLVULA 5/2 BIESTABLE V1 ---
+  const vXY = 0.48; // ~2.08 s de extremo a extremo
+  const prevX = phys.x, prevY = phys.y;
+
+  if (!phys.dragging) {
+    if (Q.KM_X_POS) phys.x = Math.min(1.0, phys.x + vXY * dt);
+    if (Q.KM_X_NEG) phys.x = Math.max(0.0, phys.x - vXY * dt);
+    if (Q.KM_Y_POS) phys.y = Math.min(1.0, phys.y + vXY * dt);
+    if (Q.KM_Y_NEG) phys.y = Math.max(0.0, phys.y - vXY * dt);
+  }
+
+  if (Math.hypot(phys.x - prevX, phys.y - prevY) > 0.002) {
+    const trType = M.M_ESTADO_A6 ? "a6" : (M.M_RUTA_DIAG ? "diag" : "sq");
+    const lastPt = phys.trail[phys.trail.length - 1];
+    if (!lastPt || Math.hypot(phys.x - lastPt.x, phys.y - lastPt.y) > 0.012 || lastPt.type !== trType) {
+      phys.trail.push({ x: phys.x, y: phys.y, type: trType });
+      if (phys.trail.length > 350) phys.trail.shift();
+    }
+  }
+
+  // Válvula 5/2 biestable V1: recuerda su último estado si ambas bobinas están en 0
+  if (Q.EV_PISTON) phys.v1Spool = "ext";
+  else if (Q.EV_PISTON_IN) phys.v1Spool = "ret";
+
+  const prevPiston = phys.piston;
+  const vPistonExt = 2.2; // carrera física en ~0.45s dentro de ventana 1.0s
+  const vPistonRet = 2.6; // retorno físico en ~0.38s dentro de ventana 0.8s
+  if (!M.M_ESTADO_D) {
+    if (phys.v1Spool === "ext") phys.piston = Math.min(1.0, phys.piston + vPistonExt * dt);
+    else phys.piston = Math.max(0.0, phys.piston - vPistonRet * dt);
+  }
+
+  // Sello visual en las 3 esquinas del Cuadrado o Destino Diagonal al completar extensión
+  if (prevPiston < 0.98 && phys.piston >= 0.98 && !M.M_MODO_F4) {
+    let lbl = "V1 ✓";
+    if (phys.x > 0.9 && phys.y < 0.1) lbl = "Esq.1 V1 ✓";
+    else if (phys.x > 0.9 && phys.y > 0.9) lbl = "Dest V1 ✓";
+    else if (phys.x < 0.1 && phys.y > 0.9) lbl = "Esq.3 V1 ✓";
+    phys.cornerStamps.push({ x: phys.x, y: phys.y, alpha: 1.0, label: lbl });
+  }
+  phys.cornerStamps.forEach(s => { s.alpha = Math.max(0, s.alpha - dt * 0.14); });
+  phys.cornerStamps = phys.cornerStamps.filter(s => s.alpha > 0.03);
+
+  phys.airPhase = (phys.airPhase + dt * 45) % 16;
+}
+
+function getActiveGemmaCode() {
+  if (M.M_ESTADO_D && !I.SEL_DIAGONAL) return "D1";
+  if (M.M_ESTADO_D &&  I.SEL_DIAGONAL) return "D2";
+  if (M.M_ESTADO_A6) return "A6";
+  if (M.M_MODO_F4) return "F4";
+  if (!M.E0_REPOSO && (M.M_PARO_FIN_CICLO || M.M_MODO_A2)) return "A2";
+  if (!M.E0_REPOSO && M.M_MODO_F5) return "F5";
+  if (!M.E0_REPOSO && M.M_MODO_F1) return "F1";
+  return "A1";
+}
+
+function getActiveStageLabel() {
+  if (M.M_ESTADO_D) return "M_ESTADO_D";
+  if (M.M_ESTADO_A6) return "M_ESTADO_A6";
+  if (M.M_MODO_F4) return "F4_MANUAL";
+  for (const s of ALL_STAGES) {
+    if (M[s]) return s;
+  }
+  return "E0_REPOSO";
+}
+
+// =========================================================================
+// 4. 7 CASOS DE PRUEBA + EXPLAINER INTERACTIVO + AUTO-DEMO
+// =========================================================================
+const CASES_INFO = {
+  1: {
+    title: "Caso 1: F1 — Automático Continuo (Trayectoria Cuadrado + Pistón en 3 Esquinas)",
+    desc: "Selectores en 00 (F1). Pulsa Botón Negro 1 (%I0.7) para recorrer el perímetro cuadrado. El pistón V1 extiende (1.0s) y retrae (0.8s) en Esquina 1 (Xmax,Ymin), Esquina 2 (Xmax,Ymax) y Esquina 3 (Xmin,Ymax), y NUNCA en Origen (Xmin,Ymin).",
+    steps: () => [
+      { text: "1. Selectores en 00 (F1)", done: M.M_MODO_F1 },
+      { text: "2. Pulsar Negro 1 (%I0.7)", done: tracker.startedSquare },
+      { text: "3. Pistón V1 en Esq. 1 (Xmax,Ymin)", done: tracker.hitEsq1 },
+      { text: "4. Pistón V1 en Esq. 2 (Xmax,Ymax)", done: tracker.hitDest },
+      { text: "5. Pistón V1 en Esq. 3 (Xmin,Ymax)", done: tracker.hitEsq3 },
+      { text: "6. Fin ciclo E9 (MW_CONT_CICLOS++) & repite", done: tracker.completedCycle }
+    ],
+    hintBtn: () => (M.E0_REPOSO && !tracker.startedSquare) ? "btnNegro1" : null
+  },
+  2: {
+    title: "Caso 2: F1 — Automático Continuo (Trayectoria Diagonal 45°)",
+    desc: "Selectores en 00 (F1). Pulsa Botón Negro 2 (%I1.1) para fijar M_RUTA_DIAG=1. Los motores K2x (X+) y K2y (Y+) avanzan en diagonal 45° hasta (Xmax,Ymax), accionan Pistón V1 y regresan en diagonal.",
+    steps: () => [
+      { text: "1. Selectores en 00 (F1)", done: M.M_MODO_F1 },
+      { text: "2. Pulsar Negro 2 (%I1.1 Diag 45°)", done: tracker.startedDiag },
+      { text: "3. Llegada AND (FC_X1 + FC_Y1) & Pistón V1", done: tracker.hitDest },
+      { text: "4. Retorno diagonal K1x+K1y & E9", done: tracker.completedCycle }
+    ],
+    hintBtn: () => (M.E0_REPOSO && !tracker.startedDiag) ? "btnNegro2" : null
+  },
+  3: {
+    title: "Caso 3: A2 — Paro a Fin de Ciclo con Botón Rojo 1 (%I1.0 NC)",
+    desc: "En marcha automática F1 (00), pulsa Botón Rojo 1 (%I1.0 NC) durante el recorrido. Se memoriza M_PARO_FIN_CICLO (Torreta Ámbar), el carro NO frena de golpe: termina toda la vuelta y se detiene limpio en A1.",
+    steps: () => [
+      { text: "1. Iniciar ciclo en F1 (Negro 1 ó 2)", done: tracker.startedSquare || tracker.startedDiag },
+      { text: "2. Pulsar Rojo 1 (%I1.0=0) en movimiento", done: tracker.paroPressed },
+      { text: "3. Completa ciclo en A2 y para en E0_REPOSO", done: tracker.paroPressed && tracker.completedCycle && M.E0_REPOSO }
+    ],
+    hintBtn: () => {
+      if (M.E0_REPOSO && !tracker.paroPressed) return "btnNegro1";
+      if (!M.E0_REPOSO && !tracker.paroPressed) return "btnRojo1";
+      return null;
+    }
+  },
+  4: {
+    title: "Caso 4: A2 — Modo Ciclo a Ciclo por Selector (10)",
+    desc: "Interruptor-1 en 1 (%I1.3=1) e Interruptor-2 en 0 (%I1.4=0) → Modo 10 (M_MODO_A2). Pulsa Negro 1 (Cuadrado) o Negro 2 (Diagonal): ejecuta exactamente 1 ciclo y se detiene automáticamente en A1.",
+    steps: () => [
+      { text: "1. Selectores en 10 (A2 Ciclo a Ciclo)", done: M.M_MODO_A2 },
+      { text: "2. Pulsar Negro 1 ó Negro 2", done: tracker.startedSquare || tracker.startedDiag },
+      { text: "3. Termina 1 vuelta (T9_STOP) → E0_REPOSO", done: tracker.completedCycle && M.E0_REPOSO }
+    ],
+    hintBtn: () => (M.M_MODO_A2 && M.E0_REPOSO && !tracker.completedCycle) ? "btnNegro1" : null
+  },
+  5: {
+    title: "Caso 5: F5 — Verificación Etapa a Etapa (01)",
+    desc: "Interruptor-1 en 0 (%I1.3=0) e Interruptor-2 en 1 (%I1.4=1) → Modo 01 (M_MODO_F5, Torreta Ámbar). Cada pulsación de Negro 1 avanza exactamente una etapa GRAFCET tras cumplirse sensor o temporizador.",
+    steps: () => [
+      { text: "1. Selectores en 01 (F5 Etapa a Etapa)", done: M.M_MODO_F5 },
+      { text: "2. Pulso Negro 1 (E0 → E1 → E3A...)", done: tracker.f5Advanced >= 2 },
+      { text: "3. Avanzar etapas paso a paso (≥5)", done: tracker.f5Advanced >= 5 },
+      { text: "4. Completar ciclo en E9 → E0_REPOSO", done: tracker.completedCycle && M.E0_REPOSO }
+    ],
+    hintBtn: () => (M.M_MODO_F5 && !tracker.completedCycle) ? "btnNegro1" : null
+  },
+  6: {
+    title: "Caso 6: D1/D2 — Emergencia Botón Rojo 2 (%I0.6) + Rearme A6 Botón Rojo 1 (%I1.0)",
+    desc: "Arranca ciclo con Negro 1. Pulsa Botón Rojo 2 (%I0.6=0) para enclavamiento en D1 (Torreta Roja, corte total). Suelta Rojo 2 para pasar a D2 y luego pulsa Botón Rojo 1 (%I1.0=0) para Rearme automático A6 → A1.",
+    steps: () => [
+      { text: "1. Iniciar ciclo en F1 (Negro 1)", done: tracker.startedSquare || tracker.startedDiag },
+      { text: "2. Enclavar Rojo 2 (%I0.6=0) → D1", done: tracker.emergD1 },
+      { text: "3. Soltar Rojo 2 (%I0.6=1) → D2", done: tracker.emergD2 },
+      { text: "4. Pulsar Rojo 1 (%I1.0=0) → A6", done: tracker.rearmedA6 },
+      { text: "5. Llega a (Xmin,Ymin) → A1 listo", done: tracker.rearmedA6 && M.E0_REPOSO && !M.M_ESTADO_A6 }
+    ],
+    hintBtn: () => {
+      if (!tracker.emergD1 && M.E0_REPOSO) return "btnNegro1";
+      if (!tracker.emergD1 && !M.E0_REPOSO) return "btnRojo2";
+      if (tracker.emergD1 && !I.SEL_DIAGONAL) return "btnRojo2";
+      if (tracker.emergD2 && M.M_ESTADO_D) return "btnRojo1";
+      return null;
+    }
+  },
+  7: {
+    title: "Caso 7: F4 — Manual Pistón V1 (11) + Retorno Automático A6 al salir",
+    desc: "Selectores en 11 (F4 Manual). Mantén Negro 1 para sacar pistón (%Q0.4) y Negro 2 para meter (%Q0.5). Luego saca un interruptor de 11 (ej. a 00): entra automático a A6, recoge pistón y devuelve el carro al origen (puedes desplazar el carro antes para verlo viajar).",
+    steps: () => [
+      { text: "1. Selectores en 11 (F4 Manual)", done: M.M_MODO_F4 || tracker.exitedF4toA6 },
+      { text: "2. Mantener Negro 1 (%I0.7) → Saca V1", done: tracker.f4Extended },
+      { text: "3. Mantener Negro 2 (%I1.1) → Mete V1", done: tracker.f4Retracted },
+      { text: "4. Salir de 11 (→00) → A6 → A1", done: tracker.exitedF4toA6 && M.E0_REPOSO }
+    ],
+    hintBtn: () => {
+      if (M.M_MODO_F4 && !tracker.f4Extended) return "btnNegro1";
+      if (M.M_MODO_F4 && tracker.f4Extended && !tracker.f4Retracted) return "btnNegro2";
+      if (M.M_MODO_F4 && tracker.f4Retracted) return "swCard1";
+      return null;
+    }
+  }
+};
+
+function selectCase(id, keepDemo = false) {
+  if (!keepDemo) stopAutoDemo();
+  for (let k = 1; k <= 7; k++) {
+    document.getElementById("caseBtn" + k).classList.toggle("active", k === id);
+  }
+  // Limpieza ordenada de estado para probar el caso limpiamente
+  phys.x = 0.0; phys.y = 0.0; phys.piston = 0.0; phys.v1Spool = "ret";
+  phys.trail = []; phys.cornerStamps = [];
+  btnCtrl.negro1Held = btnCtrl.negro2Held = btnCtrl.rojo1Held = false;
+  btnCtrl.negro1Until = btnCtrl.negro2Until = btnCtrl.rojo1Until = 0;
+  btnCtrl.emergLatched = false;
+  I.SEL_DIAGONAL = true; I.S_MARCHA = false; I.S_PARO_REARME = true; I.S_EMERG = false;
+  M.M_ESTADO_D = false; M.M_ESTADO_A6 = false; M.M_PARO_FIN_CICLO = false;
+  M.M_PREV_MARCHA = false; M.M_FP_MARCHA = false; M.MW_CONT_CICLOS = 0;
+  ALL_STAGES.forEach(s => M[s] = false);
+  M.E0_REPOSO = true;
+  M.M_RUTA_DIAG = (id === 2);
+  DB_Timers.estET = DB_Timers.pausaET = DB_Timers.wdET = 0;
+  DB_Timers.Prev_E9 = false;
+
+  if (id === 1 || id === 2 || id === 3 || id === 6) {
+    I.SEL_M0 = false; I.SEL_M1 = false; // 00 = F1
+    M.M_MODO_F1 = true; M.M_MODO_A2 = false; M.M_MODO_F5 = false; M.M_MODO_F4 = false; M.M_PREV_F4 = false;
+  } else if (id === 4) {
+    I.SEL_M0 = true;  I.SEL_M1 = false; // 10 = A2
+    M.M_MODO_F1 = false; M.M_MODO_A2 = true; M.M_MODO_F5 = false; M.M_MODO_F4 = false; M.M_PREV_F4 = false;
+  } else if (id === 5) {
+    I.SEL_M0 = false; I.SEL_M1 = true;  // 01 = F5
+    M.M_MODO_F1 = false; M.M_MODO_A2 = false; M.M_MODO_F5 = true; M.M_MODO_F4 = false; M.M_PREV_F4 = false;
+  } else if (id === 7) {
+    I.SEL_M0 = true;  I.SEL_M1 = true;  // 11 = F4
+    M.M_MODO_F1 = false; M.M_MODO_A2 = false; M.M_MODO_F5 = false; M.M_MODO_F4 = true; M.M_PREV_F4 = true; M.E0_REPOSO = false;
+  }
+
+  resetTracker(id);
+  plcScan(0);
+  logEv(`📋 Seleccionado ${CASES_INFO[id].title}`);
+}
+
+function toggleAutoDemo() {
+  if (autoDemo.running) {
+    stopAutoDemo();
+    return;
+  }
+  const id = tracker.activeCase;
+  selectCase(id, true);
+  autoDemo = { running: true, caseId: id, phase: 0, waitUntil: performance.now() + 250 };
+  logEv(`⚡ Iniciando Auto-Demo del Caso ${id}...`);
+}
+
+function stopAutoDemo() {
+  if (autoDemo.running) {
+    autoDemo.running = false;
+    btnCtrl.negro1Held = btnCtrl.negro2Held = btnCtrl.rojo1Held = false;
+    logEv("⏹ Auto-Demo detenido.");
+  }
+}
+
+function stepAutoDemo() {
+  if (!autoDemo.running) return;
+  const now = performance.now();
+  if (now < autoDemo.waitUntil) return;
+
+  const c = autoDemo.caseId;
+  const p = autoDemo.phase;
+
+  if (c === 1) {
+    if (p === 0) { pulseButtonVirtual("negro1", 180); autoDemo.phase = 1; autoDemo.waitUntil = now + 400; }
+    else if (p === 1 && tracker.completedCycle && M.E3A_DERECHA) {
+      logEv("⚡ Auto-Demo Caso 1 completado (ciclo continuo F1 verificado).");
+      autoDemo.running = false;
+    }
+  } else if (c === 2) {
+    if (p === 0) { pulseButtonVirtual("negro2", 180); autoDemo.phase = 1; autoDemo.waitUntil = now + 400; }
+    else if (p === 1 && tracker.completedCycle && M.E3B_DIAG_IDA) {
+      logEv("⚡ Auto-Demo Caso 2 completado (diagonal 45° continua F1 verificada).");
+      autoDemo.running = false;
+    }
+  } else if (c === 3) {
+    if (p === 0) { pulseButtonVirtual("negro1", 180); autoDemo.phase = 1; autoDemo.waitUntil = now + 600; }
+    else if (p === 1 && M.E5A_ARRIBA && phys.y > 0.45) {
+      pulseButtonVirtual("rojo1", 200);
+      autoDemo.phase = 2;
+      autoDemo.waitUntil = now + 500;
+    } else if (p === 2 && M.E0_REPOSO && tracker.completedCycle) {
+      logEv("⚡ Auto-Demo Caso 3 completado (A2 Paro Fin de Ciclo limpio en E0_REPOSO).");
+      autoDemo.running = false;
+    }
+  } else if (c === 4) {
+    if (p === 0) { pulseButtonVirtual("negro1", 180); autoDemo.phase = 1; autoDemo.waitUntil = now + 500; }
+    else if (p === 1 && tracker.completedCycle && M.E0_REPOSO) {
+      logEv("⚡ Auto-Demo Caso 4 completado (1 ciclo completo en A2 10 y parada automática).");
+      autoDemo.running = false;
+    }
+  } else if (c === 5) {
+    if (p === 0) {
+      pulseButtonVirtual("negro1", 160);
+      autoDemo.phase = 1;
+      autoDemo.waitUntil = now + 650;
+    } else if (p === 1) {
+      if (tracker.completedCycle && M.E0_REPOSO) {
+        logEv("⚡ Auto-Demo Caso 5 completado (recorrido etapa a etapa F5).");
+        autoDemo.running = false;
+        return;
+      }
+      const readyToAdvance =
+        (M.E1_HOMING && I.FC_X0 && I.FC_Y0) ||
+        (M.E3A_DERECHA && I.FC_X1) ||
+        (M.E4A_PISTON_ESQ1 && M.M_T_EST_DN) ||
+        (M.E4B_METE_ESQ1 && M.M_T_WD_DN) ||
+        (M.E5A_ARRIBA && I.FC_Y1) ||
+        (M.E6_PISTON_DEST && M.M_T_EST_DN) ||
+        (M.E6B_METE_DEST && M.M_T_WD_DN) ||
+        (M.E7A_IZQUIERDA && I.FC_X0) ||
+        (M.E7C_PISTON_ESQ3 && M.M_T_EST_DN) ||
+        (M.E7D_METE_ESQ3 && M.M_T_WD_DN) ||
+        (M.E8A_ABAJO && I.FC_Y0);
+      if (readyToAdvance) {
+        pulseButtonVirtual("negro1", 150);
+        autoDemo.waitUntil = now + 550;
+      }
+    }
+  } else if (c === 6) {
+    if (p === 0) { pulseButtonVirtual("negro1", 180); autoDemo.phase = 1; autoDemo.waitUntil = now + 500; }
+    else if (p === 1 && M.E3A_DERECHA && phys.x >= 0.58) {
+      btnCtrl.emergLatched = true; I.SEL_DIAGONAL = false;
+      logEv("🛑 Auto-Demo: Pulsado Botón Rojo 2 -> Estado D1");
+      autoDemo.phase = 2; autoDemo.waitUntil = now + 1400;
+    } else if (p === 2) {
+      btnCtrl.emergLatched = false; I.SEL_DIAGONAL = true;
+      logEv("🔓 Auto-Demo: Suelto Botón Rojo 2 -> Estado D2 (Diagnóstico)");
+      autoDemo.phase = 3; autoDemo.waitUntil = now + 1200;
+    } else if (p === 3) {
+      pulseButtonVirtual("rojo1", 220);
+      logEv("🔄 Auto-Demo: Pulsado Botón Rojo 1 -> Rearme D2 → A6");
+      autoDemo.phase = 4; autoDemo.waitUntil = now + 400;
+    } else if (p === 4 && M.E0_REPOSO && !M.M_ESTADO_A6) {
+      logEv("⚡ Auto-Demo Caso 6 completado (Emergencia D1 → D2 → Rearme A6 → A1).");
+      autoDemo.running = false;
+    }
+  } else if (c === 7) {
+    if (p === 0) {
+      displaceManualCarriage();
+      btnCtrl.negro1Held = true;
+      autoDemo.phase = 1; autoDemo.waitUntil = now + 1100;
+    } else if (p === 1) {
+      btnCtrl.negro1Held = false;
+      btnCtrl.negro2Held = true;
+      autoDemo.phase = 2; autoDemo.waitUntil = now + 950;
+    } else if (p === 2) {
+      btnCtrl.negro2Held = false;
+      btnCtrl.negro1Held = true;
+      autoDemo.phase = 3; autoDemo.waitUntil = now + 900;
+    } else if (p === 3) {
+      btnCtrl.negro1Held = false;
+      I.SEL_M0 = false; I.SEL_M1 = false; // Salir de 11 -> 00 dispara A6
+      logEv("🔄 Auto-Demo: Selectores fuera de 11 → 00 (dispara A6 automático)");
+      autoDemo.phase = 4; autoDemo.waitUntil = now + 400;
+    } else if (p === 4 && M.E0_REPOSO && !M.M_ESTADO_A6) {
+      logEv("⚡ Auto-Demo Caso 7 completado (Manual F4 → Retorno A6 pistón + ejes → A1).");
+      autoDemo.running = false;
+    }
+  }
+}
+
+// =========================================================================
+// 5. RENDERIZADO CANVAS 2D: MESA XY #3 + CILINDRO V1 5/2 BIESTABLE
+// =========================================================================
+const canvas = document.getElementById("plantCanvas");
+const ctx = canvas.getContext("2d");
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawCanvas() {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Subtle background grid
+  ctx.strokeStyle = "#121e36";
+  ctx.lineWidth = 1;
+  for (let gx = 0; gx < W; gx += 28) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+  for (let gy = 0; gy < H; gy += 28) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+  // =========================================================
+  // ZONA IZQUIERDA: MESA XY #3 (x: 10..550)
+  // =========================================================
+  const gx0 = 120, gx1 = 440; // ancho 320
+  const gy0 = 368, gy1 = 92;  // alto 276 (Ymin abajo, Ymax arriba)
+
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "bold 12px Segoe UI";
+  ctx.textAlign = "center";
+  ctx.fillText("MESA XY #3 — PÓRTICO DE POSICIONAMIENTO 2 EJES", 280, 22);
+
+  // Marco aluminio de la mesa
+  ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
+  roundRect(gx0 - 38, gy1 - 36, (gx1 - gx0) + 76, (gy0 - gy1) + 72, 10);
+  ctx.fill();
+  ctx.strokeStyle = "#475569";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Correas dentadas animadas (arriba X, izquierda Y)
+  const beltOffX = (phys.x * 80) % 12;
+  const beltOffY = (phys.y * 80) % 12;
+  ctx.strokeStyle = "#64748b";
+  ctx.lineWidth = 3;
+  ctx.setLineDash([5, 5]);
+  ctx.lineDashOffset = -beltOffX;
+  ctx.beginPath(); ctx.moveTo(gx0 - 14, gy1 - 20); ctx.lineTo(gx1 + 14, gy1 - 20); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(gx0 - 14, gy0 + 20); ctx.lineTo(gx1 + 14, gy0 + 20); ctx.stroke();
+  ctx.lineDashOffset = beltOffY;
+  ctx.beginPath(); ctx.moveTo(gx0 - 20, gy1 - 14); ctx.lineTo(gx0 - 20, gy0 + 14); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(gx1 + 20, gy1 - 14); ctx.lineTo(gx1 + 20, gy0 + 14); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Guías teóricas de trayectoria (Cuadrado vs Diagonal 45°)
+  if (!M.M_RUTA_DIAG) {
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 6]);
+    ctx.strokeRect(gx0, gy1, gx1 - gx0, gy0 - gy1);
+    ctx.setLineDash([]);
+  } else {
+    ctx.strokeStyle = "rgba(192, 132, 252, 0.32)";
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([7, 6]);
+    ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx1, gy1); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Rastro luminoso de trayectoria recorrida
+  if (phys.trail.length > 1) {
+    for (let i = 1; i < phys.trail.length; i++) {
+      const a = phys.trail[i - 1], b = phys.trail[i];
+      const ax = gx0 + a.x * (gx1 - gx0), ay = gy0 - a.y * (gy0 - gy1);
+      const bx = gx0 + b.x * (gx1 - gx0), by = gy0 - b.y * (gy0 - gy1);
+      ctx.strokeStyle = b.type === "diag" ? "#c084fc" : (b.type === "a6" ? "#f59e0b" : (b.type === "manual" ? "#94a3b8" : "#38bdf8"));
+      ctx.lineWidth = 3.5;
+      ctx.shadowColor = ctx.strokeStyle;
+      ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+  }
+
+  // Marcadores de esquinas (donde actúa pistón vs origen sin pistón)
+  function drawCornerNode(cx, cy, title, sub, activeZone, isOrigin) {
+    ctx.fillStyle = isOrigin ? "rgba(100,116,139,0.22)" : (activeZone ? "rgba(251,146,60,0.20)" : "rgba(30,41,59,0.5)");
+    ctx.strokeStyle = isOrigin ? "#64748b" : (activeZone ? "#fb923c" : "#334155");
+    ctx.lineWidth = 1.5;
+    roundRect(cx - 38, cy - 20, 76, 40, 6);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = isOrigin ? "#cbd5e1" : (activeZone ? "#fed7aa" : "#64748b");
+    ctx.font = "bold 9px Segoe UI"; ctx.textAlign = "center";
+    ctx.fillText(title, cx, cy - 4);
+    ctx.font = "8.5px monospace";
+    ctx.fillText(sub, cx, cy + 9);
+  }
+  drawCornerNode(gx0, gy0, "ORIGEN (0,0)", "Sin Pistón", false, true);
+  drawCornerNode(gx1, gy0, "ESQ. 1 (1,0)", M.M_RUTA_DIAG ? "No usa Diag" : "Pistón V1", !M.M_RUTA_DIAG, false);
+  drawCornerNode(gx1, gy1, "DESTINO (1,1)", "Pistón V1", true, false);
+  drawCornerNode(gx0, gy1, "ESQ. 3 (0,1)", M.M_RUTA_DIAG ? "No usa Diag" : "Pistón V1", !M.M_RUTA_DIAG, false);
+
+  // Pulsos visuales cuando el pistón actúa en una esquina
+  phys.cornerStamps.forEach(s => {
+    const sx = gx0 + s.x * (gx1 - gx0), sy = gy0 - s.y * (gy0 - gy1);
+    ctx.save();
+    ctx.globalAlpha = s.alpha;
+    ctx.strokeStyle = "#fb923c";
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(sx, sy, 26 + (1 - s.alpha) * 14, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#fdba74";
+    ctx.font = "bold 10px Segoe UI"; ctx.textAlign = "center";
+    ctx.fillText(s.label, sx, sy - 27);
+    ctx.restore();
+  });
+
+  // Posición actual del carro
+  const px = gx0 + phys.x * (gx1 - gx0);
+  const py = gy0 - phys.y * (gy0 - gy1);
+
+  // Puente móvil vertical (Eje X) y riel horizontal (Eje Y)
+  ctx.strokeStyle = "#64748b";
+  ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(px, gy1 - 24); ctx.lineTo(px, gy0 + 24); ctx.stroke();
+  ctx.strokeStyle = "#475569";
+  ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(gx0 - 24, py); ctx.lineTo(gx1 + 24, py); ctx.stroke();
+
+  // 4 Finales de Carrera (Cintas de Colores exactas)
+  function drawLimitSwitch(lx, ly, color, title, addr, active, align) {
+    ctx.save();
+    if (active) {
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 16;
+    }
+    ctx.fillStyle = active ? color : "#1e293b";
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.5;
+    roundRect(lx - 11, ly - 11, 22, 22, 5);
+    ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = active ? "#020617" : color;
+    ctx.font = "bold 9px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(active ? "1" : "0", lx, ly + 3);
+
+    // Texto descriptivo
+    ctx.textAlign = align;
+    const tx = align === "right" ? lx - 16 : (align === "left" ? lx + 16 : lx);
+    const ty = align === "center" ? (ly > 250 ? ly + 23 : ly - 24) : ly - 3;
+    ctx.fillStyle = active ? "#ffffff" : color;
+    ctx.font = "bold 10px Segoe UI";
+    ctx.fillText(title, tx, ty);
+    ctx.fillStyle = active ? "#bbf7d0" : "#94a3b8";
+    ctx.font = "9.5px monospace";
+    ctx.fillText(addr, tx, ty + 12);
+    ctx.restore();
+  }
+
+  // FC4 Azul Xmin %I0.0 (Izquierda), FC3 Verde Xmax %I0.1 (Derecha), FC1 Naranja Ymin %I0.2 (Abajo), FC2 Amarilla Ymax %I0.3 (Arriba)
+  drawLimitSwitch(gx0 - 28, (gy0 + gy1) / 2, "#3b82f6", "FC4 Azul Xmin", "%I0.0 FC_X0", I.FC_X0, "right");
+  drawLimitSwitch(gx1 + 28, (gy0 + gy1) / 2, "#22c55e", "FC3 Verde Xmax", "%I0.1 FC_X1", I.FC_X1, "left");
+  drawLimitSwitch((gx0 + gx1) / 2, gy0 + 28, "#f97316", "FC1 Naranja Ymin", "%I0.2 FC_Y0", I.FC_Y0, "center");
+  drawLimitSwitch((gx0 + gx1) / 2, gy1 - 28, "#eab308", "FC2 Amarilla Ymax", "%I0.3 FC_Y1", I.FC_Y1, "center");
+
+  // Badges de dirección de motores (K2x X+, K1x X-, K2y Y+, K1y Y-)
+  function drawMotorBadge(bx, by, label, sub, active) {
+    ctx.save();
+    ctx.fillStyle = active ? "#0284c7" : "#0f172a";
+    ctx.strokeStyle = active ? "#7dd3fc" : "#334155";
+    ctx.lineWidth = active ? 2 : 1;
+    if (active) { ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 12; }
+    roundRect(bx - 39, by - 14, 78, 28, 6);
+    ctx.fill(); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = active ? "#ffffff" : "#64748b";
+    ctx.font = "bold 9.5px monospace"; ctx.textAlign = "center";
+    ctx.fillText(label, bx, by - 2);
+    ctx.font = "8.5px monospace";
+    ctx.fillStyle = active ? "#e0f2fe" : "#475569";
+    ctx.fillText(sub, bx, by + 9);
+    ctx.restore();
+  }
+  drawMotorBadge(52,  (gy0 + gy1) / 2 + 52, "◀ K1x X-", "%Q0.1", Q.KM_X_NEG);
+  drawMotorBadge(504, (gy0 + gy1) / 2 + 52, "K2x X+ ▶", "%Q0.0", Q.KM_X_POS);
+  drawMotorBadge(gx1 - 45, 50,  "▲ K2y Y+", "%Q0.2", Q.KM_Y_POS);
+  drawMotorBadge(gx1 - 45, 434, "▼ K1y Y-", "%Q0.3", Q.KM_Y_NEG);
+
+  // Carro / Cabezal móvil XY
+  ctx.save();
+  const headColor = M.M_ESTADO_D ? "#dc2626" : (M.M_ESTADO_A6 ? "#d97706" : (M.M_MODO_F4 ? "#7c3aed" : "#0284c7"));
+  ctx.fillStyle = headColor;
+  ctx.strokeStyle = "#f8fafc";
+  ctx.lineWidth = 2.5;
+  ctx.shadowColor = headColor;
+  ctx.shadowBlur = 12;
+  roundRect(px - 19, py - 19, 38, 38, 7);
+  ctx.fill(); ctx.stroke();
+  ctx.shadowBlur = 0;
+
+  // Indicador de acoplamiento del pistón sobre el cabezal
+  ctx.fillStyle = phys.piston > 0.5 ? "#fb923c" : "#0f172a";
+  ctx.beginPath(); ctx.arc(px, py, 6 + phys.piston * 5, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.restore();
+
+  // Nota rápida de arrastre manual en la mesa
+  ctx.fillStyle = "#64748b";
+  ctx.font = "9.5px Segoe UI"; ctx.textAlign = "left";
+  ctx.fillText("Tip: Arrastra el carro con el mouse cuando esté detenido (ideal en F4 para probar A6).", 18, 444);
+
+  // =========================================================
+  // DIVISOR CENTRAL
+  // =========================================================
+  ctx.strokeStyle = "#2c3e5e";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(556, 12); ctx.lineTo(556, H - 12); ctx.stroke();
+
+  // =========================================================
+  // ZONA DERECHA: CILINDRO DOBLE EFECTO + VÁLVULA 5/2 V1
+  // =========================================================
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "bold 12px Segoe UI";
+  ctx.textAlign = "center";
+  ctx.fillText("NEUMÁTICA — VÁLVULA 5/2 BIESTABLE V1 + CILINDRO", 718, 22);
+
+  // --- Cilindro Doble Efecto ---
+  const cylX = 584, cylY = 66, cylW = 136, cylH = 58;
+  const pistonTravel = phys.piston * (cylW - 36); // 0..100 px
+  const headX = cylX + 12 + pistonTravel;
+
+  // Cámara trasera (Extender / Puerto 4) y Cámara delantera (Retraer / Puerto 2)
+  const extPress = phys.v1Spool === "ext";
+  const retPress = phys.v1Spool === "ret";
+
+  // Fondo cilindro
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(cylX, cylY, cylW, cylH);
+
+  // Aire en cámara trasera (izquierda del émbolo)
+  ctx.fillStyle = extPress ? "rgba(239, 68, 68, 0.34)" : "rgba(59, 130, 246, 0.18)";
+  ctx.fillRect(cylX + 3, cylY + 3, Math.max(0, headX - cylX - 3), cylH - 6);
+
+  // Aire en cámara delantera (derecha del émbolo)
+  ctx.fillStyle = retPress ? "rgba(56, 189, 248, 0.34)" : "rgba(59, 130, 246, 0.18)";
+  ctx.fillRect(headX + 14, cylY + 3, Math.max(0, (cylX + cylW - 3) - (headX + 14)), cylH - 6);
+
+  // Camisa del cilindro
+  ctx.strokeStyle = "#94a3b8";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(cylX, cylY, cylW, cylH);
+
+  // Vástago saliendo hacia la derecha
+  const rodLen = 112;
+  ctx.fillStyle = "#cbd5e1";
+  ctx.fillRect(headX + 14, cylY + cylH / 2 - 7, (cylX + cylW - headX - 14) + 12 + phys.piston * (rodLen - 16), 14);
+  ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.5;
+  ctx.strokeRect(headX + 14, cylY + cylH / 2 - 7, (cylX + cylW - headX - 14) + 12 + phys.piston * (rodLen - 16), 14);
+
+  // Punta actuadora del vástago
+  const tipX = cylX + cylW + 12 + phys.piston * (rodLen - 16);
+  ctx.fillStyle = phys.piston > 0.9 ? "#fb923c" : "#64748b";
+  roundRect(tipX, cylY + cylH / 2 - 12, 12, 24, 3);
+  ctx.fill();
+
+  // Émbolo interno
+  ctx.fillStyle = "#e2e8f0";
+  ctx.fillRect(headX, cylY + 4, 14, cylH - 8);
+  ctx.fillStyle = "#020617";
+  ctx.fillRect(headX + 4, cylY + 4, 6, cylH - 8);
+
+  // Etiquetas cilindro
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "bold 10px Segoe UI"; ctx.textAlign = "left";
+  ctx.fillText("CILINDRO DOBLE EFECTO", cylX, cylY - 9);
+  ctx.fillStyle = phys.piston > 0.9 ? "#fdba74" : (phys.piston < 0.1 ? "#7dd3fc" : "#fde68a");
+  ctx.font = "bold 10.5px monospace";
+  const pistStatus = phys.piston >= 0.97 ? "EXTENDIDO (100%)" : (phys.piston <= 0.03 ? "RETRAÍDO (0%)" : `CARRERA ${Math.round(phys.piston * 100)}%`);
+  ctx.fillText(pistStatus, cylX + 142, cylY - 9);
+
+  // --- Líneas de aire comprimido animadas entre V1 y Cilindro ---
+  const vX = 656, vY = 258, vW = 124, vH = 60;
+  const p4X = vX + 34, p2X = vX + 90; // Puertos 4 (Saca) y 2 (Mete) en parte superior de V1
+  const cylPortRearX = cylX + 14, cylPortFrontX = cylX + cylW - 14;
+  const cylPortY = cylY + cylH;
+
+  function drawAirTube(xStart, yStart, xEnd, yEnd, elbowY, pressurized, pressColor) {
+    ctx.save();
+    ctx.strokeStyle = pressurized ? pressColor : "#3b82f6";
+    ctx.lineWidth = pressurized ? 4.5 : 3;
+    ctx.globalAlpha = pressurized ? 0.95 : 0.45;
+    if (pressurized) { ctx.shadowColor = pressColor; ctx.shadowBlur = 8; }
+    ctx.beginPath();
+    ctx.moveTo(xStart, yStart);
+    ctx.lineTo(xStart, elbowY);
+    ctx.lineTo(xEnd, elbowY);
+    ctx.lineTo(xEnd, yEnd);
+    ctx.stroke();
+
+    // Partículas de flujo animado en tubo presurizado
+    if (pressurized) {
+      ctx.setLineDash([5, 11]);
+      ctx.lineDashOffset = -phys.airPhase;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(xStart, yStart);
+      ctx.lineTo(xStart, elbowY);
+      ctx.lineTo(xEnd, elbowY);
+      ctx.lineTo(xEnd, yEnd);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
+
+  // Tubo 4 -> Cámara trasera (Saca), Tubo 2 -> Cámara delantera (Mete)
+  drawAirTube(p4X, vY, cylPortRearX, cylPortY, 192, extPress, "#ef4444");
+  drawAirTube(p2X, vY, cylPortFrontX, cylPortY, 214, retPress, "#38bdf8");
+
+  ctx.fillStyle = extPress ? "#fca5a5" : "#60a5fa";
+  ctx.font = "bold 9px monospace"; ctx.textAlign = "left";
+  ctx.fillText(extPress ? "4: AIRE PRESIÓN (SACA)" : "4: ESCAPE", 574, 184);
+  ctx.fillStyle = retPress ? "#7dd3fc" : "#60a5fa";
+  ctx.textAlign = "right";
+  ctx.fillText(retPress ? "2: AIRE PRESIÓN (METE)" : "2: ESCAPE", 862, 232);
+
+  // --- Válvula 5/2 Biestable V1 + Bobinas 14 y 12 + LEDs Naranja ---
+  // Cuerpo central 5/2 (2 cámaras)
+  ctx.fillStyle = "#1e293b";
+  ctx.strokeStyle = "#94a3b8";
+  ctx.lineWidth = 2;
+  ctx.fillRect(vX, vY, vW, vH);
+  ctx.strokeRect(vX, vY, vW, vH);
+  ctx.beginPath(); ctx.moveTo(vX + vW / 2, vY); ctx.lineTo(vX + vW / 2, vY + vH); ctx.stroke();
+
+  // Resaltar cámara activa según spool biestable
+  ctx.fillStyle = extPress ? "rgba(239,68,68,0.22)" : "rgba(56,189,248,0.22)";
+  ctx.fillRect(extPress ? vX + 2 : vX + vW / 2 + 2, vY + 2, vW / 2 - 4, vH - 4);
+
+  // Símbolos simplificados dentro de las 2 casillas de V1
+  ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.6;
+  // Casilla izquierda (Saca: 1->4, 2->3)
+  ctx.beginPath(); ctx.moveTo(vX + 22, vY + vH - 8); ctx.lineTo(vX + 22, vY + 8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(vX + 42, vY + 8); ctx.lineTo(vX + 42, vY + vH - 8); ctx.stroke();
+  // Casilla derecha (Mete: 1->2, 4->5)
+  ctx.beginPath(); ctx.moveTo(vX + 82, vY + vH - 8); ctx.lineTo(vX + 102, vY + 8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(vX + 102, vY + vH - 8); ctx.lineTo(vX + 82, vY + 8); ctx.stroke();
+
+  // Puertos etiqueta
+  ctx.fillStyle = "#94a3b8"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center";
+  ctx.fillText("4", p4X, vY - 4);
+  ctx.fillText("2", p2X, vY - 4);
+  ctx.fillText("5   1   3", vX + vW / 2, vY + vH + 12);
+
+  // Línea suministro Aire 6 bar al Puerto 1
+  const supX = vX + vW / 2;
+  ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(supX, vY + vH + 15); ctx.lineTo(supX, 376); ctx.stroke();
+  ctx.fillStyle = "#0c4a6e"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.5;
+  roundRect(supX - 58, 376, 116, 24, 6);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#e0f2fe"; ctx.font = "bold 9.5px monospace";
+  ctx.fillText("FRL AIRE (P1) 6 bar", supX, 392);
+
+  // Bobina 14 (%Q0.4 Saca) a la izquierda + LED Naranja
+  function drawCoil(cx, cy, title, addr, on) {
+    ctx.save();
+    ctx.fillStyle = on ? "#7c2d12" : "#18181b";
+    ctx.strokeStyle = on ? "#fb923c" : "#52525b";
+    ctx.lineWidth = 2;
+    roundRect(cx, cy, 64, 52, 6);
+    ctx.fill(); ctx.stroke();
+
+    // LED Naranja de la válvula
+    ctx.beginPath();
+    ctx.arc(cx + 32, cy + 14, 7, 0, Math.PI * 2);
+    ctx.fillStyle = on ? "#ff7b00" : "#3f3f46";
+    if (on) { ctx.shadowColor = "#ff7b00"; ctx.shadowBlur = 14; }
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = on ? "#fed7aa" : "#71717a";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = on ? "#fff7ed" : "#cbd5e1";
+    ctx.font = "bold 9px monospace"; ctx.textAlign = "center";
+    ctx.fillText(title, cx + 32, cy + 32);
+    ctx.fillStyle = on ? "#fdba74" : "#94a3b8";
+    ctx.font = "8.5px monospace";
+    ctx.fillText(addr, cx + 32, cy + 44);
+    ctx.restore();
+  }
+
+  drawCoil(vX - 70, vY + 4, "BOB. 14", "%Q0.4 SACA", Q.EV_PISTON);
+  drawCoil(vX + vW + 6, vY + 4, "BOB. 12", "%Q0.5 METE", Q.EV_PISTON_IN);
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "bold 9.5px Segoe UI"; ctx.textAlign = "center";
+  ctx.fillText(`V1 5/2 Biestable (${phys.v1Spool === "ext" ? "SPOOL: EXTENDER" : "SPOOL: RETRAER"})`, 718, 355);
+
+  // Nota contextual de actuación de pistón según receta
+  ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
+  roundRect(574, 410, 288, 36, 6);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = M.M_MODO_F4 ? "#d8b4fe" : (M.M_RUTA_DIAG ? "#e9d5ff" : "#bae6fd");
+  ctx.font = "bold 9.5px Segoe UI"; ctx.textAlign = "center";
+  const ruleLine1 = M.M_MODO_F4
+    ? "Manual F4: Negro 1 (%I0.7) Saca | Negro 2 (%I1.1) Mete"
+    : (M.M_RUTA_DIAG
+      ? "Modo Diagonal 45°: Pistón actúa en (Xmax, Ymax)"
+      : "Modo Cuadrado: Pistón actúa en 3 esquinas (nunca Origen)");
+  const ruleLine2 = M.M_MODO_F4
+    ? "Al salir de 11 entra a A6 y retrae el pistón automáticamente"
+    : (M.M_RUTA_DIAG
+      ? "Tiempos V1: 1.0 s Saca (%Q0.4) + 0.8 s Mete (%Q0.5)"
+      : "Esq.1 (Xmax,Ymin) · Esq.2 (Xmax,Ymax) · Esq.3 (Xmin,Ymax)");
+  ctx.fillText(ruleLine1, 718, 425);
+  ctx.fillStyle = "#94a3b8"; ctx.font = "9px Segoe UI";
+  ctx.fillText(ruleLine2, 718, 439);
+}
+
+// =========================================================================
+// 6. INTERACCIÓN DE ARRASTRE MANUAL DEL CARRO EN LA MESA XY
+// =========================================================================
+function canvasPtToXY(ev) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const cx = (ev.clientX - rect.left) * scaleX;
+  const cy = (ev.clientY - rect.top) * scaleY;
+  const gx0 = 120, gx1 = 440, gy0 = 368, gy1 = 92;
+  return {
+    cx, cy,
+    nx: Math.max(0, Math.min(1, (cx - gx0) / (gx1 - gx0))),
+    ny: Math.max(0, Math.min(1, (gy0 - cy) / (gy0 - gy1)))
+  };
+}
+
+canvas.addEventListener("pointerdown", (ev) => {
+  const { cx, cy } = canvasPtToXY(ev);
+  if (cx > 556) return;
+  const gx0 = 120, gx1 = 440, gy0 = 368, gy1 = 92;
+  const px = gx0 + phys.x * (gx1 - gx0);
+  const py = gy0 - phys.y * (gy0 - gy1);
+  const motorsIdle = !(Q.KM_X_POS || Q.KM_X_NEG || Q.KM_Y_POS || Q.KM_Y_NEG);
+  if (motorsIdle && Math.hypot(cx - px, cy - py) <= 36) {
+    phys.dragging = true;
+    canvas.setPointerCapture(ev.pointerId);
+  }
+});
+canvas.addEventListener("pointermove", (ev) => {
+  if (!phys.dragging) return;
+  const { nx, ny } = canvasPtToXY(ev);
+  phys.x = nx; phys.y = ny;
+});
+canvas.addEventListener("pointerup", () => { phys.dragging = false; });
+canvas.addEventListener("pointercancel", () => { phys.dragging = false; });
+
+// =========================================================================
+// 7. ACTUALIZACIÓN COMPLETA DEL DOM (UI, LEDs, GEMMA, GRAFCET, EXPLAINER)
+// =========================================================================
+function updateUI() {
+  // Header badges
+  const recEl = document.getElementById("hdrRecipe");
+  recEl.textContent = M.M_RUTA_DIAG ? "RECETA: DIAGONAL 45° (1)" : "RECETA: CUADRADO (0)";
+  recEl.style.color = M.M_RUTA_DIAG ? "#d8b4fe" : "#38bdf8";
+
+  const gCode = getActiveGemmaCode();
+  const gEl = document.getElementById("hdrGemma");
+  gEl.textContent = `GEMMA: ${gCode}`;
+  gEl.style.color = (gCode === "D1" || gCode === "D2") ? "#f87171" : (gCode === "A6" || gCode === "F5" || gCode === "F4" ? "#fbbf24" : "#4ade80");
+
+  document.getElementById("hdrStage").textContent = `ETAPA: ${getActiveStageLabel()}`;
+
+  // Posición y contador
+  document.getElementById("posLabel").textContent =
+    `X=${Math.round(phys.x * 100)}% Y=${Math.round(phys.y * 100)}% | Pistón=${Math.round(phys.piston * 100)}% (${phys.v1Spool === "ext" ? "V1 Extend" : "V1 Retract"})`;
+  document.getElementById("mCiclos").textContent = M.MW_CONT_CICLOS;
+
+  // Timers
+  document.getElementById("tEstVal").textContent = `${DB_Timers.estET.toFixed(2)} s`;
+  document.getElementById("tEstBits").textContent = `IN=${M.M_T_EST_IN ? 1 : 0} Q=${M.M_T_EST_DN ? 1 : 0}`;
+  const barEst = document.getElementById("tEstBar");
+  barEst.style.width = `${(DB_Timers.estET / 1.0) * 100}%`;
+  barEst.classList.toggle("done", M.M_T_EST_DN);
+
+  document.getElementById("tRetVal").textContent = `${DB_Timers.wdET.toFixed(2)} s`;
+  document.getElementById("tRetBits").textContent = `IN=${M.M_T_WD_IN ? 1 : 0} Q=${M.M_T_WD_DN ? 1 : 0}`;
+  const barRet = document.getElementById("tRetBar");
+  barRet.style.width = `${(DB_Timers.wdET / 0.8) * 100}%`;
+  barRet.classList.toggle("done", M.M_T_WD_DN);
+
+  document.getElementById("tPauVal").textContent = `${DB_Timers.pausaET.toFixed(2)} s`;
+  document.getElementById("tPauBits").textContent = `IN=${M.M_T_PAUSA_IN ? 1 : 0} Q=${M.M_T_PAUSA_DN ? 1 : 0}`;
+  const barPau = document.getElementById("tPauBar");
+  barPau.style.width = `${(DB_Timers.pausaET / 1.5) * 100}%`;
+  barPau.classList.toggle("done", M.M_T_PAUSA_DN);
+
+  // Torreta Luminosa 3 colores
+  document.getElementById("lampVerde").className = "tlamp" + (Q.H_VERDE ? " green-on" : "");
+  document.getElementById("lampRojo").className  = "tlamp" + (Q.H_ROJO  ? " red-on" : "");
+  document.getElementById("lampAmbar").className = "tlamp" + (Q.H_AMBAR ? " amber-on" : "");
+
+  // Interruptores 1 y 2 + tabla de modos
+  document.getElementById("rocker1").classList.toggle("on", I.SEL_M0);
+  document.getElementById("swState1").textContent = I.SEL_M0 ? "1 (Der)" : "0 (Izq)";
+  document.getElementById("swState1").classList.toggle("on", I.SEL_M0);
+
+  document.getElementById("rocker2").classList.toggle("on", I.SEL_M1);
+  document.getElementById("swState2").textContent = I.SEL_M1 ? "1 (Der)" : "0 (Izq)";
+  document.getElementById("swState2").classList.toggle("on", I.SEL_M1);
+
+  document.getElementById("mr00").classList.toggle("active", M.M_MODO_F1);
+  document.getElementById("mr10").classList.toggle("active", M.M_MODO_A2);
+  document.getElementById("mr01").classList.toggle("active", M.M_MODO_F5);
+  document.getElementById("mr11").classList.toggle("active", M.M_MODO_F4);
+
+  // Pulsadores visuales
+  document.getElementById("btnNegro1").classList.toggle("pressed", I.S_MARCHA);
+  document.getElementById("btnNegro2").classList.toggle("pressed", I.S_EMERG);
+  document.getElementById("btnRojo1").classList.toggle("pressed", !I.S_PARO_REARME);
+  document.getElementById("btnRojo2").classList.toggle("pressed", !I.SEL_DIAGONAL);
+  document.getElementById("addrRojo2").textContent = I.SEL_DIAGONAL ? "%I0.6 = 1 (Suelto)" : "%I0.6 = 0 (ENCLAVADO)";
+
+  // Matriz GEMMA
+  const gMap = {
+    gA1: ["on-a", gCode === "A1"],
+    gA2: ["on-a", gCode === "A2"],
+    gA6: ["on-a", gCode === "A6"],
+    gF1: ["on-f", gCode === "F1"],
+    gF4: ["on-f", gCode === "F4"],
+    gF5: ["on-f", gCode === "F5"],
+    gD1: ["on-d", gCode === "D1"],
+    gD2: ["on-d", gCode === "D2"]
+  };
+  Object.entries(gMap).forEach(([id, [cls, active]]) => {
+    document.getElementById(id).className = "gbox" + (active ? " " + cls : "");
+  });
+  const pf = document.getElementById("paroFinBadge");
+  pf.textContent = `M_PARO_FIN_CICLO=${M.M_PARO_FIN_CICLO ? 1 : 0}`;
+  pf.style.color = M.M_PARO_FIN_CICLO ? "#fbbf24" : "#64748b";
+
+  // Etapas GRAFCET (Cuadrado + Diagonal + Base)
+  const setSt = (id, active, cls = "on") => {
+    document.getElementById(id).className = "st" + (active ? " " + cls : "");
+  };
+  setSt("st_E0", M.E0_REPOSO);
+  setSt("st_E1", M.E1_HOMING);
+  setSt("st_E9", M.E9_EVAL_CICLO);
+  setSt("st_A6", M.M_ESTADO_A6, "on-a6");
+  setSt("st_D",  M.M_ESTADO_D, "on-d");
+
+  setSt("st_E3A", M.E3A_DERECHA);
+  setSt("st_E4A", M.E4A_PISTON_ESQ1, "on-piston");
+  setSt("st_E4B", M.E4B_METE_ESQ1, "on-piston");
+  setSt("st_E5A", M.E5A_ARRIBA);
+  setSt("st_E6_sq",  M.E6_PISTON_DEST && !M.M_RUTA_DIAG, "on-piston");
+  setSt("st_E6B_sq", M.E6B_METE_DEST  && !M.M_RUTA_DIAG, "on-piston");
+  setSt("st_E7A", M.E7A_IZQUIERDA);
+  setSt("st_E7C", M.E7C_PISTON_ESQ3, "on-piston");
+  setSt("st_E7D", M.E7D_METE_ESQ3, "on-piston");
+  setSt("st_E8A", M.E8A_ABAJO);
+
+  setSt("st_E3B", M.E3B_DIAG_IDA);
+  setSt("st_E6_dg",  M.E6_PISTON_DEST && M.M_RUTA_DIAG, "on-piston");
+  setSt("st_E6B_dg", M.E6B_METE_DEST  && M.M_RUTA_DIAG, "on-piston");
+  setSt("st_E7B", M.E7B_DIAG_VUELTA);
+
+  // CPU S7-1200 LEDs (DIa, DIb, DQa, DQb)
+  document.getElementById("ledErr").className   = "led-sq" + (M.M_ESTADO_D ? " err" : "");
+  document.getElementById("ledMaint").className = "led-sq" + (M.M_ESTADO_A6 || M.M_MODO_F4 || M.M_MODO_F5 ? " maint" : "");
+
+  const diA = [I.FC_X0, I.FC_X1, I.FC_Y0, I.FC_Y1, null, null, I.SEL_DIAGONAL, I.S_MARCHA];
+  const diB = [I.S_PARO_REARME, I.S_EMERG, null, I.SEL_M0, I.SEL_M1, null];
+  const dqA = [Q.KM_X_POS, Q.KM_X_NEG, Q.KM_Y_POS, Q.KM_Y_NEG, Q.EV_PISTON, Q.EV_PISTON_IN, null, Q.H_VERDE];
+  const dqB = [Q.H_ROJO, Q.H_AMBAR];
+
+  const renderBank = (title, bits, onCls) => `
+    <div class="bank">
+      <div class="bank-name">${title}</div>
+      <div class="bank-dots">
+        ${bits.map((val, idx) => `
+          <div class="bit-col">
+            <span class="plc-led ${val === null ? "unused" : (val ? onCls : "")}"></span>
+            <span>.${idx}</span>
+          </div>`).join("")}
+      </div>
+    </div>`;
+
+  document.getElementById("ledBanks").innerHTML =
+    renderBank("DIa (%I0.0..7)", diA, "on-di") +
+    renderBank("DIb (%I1.0..5)", diB, "on-di") +
+    renderBank("DQa (%Q0.0..7)", dqA, "on-dq") +
+    renderBank("DQb (%Q1.0..1)", dqB, "on-dq");
+
+  const diRows = [
+    ["%I0.0 FC_X0 (Azul)", I.FC_X0],
+    ["%I0.1 FC_X1 (Verde)", I.FC_X1],
+    ["%I0.2 FC_Y0 (Naranja)", I.FC_Y0],
+    ["%I0.3 FC_Y1 (Amarilla)", I.FC_Y1],
+    ["%I0.6 Rojo 2 NC (Emerg)", I.SEL_DIAGONAL],
+    ["%I0.7 Negro 1 (S_MARCHA)", I.S_MARCHA],
+    ["%I1.0 Rojo 1 NC (Paro/Rearme)", I.S_PARO_REARME],
+    ["%I1.1 Negro 2 (Diag 45°)", I.S_EMERG],
+    ["%I1.3 Interruptor-1 (SEL_M0)", I.SEL_M0],
+    ["%I1.4 Interruptor-2 (SEL_M1)", I.SEL_M1]
+  ];
+  document.getElementById("diList").innerHTML = diRows.map(([k, v]) =>
+    `<div class="io-row"><span>${k}</span><span class="dot ${v ? "on" : ""}"></span></div>`
+  ).join("");
+
+  const doRows = [
+    ["%Q0.0 KM_X_POS (K2x X+)", Q.KM_X_POS],
+    ["%Q0.1 KM_X_NEG (K1x X-)", Q.KM_X_NEG],
+    ["%Q0.2 KM_Y_POS (K2y Y+)", Q.KM_Y_POS],
+    ["%Q0.3 KM_Y_NEG (K1y Y-)", Q.KM_Y_NEG],
+    ["%Q0.4 EV_PISTON (V1 Saca)", Q.EV_PISTON],
+    ["%Q0.5 EV_PISTON_IN (V1 Mete)", Q.EV_PISTON_IN],
+    ["%Q0.7 H_VERDE (Torreta)", Q.H_VERDE],
+    ["%Q1.0 H_ROJO (Torreta)", Q.H_ROJO],
+    ["%Q1.1 H_AMBAR (Torreta)", Q.H_AMBAR]
+  ];
+  document.getElementById("doList").innerHTML = doRows.map(([k, v]) =>
+    `<div class="io-row"><span>${k}</span><span class="dot ${v ? "out-on" : ""}"></span></div>`
+  ).join("");
+
+  // Explainer Guiado de los 7 Casos
+  const info = CASES_INFO[tracker.activeCase];
+  document.getElementById("guideTitle").textContent = info.title;
+  document.getElementById("guideDesc").textContent = info.desc;
+  const steps = info.steps();
+  let foundCurrent = false;
+  document.getElementById("guideSteps").innerHTML = steps.map(st => {
+    let cls = "gstep";
+    let prefix = "○ ";
+    if (st.done) { cls += " done"; prefix = "✅ "; }
+    else if (!foundCurrent) { cls += " current"; prefix = "👉 "; foundCurrent = true; }
+    return `<span class="${cls}">${prefix}${st.text}</span>`;
+  }).join("");
+
+  // Resaltar botón sugerido en el Tablero Negro
+  const hintId = info.hintBtn();
+  ["btnNegro1", "btnNegro2", "btnRojo1", "btnRojo2", "swCard1", "swCard2"].forEach(id => {
+    document.getElementById(id).classList.toggle("hint-pulse", id === hintId);
+  });
+
+  const demoBtn = document.getElementById("btnAutoDemo");
+  demoBtn.classList.toggle("running", autoDemo.running);
+  demoBtn.textContent = autoDemo.running ? "⏹ Detener Auto-Demo" : "⚡ Auto-Demo del Caso";
+  document.getElementById("btnDisplace").style.display = tracker.activeCase === 7 ? "inline-block" : "none";
+}
+
+// =========================================================================
+// 8. BUCLE PRINCIPAL DE SIMULACIÓN EN TIEMPO REAL
+// =========================================================================
+let lastTime = performance.now();
+function loop(now) {
+  const rawDt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  const dt = rawDt * phys.simSpeed;
+
+  stepAutoDemo();
+  plcScan(dt);
+  drawCanvas();
+  updateUI();
+
+  requestAnimationFrame(loop);
+}
+
+selectCase(1);
+logEv("Gemelo Digital S7-1200 inicializado (PLC 9 · Mesa XY #3 + Cilindro V1 5/2 Biestable).");
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

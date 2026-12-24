@@ -1,0 +1,85 @@
+Name;DataType;Address;Comment
+FC_X0;Bool;%I0.0;Sensor 1: Final de carrera origen Eje X (X=0)
+FC_X1;Bool;%I0.1;Sensor 2: Final de carrera destino Eje X (X=1)
+FC_Y0;Bool;%I0.2;Sensor 3: Final de carrera origen Eje Y (Y=0)
+FC_Y1;Bool;%I0.3;Sensor 4: Final de carrera destino/auditoria Eje Y (Y=1)
+FC_Z1;Bool;%I0.4;Sensor 5: Final de carrera Z abajo (confirmacion P3)
+S_PRES;Bool;%I0.5;Sensor 6: Presencia paquete en zona induccion
+S_QR_OK;Bool;%I0.6;Sensor 7: Lectura QR valida (1=Destino, 0=Auditoria)
+S_MARCHA;Bool;%I0.7;Pulsador NA: Marcha / Avance F5 / JOG F4
+S_PARO;Bool;%I1.0;Pulsador NC: Parada solicitada fin de ciclo A2
+S_EMERG;Bool;%I1.1;Seta NC: Parada de Emergencia D1
+S_REARME;Bool;%I1.2;Pulsador NA: Rearme D2->A6 / Selector actuador F4
+SEL_M0;Bool;%I1.3;Selector de Modo Bit 0 (00=F1,01=A2,10=F5,11=F4)
+SEL_M1;Bool;%I1.4;Selector de Modo Bit 1 (00=F1,01=A2,10=F5,11=F4)
+S_FALLO;Bool;%I1.5;Contacto NC: Rele termico / Falla externa D2
+KM_X_POS;Bool;%Q0.0;Actuador 1A: Motor Eje X Avance (X+)
+KM_X_NEG;Bool;%Q0.1;Actuador 1B: Motor Eje X Retorno (X-)
+KM_Y_POS;Bool;%Q0.2;Actuador 2A: Motor Eje Y Avance (Y+)
+KM_Y_NEG;Bool;%Q0.3;Actuador 2B: Motor Eje Y Retorno (Y-)
+EV_Z;Bool;%Q0.4;Actuador 3: Electrovalvula 5/2 Cilindro Z (descenso)
+EV_GRIP;Bool;%Q0.5;Actuador 4: Electrovalvula Pinza/Ventosa sujecion
+EV_IND;Bool;%Q0.6;Actuador 5: Electrovalvula Tope/Singulador induccion
+H_VERDE;Bool;%Q0.7;Piloto Verde: Listo A1 / Produccion F1-A2
+H_ROJO;Bool;%Q1.0;Piloto Rojo: Emergencia D1 / Falla D2
+H_AMBAR;Bool;%Q1.1;Piloto Ambar: F4/F5/A6/Diagnostico D2/Auditoria QR
+M_E_SEG0;Bool;%M0.0;Etapa Seguridad: Operacion Normal
+M_E_D1;Bool;%M0.1;Estado GEMMA D1: Parada de Emergencia
+M_E_D2;Bool;%M0.2;Estado GEMMA D2: Diagnostico y tratamiento fallos
+M_Fallo_Emerg;Bool;%M0.3;Causa fallo D2: Parada de emergencia activada
+M_Fallo_Ext;Bool;%M0.4;Causa fallo D2: Rele termico / fallo externo
+M_Fallo_WD;Bool;%M0.5;Causa fallo D2: Watchdog movimiento excedido
+M_Req_A6;Bool;%M0.6;Orden de paso a A6 tras rearme D2
+M_Mov_Activo;Bool;%M0.7;Movimiento en curso (habilita Watchdog 8s)
+M_E_A1;Bool;%M1.0;Estado GEMMA A1: Parada en estado inicial
+M_E_F1;Bool;%M1.1;Estado GEMMA F1: Produccion normal (Automatico)
+M_E_A2;Bool;%M1.2;Estado GEMMA A2: Parada solicitada fin de ciclo
+M_E_F5;Bool;%M1.3;Estado GEMMA F5: Verificacion con orden (Etapa-Etapa)
+M_E_F4;Bool;%M1.4;Estado GEMMA F4: Verificacion sin orden (Manual)
+M_E_A6;Bool;%M1.5;Estado GEMMA A6: Puesta automatica en estado inicial
+M_CI;Bool;%M1.6;Condiciones iniciales OK (FC_X0 & FC_Y0 & !FC_Z1)
+M_Perm_Trans;Bool;%M1.7;Permiso de transicion para GRAFCET Produccion
+M_Sel_F1;Bool;%M2.0;Selector decodificado 00: F1 Automatico
+M_Sel_A2;Bool;%M2.1;Selector decodificado 01: A2 Ciclo a Ciclo
+M_Sel_F5;Bool;%M2.2;Selector decodificado 10: F5 Etapa a Etapa
+M_Sel_F4;Bool;%M2.3;Selector decodificado 11: F4 Manual
+M_FP_Marcha;Bool;%M2.4;Flanco positivo pulsador S_MARCHA
+M_Prev_Marcha;Bool;%M2.5;Memoria previa S_MARCHA
+M_FP_Rearme;Bool;%M2.6;Flanco positivo pulsador S_REARME
+M_Prev_Rearme;Bool;%M2.7;Memoria previa S_REARME
+M_E_P0;Bool;%M3.0;Etapa P0: Reposo / Espera paquete
+M_E_P1;Bool;%M3.1;Etapa P1: Induccion y lectura optica QR
+M_E_P2;Bool;%M3.2;Etapa P2: Descenso Z para toma de bolsa
+M_E_P3;Bool;%M3.3;Etapa P3: Sujecion pinza/ventosa (0.6s)
+M_E_P3B;Bool;%M3.4;Etapa P3B: Ascenso Z seguro con bolsa
+M_E_P4A;Bool;%M3.5;Etapa P4A: Traslado XY Destino Principal (X1,Y1)
+M_E_P4B;Bool;%M3.6;Etapa P4B: Traslado Y Canastilla Auditoria (X0,Y1)
+M_E_P5;Bool;%M3.7;Etapa P5: Descenso Z y confirmacion deposito P3
+M_E_P6;Bool;%M4.0;Etapa P6: Liberacion pinza y ascenso Z
+M_E_P7;Bool;%M4.1;Etapa P7: Retorno XY al origen (X0,Y0)
+M_Ruta_OK;Bool;%M4.2;Memoria destino QR (1=Principal, 0=Auditoria)
+M_Ciclo_Fin;Bool;%M4.3;Bandera fin de ciclo completo para A2->A1
+M_T_Scan_DN;Bool;%M4.4;Temporizador lectura QR completado (1.0s)
+M_T_Grip_DN;Bool;%M4.5;Temporizador sujecion pinza completado (0.6s)
+M_T_Rel_DN;Bool;%M4.6;Temporizador liberacion pinza completado (0.5s)
+M_T_WD_DN;Bool;%M4.7;Temporizador Watchdog vencido (8.0s)
+M_Man_Idx1;Bool;%M5.0;Manual F4 Actuador 1: X+
+M_Man_Idx2;Bool;%M5.1;Manual F4 Actuador 2: X-
+M_Man_Idx3;Bool;%M5.2;Manual F4 Actuador 3: Y+
+M_Man_Idx4;Bool;%M5.3;Manual F4 Actuador 4: Y-
+M_Man_Idx5;Bool;%M5.4;Manual F4 Actuador 5: Cilindro Z
+M_Man_Idx6;Bool;%M5.5;Manual F4 Actuador 6: Pinza/Ventosa
+M_Man_Idx7;Bool;%M5.6;Manual F4 Actuador 7: Tope Induccion
+M_Man_Step;Bool;%M5.7;Pulso cambio de actuador en modo F4
+M_Man_Jog_XPos;Bool;%M6.0;Comando JOG manual X+
+M_Man_Jog_XNeg;Bool;%M6.1;Comando JOG manual X-
+M_Man_Jog_YPos;Bool;%M6.2;Comando JOG manual Y+
+M_Man_Jog_YNeg;Bool;%M6.3;Comando JOG manual Y-
+M_Man_Jog_Z;Bool;%M6.4;Comando JOG manual Cilindro Z
+M_Man_Jog_Grip;Bool;%M6.5;Comando JOG manual Pinza
+M_Man_Jog_Ind;Bool;%M6.6;Comando JOG manual Induccion
+M_Any_Prod;Bool;%M6.7;Auxiliar: Produccion habilitada (F1/A2/F5)
+MW_Codigo_Fallo;Int;%MW20;Codigo D2: 0=OK, 1=Emerg, 2=Externo, 3=Watchdog
+MW_Actuador_Man;Int;%MW22;Indice actuador activo en F4 (1..7)
+MW_Cont_OK;Int;%MW24;Contador paquetes clasificados Destino Principal
+MW_Cont_Auditoria;Int;%MW26;Contador paquetes desviados a Auditoria QR

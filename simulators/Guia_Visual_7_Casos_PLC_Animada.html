@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guía Visual Animada — 7 Casos GEMMA &amp; GRAFCET | PLC S7-1200 + Mesa XY #3 + Pistón V1</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --card: #162033;
+    --border: #26354d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --blue: #38bdf8;
+    --indigo: #818cf8;
+    --orange: #fb923c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px;
+  }
+  .container { max-width: 1420px; margin: 0 auto; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #172554 0%, #0f172a 100%);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px 26px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  header h1 { font-size: 1.55rem; color: #f8fafc; letter-spacing: 0.2px; }
+  header p { color: #cbd5e1; font-size: 0.92rem; margin-top: 4px; }
+  .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid #60a5fa;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(37,99,235,0.45); }
+  .btn-secondary {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: #334155; }
+
+  /* PLC Cheat Sheet Grid */
+  .plc-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .plc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .meta-pill {
+    background: #0f172a;
+    border: 1px solid #334155;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    color: #e2e8f0;
+  }
+  .meta-pill strong { color: var(--blue); }
+
+  .io-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+  }
+  .io-box {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .io-box h3 {
+    font-size: 0.92rem;
+    color: #f8fafc;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid #1e293b; }
+  th { color: var(--muted); font-weight: 600; }
+  code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 0.78rem;
+  }
+  .badge-nc { background: #450a0a; color: #fca5a5; padding: 1px 5px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; }
+  .badge-na { background: #052e16; color: #86efac; padding: 1px 5px; border-radius: 4px; font-size: 0.72rem; font-weight: 700; }
+
+  /* Switch / Button Legend */
+  .controls-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .ctrl-chip {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+  .dot-btn {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    border: 2px solid #94a3b8;
+  }
+  .dot-black { background: #09090b; }
+  .dot-red { background: #dc2626; border-color: #fca5a5; }
+  .dot-switch { background: #1e293b; border-radius: 6px; position: relative; }
+  .dot-switch::after {
+    content: ""; position: absolute; width: 14px; height: 4px; background: #fff;
+    top: 8px; left: 3px; transform: rotate(-35deg);
+  }
+
+  /* 7 Case Cards */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+    gap: 20px;
+  }
+  .case-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    transition: border-color 0.2s;
+  }
+  .case-card:hover { border-color: #38bdf8; }
+  .case-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .case-num {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--blue);
+    text-transform: uppercase;
+  }
+  .case-title { font-size: 1.08rem; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+  .gemma-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-f1 { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.45); }
+  .pill-a2 { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+  .pill-f5 { background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.45); }
+  .pill-d { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.45); }
+  .pill-f4 { background: rgba(168,85,247,0.16); color: #c084fc; border: 1px solid rgba(168,85,247,0.45); }
+
+  .case-desc {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    background: #0f172a;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border-left: 3px solid var(--blue);
+  }
+
+  .canvas-wrap {
+    background: #090e1a;
+    border: 1px solid #26354d;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  canvas.mini-sim {
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    aspect-ratio: 390 / 230;
+    display: block;
+    border-radius: 6px;
+  }
+
+  /* Switch visual config per card */
+  .cfg-box {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.81rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .switch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .sw-ind {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #1e293b;
+    font-weight: 600;
+    font-size: 0.77rem;
+  }
+  .led { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .led-off { background: #334155; border: 1px solid #475569; }
+  .led-on { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+  .led-amber { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+  .led-red { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+
+  .steps-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #e2e8f0;
+    font-size: 0.8rem;
+  }
+  .steps-list li strong { color: #7dd3fc; }
+
+  .plc-io-tags {
+    font-size: 0.76rem;
+    color: var(--muted);
+    border-top: 1px dashed #26354d;
+    padding-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .tag-pill {
+    background: #172554;
+    color: #93c5fd;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 0.74rem;
+  }
+
+  @media (max-width: 520px) {
+    .cases-grid { grid-template-columns: 1fr; }
+    body { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div>
+      <h1>📘 Guía Visual Animada — Los 7 Casos GEMMA &amp; GRAFCET</h1>
+      <p>Montaje físico real UAO: <strong>PLC 9 S7-1200 (CPU 1214C AC/DC/Rly)</strong> + <strong>Mesa XY #3 (5 VDC)</strong> + <strong>Banco de Neumática 4 (Pistón V1 Biestable)</strong></p>
+    </div>
+    <div class="header-actions">
+      <button id="btnToggleAnim" class="btn-secondary" onclick="toggleAnimations()">⏸ Pausar Animaciones</button>
+      <a class="btn-primary" href="Simulador_7_Casos_MesaXY_Piston_GEMMA.html">🚀 Abrir Simulador Interactivo Completo</a>
+    </div>
+  </header>
+
+  <!-- SECTION 1: PLC CONFIGURATION & WIRING -->
+  <section class="plc-section">
+    <div class="section-title">⚙️ Configuración del PLC 9 y Mapa Exacto de Puertos</div>
+    <div class="plc-meta">
+      <span class="meta-pill"><strong>CPU:</strong> 1214C AC/DC/Rly (<code>6ES7 214-1BG40-0XB0 V4.2</code>)</span>
+      <span class="meta-pill"><strong>IP PLC / Subred:</strong> <code>172.16.49.189</code> / <code>255.255.255.192</code></span>
+      <span class="meta-pill"><strong>IP PC:</strong> <code>172.16.49.170</code></span>
+      <span class="meta-pill"><strong>Puente obligatorio:</strong> <code>L+ → 1L → 2L</code> (+24 VDC a salidas a relé)</span>
+      <span class="meta-pill"><strong>Temporizadores SCL:</strong> <code>1.0 s</code> Saca Pistón · <code>0.8 s</code> Mete Pistón · <code>1.5 s</code> Pausa Ciclo</span>
+      <span class="meta-pill"><strong>Watchdog corte bajada:</strong> Eliminado (recorrido <code>Y-</code> completo)</span>
+    </div>
+
+    <div class="io-grid">
+      <div class="io-box">
+        <h3>📥 Entradas Digitales (<code>%I0.0</code> – <code>%I1.4</code>)</h3>
+        <table>
+          <thead><tr><th>Puerto</th><th>Tag</th><th>Tipo</th><th>Elemento Físico</th></tr></thead>
+          <tbody>
+            <tr><td><code>%I0.0</code></td><td><code>FC_X0</code></td><td><span class="badge-na">NA</span></td><td>Xmin (Cinta Azul · FC4)</td></tr>
+            <tr><td><code>%I0.1</code></td><td><code>FC_X1</code></td><td><span class="badge-na">NA</span></td><td>Xmax (Cinta Verde · FC3)</td></tr>
+            <tr><td><code>%I0.2</code></td><td><code>FC_Y0</code></td><td><span class="badge-na">NA</span></td><td>Ymin (Cinta Naranja · FC1)</td></tr>
+            <tr><td><code>%I0.3</code></td><td><code>FC_Y1</code></td><td><span class="badge-na">NA</span></td><td>Ymax (Cinta Amarilla · FC2)</td></tr>
+            <tr><td><code>%I0.6</code></td><td><code>SEL_DIAGONAL</code></td><td><span class="badge-nc">NC</span></td><td><strong>Rojo 2</strong> (Start/stop-2): Emergencia <code>D1/D2</code></td></tr>
+            <tr><td><code>%I0.7</code></td><td><code>S_MARCHA</code></td><td><span class="badge-na">NA</span></td><td><strong>Negro 1</strong> (Start/stop-1): Start Cuadrado / F5 / F4 out</td></tr>
+            <tr><td><code>%I1.0</code></td><td><code>S_PARO_REARME</code></td><td><span class="badge-nc">NC</span></td><td><strong>Rojo 1</strong> (Start/stop-1): Paro Fin Ciclo <code>A2</code> / Rearme <code>A6</code></td></tr>
+            <tr><td><code>%I1.1</code></td><td><code>S_EMERG</code></td><td><span class="badge-na">NA</span></td><td><strong>Negro 2</strong> (Start/stop-2): Start Diagonal 45° / F4 in</td></tr>
+            <tr><td><code>%I1.3</code></td><td><code>SEL_M0</code></td><td><span class="badge-na">NA</span></td><td><strong>Interruptor-1</strong> (Perilla arriba): Bit 0 Modo</td></tr>
+            <tr><td><code>%I1.4</code></td><td><code>SEL_M1</code></td><td><span class="badge-na">NA</span></td><td><strong>Interruptor-2</strong> (Perilla abajo): Bit 1 Modo</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="io-box">
+        <h3>📤 Salidas Digitales a Relé (<code>%Q0.0</code> – <code>%Q1.1</code>)</h3>
+        <table>
+          <thead><tr><th>Puerto</th><th>Tag</th><th>Común</th><th>Actuador / Relé</th></tr></thead>
+          <tbody>
+            <tr><td><code>%Q0.0</code></td><td><code>KM_X_POS</code></td><td><code>1L</code></td><td>Mesa XY <strong>Derecha (X+)</strong> → <code>K2x</code></td></tr>
+            <tr><td><code>%Q0.1</code></td><td><code>KM_X_NEG</code></td><td><code>1L</code></td><td>Mesa XY <strong>Izquierda (X-)</strong> → <code>K1x</code></td></tr>
+            <tr><td><code>%Q0.2</code></td><td><code>KM_Y_POS</code></td><td><code>1L</code></td><td>Mesa XY <strong>Arriba (Y+)</strong> → <code>K2y</code></td></tr>
+            <tr><td><code>%Q0.3</code></td><td><code>KM_Y_NEG</code></td><td><code>1L</code></td><td>Mesa XY <strong>Abajo (Y-)</strong> → <code>K1y</code></td></tr>
+            <tr><td><code>%Q0.4</code></td><td><code>EV_PISTON</code></td><td><code>1L</code></td><td>Válvula <code>V1</code> Bobina 14 (Izq): <strong>SACA Pistón</strong></td></tr>
+            <tr><td><code>%Q0.5</code></td><td><code>EV_PISTON_IN</code></td><td><code>2L</code></td><td>Válvula <code>V1</code> Bobina 12 (Der): <strong>METE Pistón</strong></td></tr>
+            <tr><td><code>%Q0.7</code></td><td><code>H_VERDE</code></td><td><code>2L</code></td><td>Torreta <strong>Verde (G)</strong>: Listo <code>A1</code> / Auto <code>F1</code></td></tr>
+            <tr><td><code>%Q1.0</code></td><td><code>H_ROJO</code></td><td><code>2L</code></td><td>Torreta <strong>Roja (R)</strong>: Emergencia <code>D1/D2</code></td></tr>
+            <tr><td><code>%Q1.1</code></td><td><code>H_AMBAR</code></td><td><code>2L</code></td><td>Torreta <strong>Amarilla (Y)</strong>: Pausa / <code>F5</code> / <code>F4</code> / <code>A6</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="io-box">
+        <h3>🎛️ Decodificación de los 2 Interruptores (GEMMA)</h3>
+        <table>
+          <thead><tr><th>Interruptor-1 (<code>1.3</code>)</th><th>Interruptor-2 (<code>1.4</code>)</th><th>Modo Activo</th></tr></thead>
+          <tbody>
+            <tr><td><code>0</code> (Apagado)</td><td><code>0</code> (Apagado)</td><td><strong><code>F1</code> Automático Continuo</strong></td></tr>
+            <tr><td><code>1</code> (Prendido)</td><td><code>0</code> (Apagado)</td><td><strong><code>A2</code> Ciclo a Ciclo</strong></td></tr>
+            <tr><td><code>0</code> (Apagado)</td><td><code>1</code> (Prendido)</td><td><strong><code>F5</code> Etapa a Etapa</strong></td></tr>
+            <tr><td><code>1</code> (Prendido)</td><td><code>1</code> (Prendido)</td><td><strong><code>F4</code> Manual Pistón</strong> <em>(al salir → <code>A6</code>)</em></td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px; font-size:0.79rem; color:#cbd5e1; background:#162033; padding:8px 10px; border-radius:6px; border-left:3px solid #f59e0b;">
+          <strong>Nota sobre botones NC (Rojos):</strong> En reposo, los LEDs <code>0.6</code> y <code>1.0</code> del PLC permanecen <strong>VERDES</strong> porque son Normalmente Cerrados. Al presionarlos cortan a <code>0</code> y disparan su acción.
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-strip">
+      <div class="ctrl-chip"><span class="dot-btn dot-black"></span><div><strong>Negro 1 (<code>0.7</code> NA):</strong> Start Cuadrado · Avance <code>F5</code> · Saca Pistón <code>F4</code></div></div>
+      <div class="ctrl-chip"><span class="dot-btn dot-red"></span><div><strong>Rojo 1 (<code>1.0</code> NC):</strong> Paro Fin de Ciclo <code>A2</code> · Rearme <code>D2→A6</code></div></div>
+      <div class="ctrl-chip"><span class="dot-btn dot-black"></span><div><strong>Negro 2 (<code>1.1</code> NA):</strong> Start Diagonal 45° · Mete Pistón <code>F4</code></div></div>
+      <div class="ctrl-chip"><span class="dot-btn dot-red"></span><div><strong>Rojo 2 (<code>0.6</code> NC):</strong> Freno de Emergencia inmediato <code>D1/D2</code></div></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THE 7 ANIMATED CASES -->
+  <div class="section-title" style="font-size:1.25rem; margin-bottom:16px;">🎬 Los 7 Casos de Funcionamiento (Animaciones Independientes + Guía de Prueba)</div>
+  <section class="cases-grid" id="casesGrid"></section>
+
+</div>
+
+<script>
+// ============================================================================
+// DEFINICION DE LOS 7 CASOS CON CONFIGURACION EXACTA DEL PLC Y KEYFRAMES
+// ============================================================================
+const CASES = [
+  {
+    id: 1,
+    gemma: "F1",
+    pillClass: "pill-f1",
+    title: "Automático Continuo en CUADRADO + Pistón en 3 Esquinas",
+    desc: "Ciclo perimetral continuo sin fin. Recorre los 4 lados del cuadrado y, excepto en la esquina inicial (Xmin, Ymin), se detiene en las otras 3 esquinas para sacar (1.0 s) y volver a meter (0.8 s) el pistón antes de avanzar al siguiente lado.",
+    sw1: false, sw2: false,
+    actionBtn: "Presionar Negro 1 (%I0.7)",
+    steps: [
+      "<strong>1. Perillas:</strong> Interruptor-1 (<code>1.3</code>) APAGADO, Interruptor-2 (<code>1.4</code>) APAGADO.",
+      "<strong>2. Inicio:</strong> Pulsa una vez <strong>Negro 1</strong> (<code>0.7</code>).",
+      "<strong>3. Secuencia:</strong> Derecha → (Esq 1: Saca/Mete pistón) → Arriba → (Esq 2: Saca/Mete) → Izquierda → (Esq 3: Saca/Mete) → Baja completo al origen → pausa 1.5 s y repite."
+    ],
+    tags: ["M_MODO_F1", "E3A→E4A→E4B→E5A→E6→E6B→E7A→E7C→E7D→E8A→E9", "Q0.4 + Q0.5", "H_VERDE"],
+    totalDur: 13.5,
+    evalFrame: (t) => {
+      // 0..1.5 Derecha, 1.5..2.5 Saca1, 2.5..3.3 Mete1, 3.3..4.8 Arriba, 4.8..5.8 Saca2, 5.8..6.6 Mete2,
+      // 6.6..8.1 Izq, 8.1..9.1 Saca3, 9.1..9.9 Mete3, 9.9..11.8 Baja, 11.8..13.5 Pausa 1.5s
+      if (t < 1.5) {
+        const u = t / 1.5;
+        return { x: u, y: 0, p: 0, vx: "X+", vy: "", q4: 0, q5: 0, tower: "G", stage: "E3A_DERECHA (X+)", btn: t < 0.45 ? "👆 Negro 1 (0.7)" : "", trail: [[0,0],[u,0]] };
+      } else if (t < 2.5) {
+        return { x: 1, y: 0, p: Math.min(1,(t-1.5)/0.35), vx: "", vy: "", q4: 1, q5: 0, tower: "Y", stage: "E4A Esq 1: SACA Pistón 1.0s", btn: "", trail: [[0,0],[1,0]] };
+      } else if (t < 3.3) {
+        return { x: 1, y: 0, p: Math.max(0,1-(t-2.5)/0.35), vx: "", vy: "", q4: 0, q5: 1, tower: "Y", stage: "E4B Esq 1: METE Pistón 0.8s", btn: "", trail: [[0,0],[1,0]] };
+      } else if (t < 4.8) {
+        const u = (t - 3.3) / 1.5;
+        return { x: 1, y: u, p: 0, vx: "", vy: "Y+", q4: 0, q5: 0, tower: "G", stage: "E5A_ARRIBA (Y+)", btn: "", trail: [[0,0],[1,0],[1,u]] };
+      } else if (t < 5.8) {
+        return { x: 1, y: 1, p: Math.min(1,(t-4.8)/0.35), vx: "", vy: "", q4: 1, q5: 0, tower: "Y", stage: "E6 Esq 2: SACA Pistón 1.0s", btn: "", trail: [[0,0],[1,0],[1,1]] };
+      } else if (t < 6.6) {
+        return { x: 1, y: 1, p: Math.max(0,1-(t-5.8)/0.35), vx: "", vy: "", q4: 0, q5: 1, tower: "Y", stage: "E6B Esq 2: METE Pistón 0.8s", btn: "", trail: [[0,0],[1,0],[1,1]] };
+      } else if (t < 8.1) {
+        const u = (t - 6.6) / 1.5;
+        return { x: 1 - u, y: 1, p: 0, vx: "X-", vy: "", q4: 0, q5: 0, tower: "G", stage: "E7A_IZQUIERDA (X-)", btn: "", trail: [[0,0],[1,0],[1,1],[1-u,1]] };
+      } else if (t < 9.1) {
+        return { x: 0, y: 1, p: Math.min(1,(t-8.1)/0.35), vx: "", vy: "", q4: 1, q5: 0, tower: "Y", stage: "E7C Esq 3: SACA Pistón 1.0s", btn: "", trail: [[0,0],[1,0],[1,1],[0,1]] };
+      } else if (t < 9.9) {
+        return { x: 0, y: 1, p: Math.max(0,1-(t-9.1)/0.35), vx: "", vy: "", q4: 0, q5: 1, tower: "Y", stage: "E7D Esq 3: METE Pistón 0.8s", btn: "", trail: [[0,0],[1,0],[1,1],[0,1]] };
+      } else if (t < 11.8) {
+        const u = (t - 9.9) / 1.9;
+        return { x: 0, y: 1 - u, p: 0, vx: "", vy: "Y-", q4: 0, q5: 0, tower: "G", stage: "E8A_ABAJO (Y- completo)", btn: "", trail: [[0,0],[1,0],[1,1],[0,1],[0,1-u]] };
+      } else {
+        return { x: 0, y: 0, p: 0, vx: "", vy: "", q4: 0, q5: 0, tower: "G", stage: "E9 Pausa 1.5s → Repite ciclo", btn: "", trail: [[0,0],[1,0],[1,1],[0,1],[0,0]] };
+      }
+    }
+  },
+  {
+    id: 2,
+    gemma: "F1",
+    pillClass: "pill-f1",
+    title: "Automático Continuo en DIAGONAL 45° (Paralelismo GRAFCET)",
+    desc: "Demuestra convergencia/divergencia simultánea en GRAFCET: activa X+ y Y+ al mismo tiempo para cruzar directo a la esquina opuesta (Xmax, Ymax), acciona (1.0 s) y recoge (0.8 s) el pistón, y regresa en diagonal inversa (X- y Y-).",
+    sw1: false, sw2: false,
+    actionBtn: "Presionar Negro 2 (%I1.1)",
+    steps: [
+      "<strong>1. Perillas:</strong> Interruptor-1 (<code>1.3</code>) y Interruptor-2 (<code>1.4</code>) APAGADOS.",
+      "<strong>2. Inicio:</strong> Pulsa una vez <strong>Negro 2</strong> (<code>1.1</code>) <em>(cambia de Cuadrado a Diagonal al instante)</em>.",
+      "<strong>3. Secuencia:</strong> Sube en diagonal 45° → Saca/Mete pistón en (Xmax, Ymax) → Regresa en diagonal → repite."
+    ],
+    tags: ["M_RUTA_DIAG=1", "E3B_DIAG_IDA (X+&Y+)", "E6→E6B", "E7B_DIAG_VUELTA (X-&Y-)"],
+    totalDur: 7.2,
+    evalFrame: (t) => {
+      if (t < 1.9) {
+        const u = t / 1.9;
+        return { x: u, y: u, p: 0, vx: "X+", vy: "Y+", q4: 0, q5: 0, tower: "G", stage: "E3B_DIAG_IDA (X+ & Y+)", btn: t < 0.5 ? "👆 Negro 2 (1.1)" : "", trail: [[0,0],[u,u]] };
+      } else if (t < 2.9) {
+        return { x: 1, y: 1, p: Math.min(1,(t-1.9)/0.35), vx: "", vy: "", q4: 1, q5: 0, tower: "Y", stage: "E6 Destino: SACA Pistón 1.0s", btn: "", trail: [[0,0],[1,1]] };
+      } else if (t < 3.7) {
+        return { x: 1, y: 1, p: Math.max(0,1-(t-2.9)/0.35), vx: "", vy: "", q4: 0, q5: 1, tower: "Y", stage: "E6B Destino: METE Pistón 0.8s", btn: "", trail: [[0,0],[1,1]] };
+      } else if (t < 5.6) {
+        const u = (t - 3.7) / 1.9;
+        return { x: 1 - u, y: 1 - u, p: 0, vx: "X-", vy: "Y-", q4: 0, q5: 0, tower: "G", stage: "E7B_DIAG_VUELTA (X- & Y-)", btn: "", trail: [[0,0],[1,1],[1-u,1-u]] };
+      } else {
+        return { x: 0, y: 0, p: 0, vx: "", vy: "", q4: 0, q5: 0, tower: "G", stage: "E9 Pausa 1.5s → Repite Diagonal", btn: "", trail: [[0,0],[1,1],[0,0]] };
+      }
+    }
+  },
+  {
+    id: 3,
+    gemma: "A2 Botón",
+    pillClass: "pill-a2",
+    title: "Parada de Fin de Ciclo con Memoria (Botón Rojo 1)",
+    desc: "Al presionar el Botón Rojo 1 a mitad del recorrido, el PLC no clava la mesa bruscamente: memoriza la orden en M_PARO_FIN_CICLO (enciende luz Ámbar), termina toda la vuelta actual con seguridad y se apaga sola al llegar al origen.",
+    sw1: false, sw2: false,
+    actionBtn: "Negro 1 Start → Rojo 1 (%I1.0 NC) a mitad de vuelta",
+    steps: [
+      "<strong>1. Arranca:</strong> Perillas apagadas (<code>0,0</code>), pulsa <strong>Negro 1</strong> (o Negro 2).",
+      "<strong>2. Solicita paro:</strong> A mitad de camino, hunde una vez el <strong>Botón Rojo 1</strong> (<code>1.0</code>).",
+      "<strong>3. Resultado:</strong> Luz Ámbar encendida, completa todo el recorrido hasta (Xmin, Ymin) y se detiene en <code>A1</code>."
+    ],
+    tags: ["S_PARO_REARME (%I1.0=0)", "M_PARO_FIN_CICLO=1", "H_AMBAR", "A2 → A1"],
+    totalDur: 8.8,
+    evalFrame: (t) => {
+      if (t < 1.6) {
+        const u = t / 1.6;
+        return { x: u, y: u, p: 0, vx: "X+", vy: "Y+", q4: 0, q5: 0, tower: "G", stage: "F1 En marcha normal...", btn: t > 0.9 ? "👆 Pulsa ROJO 1 (1.0)" : "", trail: [[0,0],[u,u]] };
+      } else if (t < 2.2) {
+        const u = 1;
+        return { x: 1, y: 1, p: Math.min(1,(t-1.6)/0.4), vx: "", vy: "", q4: 1, q5: 0, tower: "Y", stage: "M_PARO_FIN_CICLO=1 (No frena, termina)", btn: "⚠️ Orden A2 memorizada", trail: [[0,0],[1,1]] };
+      } else if (t < 3.0) {
+        return { x: 1, y: 1, p: Math.max(0,1-(t-2.2)/0.4), vx: "", vy: "", q4: 0, q5: 1, tower: "Y", stage: "M_PARO_FIN_CICLO=1 (METE Pistón)", btn: "", trail: [[0,0],[1,1]] };
+      } else if (t < 4.9) {
+        const u = (t - 3.0) / 1.9;
+        return { x: 1 - u, y: 1 - u, p: 0, vx: "X-", vy: "Y-", q4: 0, q5: 0, tower: "Y", stage: "Regresando a origen antes de parar...", btn: "", trail: [[0,0],[1,1],[1-u,1-u]] };
+      } else {
+        return { x: 0, y: 0, p: 0, vx: "", vy: "", q4: 0, q5: 0, tower: "G", stage: "E0_REPOSO (A1) — Detenida al origen", btn: "⏹ Parada Fin de Ciclo OK", trail: [[0,0]] };
+      }
+    }
+  },
+  {
+    id: 4,
+    gemma: "A2 Selector",
+    pillClass: "pill-a2",
+    title: "Ciclo a Ciclo por Selector (1 sola vuelta por Start)",
+    desc: "Al activar Interruptor-1 (%I1.3=1) con Interruptor-2 apagado, el sistema opera estrictamente ciclo a ciclo: cada pulso en Negro 1 o Negro 2 ejecuta una única vuelta completa con sus tiempos de pistón y reposa automáticamente.",
+    sw1: true, sw2: false,
+    actionBtn: "Interruptor-1 ON + Negro 1 (ó Negro 2)",
+    steps: [
+      "<strong>1. Perillas:</strong> <strong>Interruptor-1 PRENDIDO</strong> (<code>1.3</code>=1), Interruptor-2 APAGADO (<code>1.4</code>=0).",
+      "<strong>2. Pulso:</strong> Hunde <strong>Negro 1</strong> (1 Cuadrado) o <strong>Negro 2</strong> (1 Diagonal).",
+      "<strong>3. Resultado:</strong> Hace exactamente 1 ciclo y queda quieta esperando otro Start."
+    ],
+    tags: ["M_MODO_A2", "Interruptor-1 (%I1.3=1)", "T9_STOP → E0_REPOSO", "A1"],
+    totalDur: 10.5,
+    evalFrame: (t) => {
+      if (t < 1.2) {
+        const u = t / 1.2;
+        return { x: u, y: 0, p: 0, vx: "X+", vy: "", q4: 0, q5: 0, tower: "G", stage: "A2 Ciclo 1: Derecha", btn: t < 0.4 ? "👆 Negro 1 (0.7)" : "", trail: [[0,0],[u,0]] };
+      } else if (t < 2.2) {
+        const s = (t - 1.2);
+        return { x: 1, y: 0, p: s < 0.5 ? Math.min(1,s/0.25) : Math.max(0,1-(s-0.5)/0.25), vx: "", vy: "", q4: s<0.5?1:0, q5: s>=0.5?1:0, tower: "Y", stage: "A2 Esq 1: Saca y Mete", btn: "", trail: [[0,0],[1,0]] };
+      } else if (t < 3.4) {
+        const u = (t - 2.2) / 1.2;
+        return { x: 1, y: u, p: 0, vx: "", vy: "Y+", q4: 0, q5: 0, tower: "G", stage: "A2 Ciclo 1: Arriba", btn: "", trail: [[0,0],[1,0],[1,u]] };
+      } else if (t < 4.4) {
+        const s = (t - 3.4);
+        return { x: 1, y: 1, p: s < 0.5 ? Math.min(1,s/0.25) : Math.max(0,1-(s-0.5)/0.25), vx: "", vy: "", q4: s<0.5?1:0, q5: s>=0.5?1:0, tower: "Y", stage: "A2 Esq 2: Saca y Mete", btn: "", trail: [[0,0],[1,0],[1,1]] };
+      } else if (t < 5.6) {
+        const u = (t - 4.4) / 1.2;
+        return { x: 1 - u, y: 1, p: 0, vx: "X-", vy: "", q4: 0, q5: 0, tower: "G", stage: "A2 Ciclo 1: Izquierda", btn: "", trail: [[0,0],[1,0],[1,1],[1-u,1]] };
+      } else if (t < 6.6) {
+        const s = (t - 5.6);
+        return { x: 0, y: 1, p: s < 0.5 ? Math.min(1,s/0.25) : Math.max(0,1-(s-0.5)/0.25), vx: "", vy: "", q4: s<0.5?1:0, q5: s>=0.5?1:0, tower: "Y", stage: "A2 Esq 3: Saca y Mete", btn: "", trail: [[0,0],[1,0],[1,1],[0,1]] };
+      } else if (t < 7.8) {
+        const u = (t - 6.6) / 1.2;
+        return { x: 0, y: 1 - u, p: 0, vx: "", vy: "Y-", q4: 0, q5: 0, tower: "G", stage: "A2 Ciclo 1: Abajo a origen", btn: "", trail: [[0,0],[1,0],[1,1],[0,1],[0,1-u]] };
+      } else {
+        return { x: 0, y: 0, p: 0, vx: "", vy: "", q4: 0, q5: 0, tower: "G", stage: "E0_REPOSO (1 vuelta lista · Espera Start)", btn: "⏹ Detenido tras 1 ciclo", trail: [[0,0]] };
+      }
+    }
+  },
+  {
+    id: 5,
+    gemma: "F5",
+    pillClass: "pill-f5",
+    title: "Etapa a Etapa (Verificación paso a paso con el botón)",
+    desc: "Permite auditar cada transición del GRAFCET manualmente. Con Interruptor-2 encendido (%I1.4=1), la máquina ejecuta una sola acción (mover un eje, sacar pistón o meter pistón) y queda congelada esperando un nuevo pulso de Negro 1.",
+    sw1: false, sw2: true,
+    actionBtn: "Interruptor-2 ON + Toques sucesivos en Negro 1",
+    steps: [
+      "<strong>1. Perillas:</strong> Interruptor-1 APAGADO (<code>1.3</code>=0), <strong>Interruptor-2 PRENDIDO</strong> (<code>1.4</code>=1).",
+      "<strong>2. Pasos (12 toques):</strong> Toque 1: Origen · Toque 2: Derecha · Toque 3: Saca Pistón · Toque 4: Mete Pistón · Toque 5: Arriba... hasta completar.",
+      "<strong>3. Luz Ámbar:</strong> Permanece encendida señalando modo de verificación <code>F5</code>."
+    ],
+    tags: ["M_MODO_F5", "Interruptor-2 (%I1.4=1)", "M_FP_MARCHA", "H_AMBAR"],
+    totalDur: 10.4,
+    evalFrame: (t) => {
+      // Show step-by-step pauses!
+      if (t < 0.7) {
+        return { x: 0, y: 0, p: 0, vx: "", vy: "", q4: 0, q5: 0, tower: "Y", stage: "F5 Toque 1: E1 Homing en espera", btn: "👆 Toque 1 (Negro 1)", trail: [[0,0]] };
+      } else if (t < 2.2) {
+        const u = Math.min(1, (t - 0.7) / 0.8);
+        return { x: u, y: 0, p: 0, vx: u < 1 ? "X+" : "", vy: "", q4: 0, q5: 0, tower: "Y", stage: u < 1 ? "Toque 2: Viaja Derecha" : "⏸ Congelado en Esq 1 (espera Toque 3)", btn: u >= 1 ? "👆 Espera Toque 3" : "👆 Toque 2", trail: [[0,0],[u,0]] };
+      } else if (t < 3.6) {
+        return { x: 1, y: 0, p: Math.min(1,(t-2.2)/0.35), vx: "", vy: "", q4: 1, q5: 0, tower: "Y", stage: "Toque 3: Pistón AFUERA ⏸ espera Toque 4", btn: (t>2.7) ? "👆 Espera Toque 4" : "👆 Toque 3", trail: [[0,0],[1,0]] };
+      } else if (t < 4.9) {
+        return { x: 1, y: 0, p: Math.max(0,1-(t-3.6)/0.35), vx: "", vy: "", q4: 0, q5: 1, tower: "Y", stage: "Toque 4: Pistón ADENTRO ⏸ espera Toque 5", btn: (t>4.1) ? "👆 Espera Toque 5" : "👆 Toque 4", trail: [[0,0],[1,0]] };
+      } else if (t < 6.4) {
+        const u = Math.min(1, (t - 4.9) / 0.8);
+        return { x: 1, y: u, p: 0, vx: "", vy: u < 1 ? "Y+" : "", q4: 0, q5: 0, tower: "Y", stage: u < 1 ? "Toque 5: Sube Arriba" : "⏸ Congelado en Esq 2 (espera Toque 6)", btn: u >= 1 ? "👆 Espera Toque 6" : "👆 Toque 5", trail: [[0,0],[1,0],[1,u]] };
+      } else if (t < 7.8) {
+        const u = (t - 6.4) / 1.4;
+        return { x: 1 - u, y: 1 - u * 0.1, p: 0, vx: "X-", vy: "", q4: 0, q5: 0, tower: "Y", stage: "Toques 6..11: Resto de etapas paso a paso", btn: "👆 Siguientes toques...", trail: [[0,0],[1,0],[1,1],[1-u,1]] };
+      } else {
+        const u = Math.min(1, (t - 7.8) / 1.4);
+        return { x: 0, y: 1 - u, p: 0, vx: "", vy: u < 1 ? "Y-" : "", q4: 0, q5: 0, tower: "Y", stage: u < 1 ? "Toque 11: Baja a origen" : "Toque 12: Cierra en A1 (E0_REPOSO)", btn: u >= 1 ? "👆 Toque 12 (Fin)" : "👆 Toque 11", trail: [[0,0],[1,0],[1,1],[0,1],[0,1-u]] };
+      }
+    }
+  },
+  {
+    id: 6,
+    gemma: "D1/D2 → A6",
+    pillClass: "pill-d",
+    title: "Parada de Emergencia (Rojo 2) + Rearme Automático a Origen (Rojo 1)",
+    desc: "Seguridad máxima GEMMA: al pulsar el Botón Rojo 2 (%I0.6 NC = 0), toda la planta se detiene de golpe en D1/D2 (Torreta Roja fija) y bloquea los botones de inicio. Al pulsar Rojo 1 (%I1.0 NC = 0), entra en A6, recoge el pistón y regresa sola al origen.",
+    sw1: false, sw2: false,
+    actionBtn: "Rojo 2 (Emergencia) → Rojo 1 (Rearme A6)",
+    steps: [
+      "<strong>1. En marcha:</strong> Mesa moviéndose en mitad de la trayectoria.",
+      "<strong>2. Emergencia:</strong> Hunde <strong>Rojo 2</strong> (<code>0.6</code>) → se clava en seco con <strong>luz ROJA</strong> y no obedece a Negro 1/2.",
+      "<strong>3. Rearme (<code>A6</code>):</strong> Suelta Rojo 2 y hunde <strong>Rojo 1</strong> (<code>1.0</code>) → <strong>luz ÁMBAR</strong>, recoge pistón y regresa sola a (Xmin, Ymin)."
+    ],
+    tags: ["SEL_DIAGONAL (%I0.6=0)", "M_ESTADO_D", "H_ROJO", "M_ESTADO_A6 → A1"],
+    totalDur: 8.4,
+    evalFrame: (t) => {
+      if (t < 1.8) {
+        const u = (t / 1.8) * 0.62;
+        return { x: u, y: u * 0.85, p: 0.9, vx: "X+", vy: "Y+", q4: 0, q5: 0, tower: "G", stage: "F1 En marcha...", btn: "", trail: [[0,0],[u,u*0.85]] };
+      } else if (t < 4.4) {
+        return { x: 0.62, y: 0.527, p: 0.9, vx: "", vy: "", q4: 0, q5: 0, tower: "R", stage: "D1/D2 EMERGENCIA (Todo cortado)", btn: t < 3.6 ? "🛑 PULSA ROJO 2 (0.6 NC)" : "🔧 Soltar Rojo 2 y pulsar ROJO 1", trail: [[0,0],[0.62,0.527]] };
+      } else if (t < 6.8) {
+        const u = (t - 4.4) / 2.4;
+        return { x: 0.62 * (1 - u), y: 0.527 * (1 - u), p: Math.max(0, 0.9 * (1 - u * 2.5)), vx: "X-", vy: "Y-", q4: 0, q5: 1, tower: "Y", stage: "A6 Retorno Automático a Origen + Mete Pistón", btn: t < 5.1 ? "👆 PULSA ROJO 1 (Rearme)" : "🏠 Volviendo sola...", trail: [[0,0],[0.62,0.527],[0.62*(1-u),0.527*(1-u)]] };
+      } else {
+        return { x: 0, y: 0, p: 0, vx: "", vy: "", q4: 0, q5: 0, tower: "G", stage: "A1 Origen restaurado — Listo", btn: "✅ Sistema seguro en A1", trail: [[0,0]] };
+      }
+    }
+  },
+  {
+    id: 7,
+    gemma: "F4 → A6",
+    pillClass: "pill-f4",
+    title: "Modo Manual de Pistón (Ambas perillas ON) + Retorno A6 al salir",
+    desc: "Con Interruptor-1 e Interruptor-2 ambos activados (1,1), el ciclo XY se deshabilita y los dos botones negros controlan manualmente la electroválvula biestable V1. Al bajar las perillas para salir de F4, se dispara automáticamente A6 (mete el pistón y asegura origen).",
+    sw1: true, sw2: true,
+    actionBtn: "Ambas perillas ON → Negro 1 (Saca) / Negro 2 (Mete) → Perillas OFF",
+    steps: [
+      "<strong>1. Perillas (<code>1, 1</code>):</strong> <strong>Interruptor-1 Y Interruptor-2 PRENDIDOS</strong> a la vez (<code>1.3</code>=1, <code>1.4</code>=1).",
+      "<strong>2. Manual:</strong> <strong>Negro 1</strong> SACA pistón (<code>%Q0.4</code>), <strong>Negro 2</strong> METE pistón (<code>%Q0.5</code>).",
+      "<strong>3. Transición <code>F4→A6</code>:</strong> Deja el pistón afuera y apaga ambas perillas → el PLC entra a <code>A6</code>, mete el pistón solo y asegura origen."
+    ],
+    tags: ["M_MODO_F4 (1,1)", "S_MARCHA→Q0.4", "S_EMERG→Q0.5", "M_PREV_F4→A6"],
+    totalDur: 8.2,
+    evalFrame: (t) => {
+      if (t < 1.8) {
+        return { x: 0, y: 0, p: Math.min(1, t/0.5), vx: "", vy: "", q4: t<0.8?1:0, q5: 0, tower: "Y", stage: "F4 Manual: Negro 1 → SACA Pistón (Q0.4)", btn: "👆 Negro 1 (0.7)", trail: [[0,0]] };
+      } else if (t < 3.4) {
+        const u = (t - 1.8) / 0.5;
+        return { x: 0, y: 0, p: Math.max(0, 1 - u), vx: "", vy: "", q4: 0, q5: (t<2.6)?1:0, tower: "Y", stage: "F4 Manual: Negro 2 → METE Pistón (Q0.5)", btn: "👆 Negro 2 (1.1)", trail: [[0,0]] };
+      } else if (t < 5.0) {
+        return { x: 0.4, y: 0.3, p: Math.min(1, (t-3.4)/0.45), vx: "", vy: "", q4: (t<4.1)?1:0, q5: 0, tower: "Y", stage: "F4 Manual: Pistón afuera y carro desplazado", btn: "👆 Apaga ambas perillas (1,1→0,0)", trail: [[0.4,0.3]] };
+      } else if (t < 7.0) {
+        const u = (t - 5.0) / 2.0;
+        return { x: 0.4*(1-u), y: 0.3*(1-u), p: Math.max(0, 1 - u*2.5), vx: "X-", vy: "Y-", q4: 0, q5: 1, tower: "Y", stage: "A6 Automático al salir de F4 (Mete + Origen)", btn: "🔄 A6 Automático!", trail: [[0.4,0.3],[0.4*(1-u),0.3*(1-u)]] };
+      } else {
+        return { x: 0, y: 0, p: 0, vx: "", vy: "", q4: 0, q5: 0, tower: "G", stage: "A1 Listo en estado inicial", btn: "✅ F4 → A6 → A1 verificado", trail: [[0,0]] };
+      }
+    }
+  }
+];
+
+// ============================================================================
+// RENDERIZAR TARJETAS HTML DE LOS 7 CASOS
+// ============================================================================
+const grid = document.getElementById("casesGrid");
+const canvases = [];
+
+CASES.forEach((c) => {
+  const card = document.createElement("article");
+  card.className = "case-card";
+
+  const sw1Led = c.sw1 ? '<span class="led led-on"></span>' : '<span class="led led-off"></span>';
+  const sw2Led = c.sw2 ? '<span class="led led-on"></span>' : '<span class="led led-off"></span>';
+  const tagsHtml = c.tags.map(tg => `<span class="tag-pill">${tg}</span>`).join("");
+  const stepsHtml = c.steps.map(s => `<li>${s}</li>`).join("");
+
+  card.innerHTML = `
+    <div class="case-head">
+      <div>
+        <div class="case-num">Caso ${c.id}</div>
+        <div class="case-title">${c.title}</div>
+      </div>
+      <span class="gemma-pill ${c.pillClass}">${c.gemma}</span>
+    </div>
+
+    <div class="case-desc">${c.desc}</div>
+
+    <div class="canvas-wrap">
+      <canvas class="mini-sim" id="canvas_case_${c.id}" width="390" height="230"></canvas>
+    </div>
+
+    <div class="cfg-box">
+      <div class="switch-row">
+        <span class="sw-ind">${sw1Led} Interruptor-1 (<code>1.3</code>): ${c.sw1 ? "ON" : "OFF"}</span>
+        <span class="sw-ind">${sw2Led} Interruptor-2 (<code>1.4</code>): ${c.sw2 ? "ON" : "OFF"}</span>
+      </div>
+      <ul class="steps-list">${stepsHtml}</ul>
+      <div class="plc-io-tags"><span>PLC:</span>${tagsHtml}</div>
+    </div>
+  `;
+  grid.appendChild(card);
+  canvases.push({ caseDef: c, ctx: document.getElementById(`canvas_case_${c.id}`).getContext("2d") });
+});
+
+// ============================================================================
+// DIBUJO DE ANIMACION POR CASO (2D CANVAS)
+// ============================================================================
+function drawCaseFrame(ctx, c, st) {
+  const W = 390, H = 230;
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  ctx.fillStyle = "#090e1a";
+  ctx.fillRect(0, 0, W, H);
+
+  // Mesa XY area (left side)
+  const mx = 30, my = 34, mw = 175, mh = 152;
+  ctx.fillStyle = "#111b2e";
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = 1.5;
+  ctx.fillRect(mx, my, mw, mh);
+  ctx.strokeRect(mx, my, mw, mh);
+
+  // Coordinate helper: (0,0) = bottom-left, (1,1) = top-right
+  const px = (nx) => mx + 18 + nx * (mw - 36);
+  const py = (ny) => my + mh - 18 - ny * (mh - 36);
+
+  // Grid dashes
+  ctx.strokeStyle = "#1e293b";
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 4]);
+  ctx.strokeRect(px(0), py(1), px(1) - px(0), py(0) - py(1));
+  ctx.setLineDash([]);
+
+  // Corner labels & limit switch colored LEDs
+  const corners = [
+    { nx: 0, ny: 0, label: "X0,Y0", active: st.x < 0.05 && st.y < 0.05, col: "#38bdf8" },
+    { nx: 1, ny: 0, label: "X1,Y0", active: st.x > 0.95 && st.y < 0.05, col: "#22c55e" },
+    { nx: 1, ny: 1, label: "X1,Y1", active: st.x > 0.95 && st.y > 0.95, col: "#facc15" },
+    { nx: 0, ny: 1, label: "X0,Y1", active: st.x < 0.05 && st.y > 0.95, col: "#fb923c" },
+  ];
+  corners.forEach((cn) => {
+    const cx = px(cn.nx), cy = py(cn.ny);
+    ctx.beginPath();
+    ctx.arc(cx, cy, cn.active ? 5.5 : 4, 0, Math.PI * 2);
+    ctx.fillStyle = cn.active ? cn.col : "#1e293b";
+    ctx.fill();
+    ctx.strokeStyle = cn.col;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "9px Consolas, monospace";
+    ctx.textAlign = cn.nx === 0 ? "left" : "right";
+    ctx.fillText(cn.label, cn.nx === 0 ? cx - 10 : cx + 10, cn.ny === 1 ? cy - 8 : cy + 14);
+  });
+
+  // Trail path
+  if (st.trail && st.trail.length > 1) {
+    ctx.beginPath();
+    ctx.moveTo(px(st.trail[0][0]), py(st.trail[0][1]));
+    for (let i = 1; i < st.trail.length; i++) {
+      ctx.lineTo(px(st.trail[i][0]), py(st.trail[i][1]));
+    }
+    ctx.strokeStyle = "rgba(56,189,248,0.75)";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  }
+
+  // Axis X gantry rail & Carriage
+  const cx = px(st.x), cy = py(st.y);
+  ctx.strokeStyle = "#475569";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx, my + 6);
+  ctx.lineTo(cx, my + mh - 6);
+  ctx.stroke();
+
+  // Carriage block
+  ctx.fillStyle = "#2563eb";
+  ctx.strokeStyle = "#93c5fd";
+  ctx.lineWidth = 1.5;
+  ctx.fillRect(cx - 10, cy - 10, 20, 20);
+  ctx.strokeRect(cx - 10, cy - 10, 20, 20);
+
+  // Motor active arrow badge
+  if (st.vx || st.vy) {
+    ctx.fillStyle = "#4ade80";
+    ctx.font = "bold 10px Segoe UI, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`${st.vx} ${st.vy}`.trim(), cx, cy + 3);
+  }
+
+  // Right side: Piston V1 + Tower Light + State info
+  const rx = 222;
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "bold 10px Segoe UI, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("CILINDRO NEUMÁTICO + V1", rx, 44);
+
+  // Cylinder barrel
+  ctx.fillStyle = "#1e293b";
+  ctx.strokeStyle = "#64748b";
+  ctx.lineWidth = 1.5;
+  ctx.fillRect(rx, 54, 72, 26);
+  ctx.strokeRect(rx, 54, 72, 26);
+
+  // Internal piston plate + rod extending to the right (p in [0..1])
+  const extPx = st.p * 48;
+  ctx.fillStyle = st.q4 ? "#fb923c" : (st.q5 ? "#38bdf8" : "#475569");
+  ctx.fillRect(rx + 6 + extPx * 0.9, 57, 10, 20);
+  ctx.fillStyle = "#cbd5e1";
+  ctx.fillRect(rx + 16 + extPx * 0.9, 64, 58 + extPx * 0.1, 6);
+  // Tip pad
+  ctx.fillStyle = "#0f172a";
+  ctx.strokeStyle = "#f8fafc";
+  ctx.fillRect(rx + 72 + extPx, 60, 8, 14);
+  ctx.strokeRect(rx + 72 + extPx, 60, 8, 14);
+
+  // Coils status Q0.4 / Q0.5
+  ctx.font = "bold 10px Consolas, monospace";
+  ctx.fillStyle = st.q4 ? "#fb923c" : "#475569";
+  ctx.fillText(`● Q0.4 Saca (${st.q4})`, rx, 98);
+  ctx.fillStyle = st.q5 ? "#38bdf8" : "#475569";
+  ctx.fillText(`● Q0.5 Mete (${st.q5})`, rx, 113);
+
+  // Tower Light Box
+  ctx.fillStyle = "#0f172a";
+  ctx.strokeStyle = "#334155";
+  ctx.fillRect(rx, 126, 152, 46);
+  ctx.strokeRect(rx, 126, 152, 46);
+
+  const lights = [
+    { x: rx + 24, active: st.tower === "G", col: "#22c55e", label: "G" },
+    { x: rx + 60, active: st.tower === "Y", col: "#f59e0b", label: "Y" },
+    { x: rx + 96, active: st.tower === "R", col: "#ef4444", label: "R" },
+  ];
+  lights.forEach((lg) => {
+    ctx.beginPath();
+    ctx.arc(lg.x, 146, 9, 0, Math.PI * 2);
+    ctx.fillStyle = lg.active ? lg.col : "#1e293b";
+    ctx.fill();
+    ctx.strokeStyle = lg.col;
+    ctx.stroke();
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "bold 9px Consolas, monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(lg.label, lg.x, 166);
+  });
+
+  // Button prompt badge
+  if (st.btn) {
+    ctx.fillStyle = "rgba(245,158,11,0.22)";
+    ctx.strokeStyle = "#f59e0b";
+    ctx.fillRect(rx, 178, 152, 22);
+    ctx.strokeRect(rx, 178, 152, 22);
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "bold 10px Segoe UI, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(st.btn, rx + 76, 193);
+  }
+
+  // Top Header inside canvas: MESA XY #3
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "bold 10px Segoe UI, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("MESA XY #3 (Vista Superior)", mx, 24);
+
+  // Bottom Status Bar inside canvas
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(8, H - 24, W - 16, 18);
+  ctx.fillStyle = "#7dd3fc";
+  ctx.font = "bold 10.5px Consolas, monospace";
+  ctx.textAlign = "left";
+  ctx.fillText(`Etapa: ${st.stage}`, 14, H - 11);
+}
+
+let animPaused = false;
+let simTime = 0;
+let lastTs = performance.now();
+
+function toggleAnimations() {
+  animPaused = !animPaused;
+  document.getElementById("btnToggleAnim").textContent = animPaused ? "▶ Reanudar Animaciones" : "⏸ Pausar Animaciones";
+}
+
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  if (!animPaused) simTime += dt;
+
+  canvases.forEach(({ caseDef, ctx }) => {
+    const localT = simTime % caseDef.totalDur;
+    const state = caseDef.evalFrame(localT);
+    drawCaseFrame(ctx, caseDef, state);
+  });
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

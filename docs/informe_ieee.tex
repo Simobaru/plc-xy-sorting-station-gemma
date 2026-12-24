@@ -1,0 +1,87 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{url}
+
+\title{Diseño e Implementación de Control Secuencial GRAFCET y Guía GEMMA en PLC Siemens S7-1200 para la Estación de Sectorizada XY de BaruCourier S.A.S.}
+
+\author{\IEEEauthorblockN{Simón Barrera Ruiz (Cód. 2236174), [Integrante 2], [Integrante 3]}
+\IEEEauthorblockA{Facultad de Ingeniería, Programa de Ingeniería Mecatrónica\\
+Universidad Autónoma de Occidente (UAO), Cali / Palmira, Colombia\\
+Asignatura: Autómatas Programables (7° Semestre) — Docente: Ing. Juan Carlos Mena Moreno\\
+Email: simon.barrera@uao.edu.co}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este informe técnico presenta el diseño, implementación y validación en laboratorio de un sistema de control secuencial industrial basado en GRAFCET (IEC 60848) y la Guía GEMMA sobre un PLC Siemens SIMATIC S7-1200 (CPU 1214C DC/DC/DC) para la empresa BaruCourier S.A.S. Se integra la Planta de Posición (Mesa XY) con un módulo electro-neumático conformando 5 actuadores físicos y 7 sensores en 14 DI / 10 DO, programados en Ladder (LAD) en TIA Portal V21 cubriendo los 8 modos GEMMA obligatorios (A1, F1, A2, F4, F5, A6 automático tras F4, D1 y D2 con Watchdog de 8 s).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Autómatas Programables, BaruCourier S.A.S., GEMMA, GRAFCET, Ladder (LAD), Mesa XY, PLC Siemens S7-1200, TIA Portal V21.
+\end{IEEEkeywords}
+
+\section{Introducción y Relación con la Parte 1}
+En la Parte 1 (Semana 13) se determinó mediante la Matriz de Vester que la causa motriz raíz ($P_3$, $X=20, Y=1$) del cuello de botella matutino en BaruCourier S.A.S. es la ausencia de identificación y confirmación sensorial del flujo físico en el momento del depósito \cite{parte1}. Esta Parte 2 materializa la solución mediante GRAFCET \cite{iec60848} y Guía GEMMA \cite{gemma} sobre un PLC S7-1200 CPU 1214C DC/DC/DC \cite{siemens}.
+
+\section{Arquitectura Física de Emulación (5 Actuadores / 7 Sensores)}
+La emulación acopla la Planta de Posición (Mesa XY) con un módulo electro-neumático de 3 electroválvulas (Fig.~\ref{fig:xy}): 5 actuadores físicos (Motor X, Motor Y, Cilindro Z, Pinza/Ventosa y Tope de Inducción) + 3 pilotos GEMMA (10 DO: \texttt{\%Q0.0--\%Q1.1}) y 7 sensores físicos (\texttt{FC\_X0, FC\_X1, FC\_Y0, FC\_Y1, FC\_Z1, S\_PRES, S\_QR\_OK}) + pupitre GEMMA de 7 entradas (14 DI: \texttt{\%I0.0--\%I1.5}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig1_arquitectura_xy_barucourier.png}
+\caption{Arquitectura de emulación física en Planta Mesa XY + Módulo Electro-Neumático.}
+\label{fig:xy}
+\end{figure}
+
+\section{Guía GEMMA y GRAFCETs Jerárquicos}
+Se implementaron los 8 procedimientos GEMMA obligatorios (\texttt{A1, F1, A2, F4, F5, A6} automático al salir de \texttt{F4}, \texttt{D1} y \texttt{D2} con código \texttt{\%MW20} y Watchdog de 8 s) organizados en 3 GRAFCETs jerárquicos en Ladder (\texttt{FC1, FC2, FC3}, Figs.~\ref{fig:gemma} y \ref{fig:grafcet}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig2_guia_gemma_completa.png}
+\caption{Guía GEMMA aplicada a BaruCourier XY con los 8 procedimientos obligatorios.}
+\label{fig:gemma}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig3_grafcets_jerarquicos.png}
+\caption{Estructura jerárquica de los 3 GRAFCETs en Ladder (FC1, FC2 y FC3).}
+\label{fig:grafcet}
+\end{figure}
+
+\section{Diagramas de Fuerza y Conexiones al PLC}
+La Fig.~\ref{fig:fuerza} presenta la etapa de potencia eléctrica (inversores de giro X, Y con enclavamiento hardware NC y protección térmica) y el circuito electro-neumático a 5 bar. La Fig.~\ref{fig:plc} muestra el cableado PNP de las 14 DI y 10 DO en la CPU 1214C.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig4_diagrama_fuerza_y_neumatica.png}
+\caption{Diagrama de fuerza eléctrica (ejes X, Y) y circuito electro-neumático.}
+\label{fig:fuerza}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig5_conexiones_plc_s71200.png}
+\caption{Diagrama de conexiones de E/S en el PLC Siemens S7-1200 CPU 1214C DC/DC/DC.}
+\label{fig:plc}
+\end{figure}
+
+\section{Conclusiones}
+La arquitectura de 3 GRAFCETs en Ladder cumple integralmente los 8 modos GEMMA obligatorios (incluyendo retorno automático $F4 \rightarrow A6$ y diagnóstico $D2$ con Watchdog) dentro de las 14 DI / 10 DO de la CPU 1214C, resolviendo la causa raíz $P_3$ mediante confirmación sensorial \texttt{FC\_Z1} en depósito y desvío automático de bolsas con QR ilegible hacia Auditoría.
+
+\begin{thebibliography}{00}
+\bibitem{parte1} S.~Barrera Ruiz, ``Identificación y Formulación de un Problema Complejo de Ingeniería en BaruCourier S.A.S.'', Informe Parte 1, UAO, 2026.
+\bibitem{iec60848} IEC, \emph{GRAFCET specification language for sequential function charts}, IEC 60848, 2013.
+\bibitem{gemma} ADEPA (Agence Nationale pour le Développement de la Production Automatisée), \emph{Le GEMMA}, Montreuil, Francia, 1981.
+\bibitem{siemens} Siemens AG, \emph{SIMATIC S7-1200 Programmable Controller System Manual}, 2024.
+\bibitem{iso} ISO, \emph{Safety of machinery - Safety-related parts of control systems - Part 1}, ISO 13849-1, 2015.
+\end{thebibliography}
+
+\end{document}

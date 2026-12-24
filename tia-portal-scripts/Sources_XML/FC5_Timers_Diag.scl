@@ -1,0 +1,58 @@
+DATA_BLOCK "DB_Timers_BaruCourier"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   STRUCT
+      T_Scan {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+      T_Grip {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+      T_Rel {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+      T_Watchdog {InstructionName := 'TON_TIME'; LibVersion := '1.0'} : TON_TIME;
+      Prev_P6 : Bool;
+   END_STRUCT;
+BEGIN
+END_DATA_BLOCK
+
+FUNCTION "FC5_Timers_Diag" : Void
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+BEGIN
+    // 1. Temporizadores IEC del GRAFCET de Produccion
+    "DB_Timers_BaruCourier".T_Scan(IN := "M_E_P1", PT := T#1S, Q => "M_T_Scan_DN");
+    "DB_Timers_BaruCourier".T_Grip(IN := "M_E_P3", PT := T#600MS, Q => "M_T_Grip_DN");
+    "DB_Timers_BaruCourier".T_Rel(IN := "M_E_P6", PT := T#500MS, Q => "M_T_Rel_DN");
+
+    // 2. Temporizador Watchdog de Seguridad (8 segundos max por movimiento)
+    "DB_Timers_BaruCourier".T_Watchdog(IN := "M_Mov_Activo", PT := T#8S, Q => "M_T_WD_DN");
+
+    // 3. Codigo numerico de Diagnostico D2 en %MW20
+    IF "M_Fallo_Emerg" THEN
+        "MW_Codigo_Fallo" := 1;
+    ELSIF "M_Fallo_Ext" THEN
+        "MW_Codigo_Fallo" := 2;
+    ELSIF "M_Fallo_WD" THEN
+        "MW_Codigo_Fallo" := 3;
+    ELSE
+        "MW_Codigo_Fallo" := 0;
+    END_IF;
+
+    // 4. Indice numerico de actuador en Modo Manual F4 (%MW22)
+    IF "M_Man_Idx1" THEN "MW_Actuador_Man" := 1;
+    ELSIF "M_Man_Idx2" THEN "MW_Actuador_Man" := 2;
+    ELSIF "M_Man_Idx3" THEN "MW_Actuador_Man" := 3;
+    ELSIF "M_Man_Idx4" THEN "MW_Actuador_Man" := 4;
+    ELSIF "M_Man_Idx5" THEN "MW_Actuador_Man" := 5;
+    ELSIF "M_Man_Idx6" THEN "MW_Actuador_Man" := 6;
+    ELSIF "M_Man_Idx7" THEN "MW_Actuador_Man" := 7;
+    ELSE "MW_Actuador_Man" := 0;
+    END_IF;
+
+    // 5. Contadores de paquetes clasificados al confirmar deposito en P6
+    IF "M_E_P6" AND NOT "DB_Timers_BaruCourier".Prev_P6 THEN
+        IF "M_Ruta_OK" THEN
+            "MW_Cont_OK" := "MW_Cont_OK" + 1;
+        ELSE
+            "MW_Cont_Auditoria" := "MW_Cont_Auditoria" + 1;
+        END_IF;
+    END_IF;
+    "DB_Timers_BaruCourier".Prev_P6 := "M_E_P6";
+END_FUNCTION

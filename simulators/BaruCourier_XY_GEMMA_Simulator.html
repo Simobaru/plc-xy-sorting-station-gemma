@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gemelo Digital PLC S7-1200 | BaruCourier S.A.S. — Estación XY + GEMMA</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --purple: #a855f7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 14px; }
+  header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 18px; margin-bottom: 12px;
+  }
+  header h1 { font-size: 1.15rem; color: #fff; }
+  header p { font-size: 0.8rem; color: var(--muted); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+    font-weight: 700; font-size: 0.8rem; border: 1px solid var(--border); background: var(--card);
+  }
+  .grid-main { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; }
+  @media (max-width: 1100px) { .grid-main { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .panel h2 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--accent); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* Canvas container */
+  #plantCanvas { width: 100%; height: 430px; background: #0f172a; border-radius: 8px; border: 1px solid var(--border); display: block; }
+
+  /* Controls */
+  .ctrl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  .btn {
+    padding: 9px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 6px; user-select: none;
+  }
+  .btn:hover { filter: brightness(1.15); }
+  .btn:active { transform: scale(0.98); }
+  .btn-green { background: #14532d; border-color: var(--green); color: #dcfce7; }
+  .btn-amber { background: #78350f; border-color: var(--amber); color: #fef3c7; }
+  .btn-red { background: #7f1d1d; border-color: var(--red); color: #fee2e2; }
+  .btn-blue { background: #0c4a6e; border-color: var(--accent); color: #e0f2fe; }
+  .btn.active-toggle { box-shadow: 0 0 0 2px #fff inset; filter: brightness(1.25); }
+
+  .mode-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .mode-btn {
+    padding: 8px 4px; border-radius: 7px; border: 1px solid var(--border); background: var(--card);
+    color: var(--muted); font-size: 0.76rem; font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .mode-btn.selected { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+
+  .pilots { display: flex; gap: 14px; justify-content: center; padding: 10px; background: #0f172a; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 10px; }
+  .pilot { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.72rem; color: var(--muted); }
+  .lamp { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #475569; background: #1e293b; transition: 0.15s; }
+  .lamp.green-on { background: #22c55e; box-shadow: 0 0 16px #22c55e; border-color: #bbf7d0; }
+  .lamp.red-on { background: #ef4444; box-shadow: 0 0 16px #ef4444; border-color: #fecaca; }
+  .lamp.amber-on { background: #f59e0b; box-shadow: 0 0 16px #f59e0b; border-color: #fde68a; }
+
+  /* GEMMA Grid */
+  .gemma-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .gbox {
+    border: 1px solid var(--border); border-radius: 6px; padding: 6px; text-align: center;
+    background: #0f172a; font-size: 0.72rem; color: var(--muted); transition: 0.15s;
+  }
+  .gbox b { display: block; font-size: 0.85rem; color: #cbd5e1; }
+  .gbox.on-a { background: #1e3a8a; border-color: #60a5fa; color: #fff; }
+  .gbox.on-f { background: #14532d; border-color: #4ade80; color: #fff; }
+  .gbox.on-d { background: #7f1d1d; border-color: #f87171; color: #fff; }
+  .gbox.on-a b, .gbox.on-f b, .gbox.on-d b { color: #fff; }
+
+  /* Stages */
+  .stages { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .st { padding: 4px 8px; border-radius: 5px; font-size: 0.73rem; font-weight: 700; background: #0f172a; border: 1px solid var(--border); color: var(--muted); }
+  .st.on { background: #0284c7; border-color: #7dd3fc; color: #fff; }
+
+  /* I/O tables */
+  .io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .io-list { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 0.73rem; }
+  .io-row { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px; border-bottom: 1px solid #1e293b; }
+  .io-row:last-child { border-bottom: none; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #334155; display: inline-block; }
+  .dot.on { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+  .dot.out-on { background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .metric { background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+  .metric .val { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+  .metric .lbl { font-size: 0.68rem; color: var(--muted); }
+  .log { margin-top: 10px; background: #020617; border: 1px solid var(--border); border-radius: 8px; padding: 8px; height: 92px; overflow-y: auto; font-family: monospace; font-size: 0.74rem; color: #a7f3d0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Gemelo Digital PLC S7-1200 (CPU 1214C) — Estación de Sectorizada XY BaruCourier S.A.S.</h1>
+    <p>Control Secuencial GRAFCET + Guía GEMMA (8 Estados Obligatorios: A1, F1, A2, F4, F5, A6 automático tras F4, D1, D2 + Watchdog 8s) | 14 DI / 10 DO</p>
+  </div>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <span class="badge" id="hdrState">GEMMA: A1</span>
+    <span class="badge" id="hdrFault" style="color:#4ade80;">DIAGNÓSTICO: OK (MW20=0)</span>
+  </div>
+</header>
+
+<div class="grid-main">
+  <!-- LEFT: VISUAL PLANT + METRICS -->
+  <div class="panel">
+    <h2>
+      <span>Emulación Física: Planta Mesa XY + Módulo Electro-Neumático (5 Actuadores / 7 Sensores)</span>
+      <span id="posLabel" style="font-size:0.75rem; color:#94a3b8;">X=0% | Y=0% | Z=ARRIBA</span>
+    </h2>
+    <canvas id="plantCanvas" width="760" height="430"></canvas>
+
+    <div class="metrics">
+      <div class="metric"><div class="val" id="mOk" style="color:#4ade80;">0</div><div class="lbl">Estiba Destino (X1,Y1)<br>MW24 (QR Válido)</div></div>
+      <div class="metric"><div class="val" id="mAud" style="color:#f59e0b;">0</div><div class="lbl">Auditoría QR (X0,Y1)<br>MW26 (QR Ilegible)</div></div>
+      <div class="metric"><div class="val" id="mMan">1: X+</div><div class="lbl">Actuador Manual (F4)<br>MW22</div></div>
+      <div class="metric"><div class="val" id="mWd">0.0 s</div><div class="lbl">Watchdog Movimiento<br>(Límite 8.0 s → D2)</div></div>
+    </div>
+
+    <div class="log" id="eventLog"></div>
+  </div>
+
+  <!-- RIGHT: OPERATOR PANEL + GEMMA + I/O -->
+  <div class="panel">
+    <h2><span>Pupitre de Mando GEMMA & Señalización</span></h2>
+
+    <div class="pilots">
+      <div class="pilot"><div class="lamp" id="lampVerde"></div><span><b>H_VERDE</b> (%Q0.7)<br>A1 / F1 / A2</span></div>
+      <div class="pilot"><div class="lamp" id="lampRojo"></div><span><b>H_ROJO</b> (%Q1.0)<br>D1 / D2 Falla</span></div>
+      <div class="pilot"><div class="lamp" id="lampAmbar"></div><span><b>H_AMBAR</b> (%Q1.1)<br>F4/F5/A6/D2/QR</span></div>
+    </div>
+
+    <div style="font-size:0.74rem; color:var(--muted); margin-bottom:4px;"><b>Selector de Modo (`SEL_M1` %I1.4, `SEL_M0` %I1.3):</b></div>
+    <div class="mode-bar">
+      <button class="mode-btn selected" id="btnM00" onclick="setMode(0,0)">00: F1<br>Automático</button>
+      <button class="mode-btn" id="btnM01" onclick="setMode(0,1)">01: A2<br>Ciclo a Ciclo</button>
+      <button class="mode-btn" id="btnM10" onclick="setMode(1,0)">10: F5<br>Etapa-Etapa</button>
+      <button class="mode-btn" id="btnM11" onclick="setMode(1,1)">11: F4<br>Manual (→A6)</button>
+    </div>
+
+    <div class="ctrl-grid">
+      <button class="btn btn-green" id="btnMarcha"
+              onmousedown="pressMarcha(true)" onmouseup="pressMarcha(false)" onmouseleave="pressMarcha(false)">
+        ▶ S_MARCHA (%I0.7) — Inicio / Paso F5 / JOG F4
+      </button>
+      <button class="btn btn-amber" id="btnParo" onclick="pulseParo()">
+        ⏹ S_PARO NC (%I1.0) — Parada Fin de Ciclo (A2)
+      </button>
+      <button class="btn btn-red" id="btnEmerg" onclick="toggleEmerg()">
+        🛑 S_EMERG NC (%I1.1) — Seta Emergencia (D1)
+      </button>
+      <button class="btn btn-blue" id="btnRearme" onclick="pulseRearme()">
+        🔄 S_REARME (%I1.2) — Rearme D2→A6 / Actuador F4
+      </button>
+      <button class="btn" id="btnPkgOk" onclick="spawnPackage(true)">
+        📦 Cargar Bolsa (QR Válido → X1,Y1)
+      </button>
+      <button class="btn" id="btnPkgBad" onclick="spawnPackage(false)">
+        ⚠️ Cargar Bolsa (QR Arrugado → Auditoría X0,Y1)
+      </button>
+      <button class="btn btn-red" id="btnFallo" onclick="toggleFalloExt()">
+        ⚡ Inyectar Fallo Térmico NC (%I1.5 → D2)
+      </button>
+      <button class="btn btn-amber" id="btnJam" onclick="toggleJam()">
+        🔒 Simular Atasco Eje (Probar Watchdog 8s → D2)
+      </button>
+    </div>
+
+    <h2 style="margin-top:12px;"><span>Estado de los 8 Procedimientos GEMMA Obligatorios</span></h2>
+    <div class="gemma-grid">
+      <div class="gbox" id="gA1"><b>A1</b>Parada Inicial</div>
+      <div class="gbox" id="gF1"><b>F1</b>Automático</div>
+      <div class="gbox" id="gA2"><b>A2</b>Fin de Ciclo</div>
+      <div class="gbox" id="gF5"><b>F5</b>Etapa-Etapa</div>
+      <div class="gbox" id="gF4"><b>F4</b>Manual s/Orden</div>
+      <div class="gbox" id="gA6"><b>A6</b>Homing Auto</div>
+      <div class="gbox" id="gD1"><b>D1</b>Emergencia</div>
+      <div class="gbox" id="gD2"><b>D2</b>Diagnóstico</div>
+    </div>
+
+    <div style="font-size:0.74rem; color:var(--muted); margin-bottom:4px;"><b>GRAFCET de Producción (BaruCourier XY):</b></div>
+    <div class="stages">
+      <span class="st" id="sP0">P0 Reposo</span>
+      <span class="st" id="sP1">P1 QR</span>
+      <span class="st" id="sP2">P2 Z↓ Toma</span>
+      <span class="st" id="sP3">P3 Pinza</span>
+      <span class="st" id="sP3B">P3B Z↑</span>
+      <span class="st" id="sP4A">P4A (X1,Y1)</span>
+      <span class="st" id="sP4B">P4B Audit</span>
+      <span class="st" id="sP5">P5 Z↓ Dep P3</span>
+      <span class="st" id="sP6">P6 Suelta</span>
+      <span class="st" id="sP7">P7 Retorno</span>
+    </div>
+
+    <div class="io-grid">
+      <div class="io-list">
+        <div style="font-weight:700; color:var(--accent); margin-bottom:4px;">14 Entradas Digitales (CPU 1214C)</div>
+        <div id="diList"></div>
+      </div>
+      <div class="io-list">
+        <div style="font-weight:700; color:var(--accent); margin-bottom:4px;">10 Salidas Digitales (CPU 1214C)</div>
+        <div id="doList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// MOTOR DE SIMULACION FIEL AL LADDER DE TIA PORTAL V21 (FC1..FC5)
+// =========================================================================
+const MAN_NAMES = ["—", "1: X+", "2: X-", "3: Y+", "4: Y-", "5: Cilindro Z", "6: Pinza/Ventosa", "7: Tope Inducción"];
+
+const phys = {
+  x: 0.0,   // 0..1 (0 = FC_X0, 1 = FC_X1)
+  y: 0.0,   // 0..1 (0 = FC_Y0, 1 = FC_Y1)
+  z: 0.0,   // 0..1 (0 = arriba, 1 = FC_Z1 abajo)
+  ind: 0.0, // 0..1
+  pkgAtInd: false,
+  pkgQrOk: true,
+  pkgHeld: false,
+  pkgX: 0, pkgY: 0,
+  jammed: false,
+  deliveredLog: [] // visual packages in pallets
+};
+
+const I = {
+  FC_X0: true, FC_X1: false, FC_Y0: true, FC_Y1: false, FC_Z1: false,
+  S_PRES: false, S_QR_OK: false,
+  S_MARCHA: false, S_PARO: true, S_EMERG: true, S_REARME: false,
+  SEL_M0: false, SEL_M1: false, S_FALLO: true
+};
+
+const Q = {
+  KM_X_POS: false, KM_X_NEG: false, KM_Y_POS: false, KM_Y_NEG: false,
+  EV_Z: false, EV_GRIP: false, EV_IND: false,
+  H_VERDE: false, H_ROJO: false, H_AMBAR: false
+};
+
+const M = {
+  E_SEG0: true, E_D1: false, E_D2: false,
+  Fallo_Emerg: false, Fallo_Ext: false, Fallo_WD: false, Req_A6: false, Mov_Activo: false,
+  E_A1: true, E_F1: false, E_A2: false, E_F5: false, E_F4: false, E_A6: false,
+  CI: true, Perm_Trans: false, Any_Prod: false,
+  Sel_F1: true, Sel_A2: false, Sel_F5: false, Sel_F4: false,
+  FP_Marcha: false, Prev_Marcha: false, FP_Rearme: false, Prev_Rearme: false,
+  E_P0: true, E_P1: false, E_P2: false, E_P3: false, E_P3B: false,
+  E_P4A: false, E_P4B: false, E_P5: false, E_P6: false, E_P7: false,
+  Ruta_OK: true, Ciclo_Fin: false,
+  T_Scan: 0, T_Grip: 0, T_Rel: 0, T_WD: 0,
+  Man_Idx: 1, Prev_P6: false,
+  MW_Codigo_Fallo: 0, MW_Cont_OK: 0, MW_Cont_Aud: 0
+};
+
+let paroPulseTicks = 0;
+let rearmePulseTicks = 0;
+let autoRefill = true;
+
+function logEv(msg) {
+  const box = document.getElementById("eventLog");
+  const t = new Date().toLocaleTimeString();
+  box.innerHTML = `[${t}] ${msg}<br>` + box.innerHTML.slice(0, 2600);
+}
+
+function setMode(m1, m0) {
+  I.SEL_M1 = !!m1;
+  I.SEL_M0 = !!m0;
+  ["btnM00","btnM01","btnM10","btnM11"].forEach(id => document.getElementById(id).classList.remove("selected"));
+  document.getElementById(`btnM${m1}${m0}`).classList.add("selected");
+  logEv(`Selector cambiado a ${m1}${m0} (${m1===0&&m0===0?"F1 Auto":m1===0&&m0===1?"A2 Ciclo-Ciclo":m1===1&&m0===0?"F5 Etapa-Etapa":"F4 Manual"})`);
+}
+
+function pressMarcha(down) {
+  I.S_MARCHA = down;
+}
+
+function pulseParo() {
+  paroPulseTicks = 6;
+  logEv("Pulsado S_PARO NC (%I1.0=0) -> Solicitud parada ordenada al final del ciclo (A2)");
+}
+
+function pulseRearme() {
+  rearmePulseTicks = 5;
+  if (M.E_F4) logEv("Pulsado S_REARME en F4 -> Rotando actuador manual");
+  else logEv("Pulsado S_REARME (%I1.2=1) -> Reconocimiento / Rearme D2 -> A6");
+}
+
+function toggleEmerg() {
+  I.S_EMERG = !I.S_EMERG;
+  const b = document.getElementById("btnEmerg");
+  b.classList.toggle("active-toggle", !I.S_EMERG);
+  logEv(I.S_EMERG ? "Seta Emergencia DESENCLAVADA (%I1.1=1) -> Paso a D2 Diagnóstico" : "🛑 SETA DE EMERGENCIA ACTIVADA (%I1.1=0) -> Estado D1");
+}
+
+function toggleFalloExt() {
+  I.S_FALLO = !I.S_FALLO;
+  document.getElementById("btnFallo").classList.toggle("active-toggle", !I.S_FALLO);
+  logEv(I.S_FALLO ? "Fallo térmico despejado (%I1.5=1)" : "⚡ FALLO TÉRMICO / EXTERNO (%I1.5=0) -> Estado D2");
+}
+
+function toggleJam() {
+  phys.jammed = !phys.jammed;
+  document.getElementById("btnJam").classList.toggle("active-toggle", phys.jammed);
+  logEv(phys.jammed ? "🔒 ATASCO MECÁNICO SIMULADO (Ejes bloqueados: Watchdog 8s supervisando...)" : "🔓 Atasco liberado");
+}
+
+function spawnPackage(qrValid) {
+  phys.pkgAtInd = true;
+  phys.pkgQrOk = qrValid;
+  logEv(qrValid ? "📦 Paquete cargado en inducción: Código QR VÁLIDO -> Estiba Destino (X1,Y1)" : "⚠️ Paquete cargado en inducción: Código QR ARRUGADO -> Canastilla Auditoría (X0,Y1)");
+}
+
+function plcScan(dt) {
+  // Pulse buttons handling
+  if (paroPulseTicks > 0) { I.S_PARO = false; paroPulseTicks--; } else { I.S_PARO = true; }
+  if (rearmePulseTicks > 0) { I.S_REARME = true; rearmePulseTicks--; } else { I.S_REARME = false; }
+
+  // Read physical sensors
+  I.FC_X0 = phys.x <= 0.015;
+  I.FC_X1 = phys.x >= 0.985;
+  I.FC_Y0 = phys.y <= 0.015;
+  I.FC_Y1 = phys.y >= 0.985;
+  I.FC_Z1 = phys.z >= 0.96;
+  I.S_PRES = phys.pkgAtInd;
+  I.S_QR_OK = phys.pkgAtInd && phys.pkgQrOk;
+
+  // --- FC2 Flancos ---
+  M.FP_Marcha = I.S_MARCHA && !M.Prev_Marcha;
+  M.Prev_Marcha = I.S_MARCHA;
+  M.FP_Rearme = I.S_REARME && !M.Prev_Rearme;
+  M.Prev_Rearme = I.S_REARME;
+
+  // --- FC1: GRAFCET DE SEGURIDAD ---
+  if (!I.S_EMERG) {
+    if (!M.E_D1) logEv("FC1: Entrada en D1 (Parada de Emergencia) — Corte total de potencia");
+    M.E_D1 = true; M.E_SEG0 = false; M.E_D2 = false; M.Fallo_Emerg = true;
+  }
+  if (M.E_D1 && I.S_EMERG) {
+    M.E_D2 = true; M.E_D1 = false;
+    logEv("FC1: Transición D1 -> D2 (Diagnóstico activo, esperando S_REARME)");
+  }
+  if (M.E_SEG0 && !I.S_FALLO) {
+    M.E_D2 = true; M.E_SEG0 = false; M.Fallo_Ext = true;
+    logEv("FC1: Entrada en D2 por Fallo Externo / Térmico (MW20=2)");
+  }
+  if (M.E_SEG0 && M.T_WD >= 8.0) {
+    M.E_D2 = true; M.E_SEG0 = false; M.Fallo_WD = true;
+    logEv("FC1: Entrada en D2 por WATCHDOG (>8.0s sin sensor, MW20=3)");
+  }
+  if (M.E_D2 && I.S_EMERG && I.S_FALLO && M.FP_Rearme) {
+    M.E_SEG0 = true; M.E_D2 = false;
+    M.Fallo_Emerg = false; M.Fallo_Ext = false; M.Fallo_WD = false;
+    M.Req_A6 = true;
+    logEv("FC1: Rearme aceptado -> E_SEG0 y solicitud automática de A6 (Homing)");
+  }
+  if (M.E_D1 || M.E_D2) {
+    M.E_A1 = M.E_F1 = M.E_A2 = M.E_F5 = M.E_F4 = M.E_A6 = false;
+    M.E_P1 = M.E_P2 = M.E_P3 = M.E_P3B = M.E_P4A = M.E_P4B = M.E_P5 = M.E_P6 = M.E_P7 = false;
+    M.E_P0 = true;
+  }
+
+  // --- FC2: GRAFCET DE CONDUCCION GEMMA ---
+  M.CI = I.FC_X0 && I.FC_Y0 && !I.FC_Z1;
+  M.Sel_F1 = !I.SEL_M1 && !I.SEL_M0;
+  M.Sel_A2 = !I.SEL_M1 && I.SEL_M0;
+  M.Sel_F5 = I.SEL_M1 && !I.SEL_M0;
+  M.Sel_F4 = I.SEL_M1 && I.SEL_M0;
+
+  const noCon = !(M.E_A1 || M.E_F1 || M.E_A2 || M.E_F5 || M.E_F4 || M.E_A6);
+  if (M.E_SEG0 && (M.Req_A6 || (noCon && !M.CI))) {
+    M.E_A6 = true; M.Req_A6 = false;
+  } else if (M.E_SEG0 && noCon && M.CI) {
+    M.E_A1 = true;
+  }
+
+  if (M.E_SEG0 && M.E_A1) {
+    if (M.Sel_F4) {
+      M.E_F4 = true; M.E_A1 = false; M.Man_Idx = 1;
+      logEv("FC2: A1 -> F4 (Modo Manual sin orden)");
+    } else if (M.CI && M.FP_Marcha) {
+      if (M.Sel_F1) { M.E_F1 = true; M.E_A1 = false; M.Ciclo_Fin = false; logEv("FC2: A1 -> F1 (Automático Continuo)"); }
+      else if (M.Sel_A2) { M.E_A2 = true; M.E_A1 = false; M.Ciclo_Fin = false; logEv("FC2: A1 -> A2 (Ciclo a Ciclo)"); }
+      else if (M.Sel_F5) { M.E_F5 = true; M.E_A1 = false; M.Ciclo_Fin = false; logEv("FC2: A1 -> F5 (Etapa a Etapa)"); }
+    }
+  } else if (M.E_SEG0 && M.E_F1) {
+    if (!I.S_PARO || M.Sel_A2) { M.E_A2 = true; M.E_F1 = false; logEv("FC2: F1 -> A2 (Terminando ciclo en curso...)"); }
+    else if (M.Sel_F5) { M.E_F5 = true; M.E_F1 = false; logEv("FC2: F1 -> F5 (Etapa a Etapa)"); }
+  } else if (M.E_SEG0 && M.E_F5) {
+    if (!I.S_PARO || M.Sel_A2) { M.E_A2 = true; M.E_F5 = false; logEv("FC2: F5 -> A2 (Fin de ciclo)"); }
+    else if (M.Sel_F1) { M.E_F1 = true; M.E_F5 = false; logEv("FC2: F5 -> F1 (Automático)"); }
+  } else if (M.E_SEG0 && M.E_A2) {
+    if (M.E_P0 && M.Ciclo_Fin && M.CI) {
+      M.E_A1 = true; M.E_A2 = false; M.Ciclo_Fin = false;
+      logEv("FC2: A2 -> A1 (Ciclo completado limpiamente)");
+    }
+  } else if (M.E_SEG0 && M.E_F4) {
+    if (!M.Sel_F4) {
+      M.E_A6 = true; M.E_F4 = false;
+      logEv("FC2: F4 -> A6 AUTOMÁTICO (Retorno a condiciones iniciales tras salir de Manual)");
+    }
+  } else if (M.E_SEG0 && M.E_A6) {
+    if (M.CI) {
+      M.E_A1 = true; M.E_A6 = false;
+      M.E_P1 = M.E_P2 = M.E_P3 = M.E_P3B = M.E_P4A = M.E_P4B = M.E_P5 = M.E_P6 = M.E_P7 = false;
+      M.E_P0 = true;
+      logEv("FC2: A6 -> A1 (Homing completado, estación lista en origen)");
+    }
+  }
+
+  M.Any_Prod = M.E_SEG0 && (M.E_F1 || M.E_A2 || M.E_F5);
+  M.Perm_Trans = M.E_SEG0 && (M.E_F1 || M.E_A2 || (M.E_F5 && M.FP_Marcha));
+
+  // --- FC5: TIMERS IEC & DIAGNOSTICO ---
+  M.T_Scan = M.E_P1 ? M.T_Scan + dt : 0;
+  M.T_Grip = M.E_P3 ? M.T_Grip + dt : 0;
+  M.T_Rel  = M.E_P6 ? M.T_Rel  + dt : 0;
+  M.Mov_Activo = M.E_SEG0 && !M.E_F5 && (M.E_P2 || M.E_P3B || M.E_P4A || M.E_P4B || M.E_P5 || M.E_P7 || M.E_A6);
+  M.T_WD = M.Mov_Activo ? M.T_WD + dt : 0;
+  M.MW_Codigo_Fallo = M.Fallo_Emerg ? 1 : (M.Fallo_Ext ? 2 : (M.Fallo_WD ? 3 : 0));
+
+  // --- FC3: GRAFCET DE PRODUCCION ---
+  if (M.Any_Prod && M.Perm_Trans) {
+    if (M.E_P0 && I.S_PRES && M.CI) {
+      M.E_P1 = true; M.E_P0 = false; M.Ciclo_Fin = false;
+      M.Ruta_OK = I.S_QR_OK;
+    } else if (M.E_P1 && M.T_Scan >= 1.0) {
+      M.E_P2 = true; M.E_P1 = false;
+    } else if (M.E_P2 && I.FC_Z1) {
+      M.E_P3 = true; M.E_P2 = false;
+    } else if (M.E_P3 && M.T_Grip >= 0.6) {
+      M.E_P3B = true; M.E_P3 = false;
+    } else if (M.E_P3B && !I.FC_Z1) {
+      if (M.Ruta_OK) { M.E_P4A = true; M.E_P3B = false; }
+      else { M.E_P4B = true; M.E_P3B = false; }
+    } else if ((M.E_P4A && I.FC_X1 && I.FC_Y1) || (M.E_P4B && I.FC_X0 && I.FC_Y1)) {
+      M.E_P5 = true; M.E_P4A = false; M.E_P4B = false;
+    } else if (M.E_P5 && I.FC_Z1) {
+      M.E_P6 = true; M.E_P5 = false;
+    } else if (M.E_P6 && M.T_Rel >= 0.5 && !I.FC_Z1) {
+      M.E_P7 = true; M.E_P6 = false;
+    } else if (M.E_P7 && I.FC_X0 && I.FC_Y0) {
+      M.E_P0 = true; M.E_P7 = false; M.Ciclo_Fin = true;
+    }
+  }
+  if (M.E_P1) M.Ruta_OK = I.S_QR_OK;
+
+  // Counters on rising edge of P6
+  if (M.E_P6 && !M.Prev_P6) {
+    if (M.Ruta_OK) {
+      M.MW_Cont_OK++;
+      phys.deliveredLog.push({ x: 1, y: 1, ok: true });
+      logEv(`✅ Paquete #${M.MW_Cont_OK} confirmado sensorialmente (FC_Z1) en Estiba Principal (X1,Y1)`);
+    } else {
+      M.MW_Cont_Aud++;
+      phys.deliveredLog.push({ x: 0, y: 1, ok: false });
+      logEv(`⚠️ Paquete #${M.MW_Cont_Aud} (QR ilegible) confirmado en Canastilla Auditoría (X0,Y1)`);
+    }
+    if (phys.deliveredLog.length > 10) phys.deliveredLog.shift();
+  }
+  M.Prev_P6 = M.E_P6;
+
+  // --- FC4: MODO MANUAL F4 & SALIDAS Q0.0..Q1.1 ---
+  if (M.E_SEG0 && M.E_F4 && M.FP_Rearme) {
+    M.Man_Idx = (M.Man_Idx % 7) + 1;
+  }
+  const jXPos = M.E_SEG0 && M.E_F4 && M.Man_Idx === 1 && I.S_MARCHA;
+  const jXNeg = M.E_SEG0 && M.E_F4 && M.Man_Idx === 2 && I.S_MARCHA;
+  const jYPos = M.E_SEG0 && M.E_F4 && M.Man_Idx === 3 && I.S_MARCHA;
+  const jYNeg = M.E_SEG0 && M.E_F4 && M.Man_Idx === 4 && I.S_MARCHA;
+  const jZ    = M.E_SEG0 && M.E_F4 && M.Man_Idx === 5 && I.S_MARCHA;
+  const jGrip = M.E_SEG0 && M.E_F4 && M.Man_Idx === 6 && I.S_MARCHA;
+  const jInd  = M.E_SEG0 && M.E_F4 && M.Man_Idx === 7 && I.S_MARCHA;
+
+  Q.KM_X_POS = M.E_SEG0 && (M.E_P4A || jXPos) && !I.FC_X1 && !Q.KM_X_NEG;
+  Q.KM_X_NEG = M.E_SEG0 && (M.E_P7 || (M.E_A6 && !I.FC_Z1) || jXNeg) && !I.FC_X0 && !Q.KM_X_POS;
+  Q.KM_Y_POS = M.E_SEG0 && (M.E_P4A || M.E_P4B || jYPos) && !I.FC_Y1 && !Q.KM_Y_NEG;
+  Q.KM_Y_NEG = M.E_SEG0 && (M.E_P7 || (M.E_A6 && !I.FC_Z1) || jYNeg) && !I.FC_Y0 && !Q.KM_Y_POS;
+  Q.EV_Z     = M.E_SEG0 && (M.E_P2 || M.E_P3 || M.E_P5 || jZ);
+  Q.EV_GRIP  = M.E_SEG0 && (M.E_P3 || M.E_P3B || M.E_P4A || M.E_P4B || M.E_P5 || jGrip);
+  Q.EV_IND   = M.E_SEG0 && (M.E_P1 || M.E_P2 || M.E_P3 || jInd);
+
+  Q.H_VERDE  = M.E_SEG0 && (M.E_A1 || M.E_F1 || M.E_A2);
+  Q.H_ROJO   = M.E_D1 || M.E_D2;
+  Q.H_AMBAR  = M.E_F4 || M.E_F5 || M.E_A6 || M.E_D2 || M.E_P4B;
+
+  // --- FISICA DE LA PLANTA XY + NEUMATICA ---
+  const vXY = 0.55;
+  const vZ = 1.65;
+  if (!phys.jammed) {
+    if (Q.KM_X_POS) phys.x = Math.min(1, phys.x + vXY * dt);
+    if (Q.KM_X_NEG) phys.x = Math.max(0, phys.x - vXY * dt);
+    if (Q.KM_Y_POS) phys.y = Math.min(1, phys.y + vXY * dt);
+    if (Q.KM_Y_NEG) phys.y = Math.max(0, phys.y - vXY * dt);
+  }
+  if (Q.EV_Z) phys.z = Math.min(1, phys.z + vZ * dt);
+  else phys.z = Math.max(0, phys.z - vZ * dt);
+  phys.ind = Q.EV_IND ? Math.min(1, phys.ind + 3 * dt) : Math.max(0, phys.ind - 3 * dt);
+
+  // Package pick/drop physics
+  if (Q.EV_GRIP && phys.z > 0.9 && phys.x < 0.08 && phys.y < 0.08 && phys.pkgAtInd) {
+    phys.pkgHeld = true;
+    phys.pkgAtInd = false;
+  }
+  if (!Q.EV_GRIP && phys.pkgHeld) {
+    phys.pkgHeld = false;
+  }
+}
+
+// =========================================================================
+// RENDERIZADO CANVAS 2D (PLANTA XY + CABEZAL Z + ESTIBAS BARUCOURIER)
+// =========================================================================
+const canvas = document.getElementById("plantCanvas");
+const ctx = canvas.getContext("2d");
+
+function drawPlant() {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Grid background
+  ctx.strokeStyle = "#1e293b";
+  ctx.lineWidth = 1;
+  for (let gx = 0; gx < W; gx += 30) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+  for (let gy = 0; gy < H; gy += 30) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+  const x0 = 130, x1 = 560, y0 = 315, y1 = 95;
+
+  // Frame of XY table
+  ctx.strokeStyle = "#475569"; ctx.lineWidth = 6;
+  ctx.strokeRect(x0 - 55, y1 - 50, (x1 - x0) + 110, (y0 - y1) + 100);
+
+  // Zones (Estibas)
+  function drawZone(cx, cy, title, sub, color) {
+    ctx.fillStyle = color;
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 1.5;
+    ctx.fillRect(cx - 52, cy - 34, 104, 68);
+    ctx.strokeRect(cx - 52, cy - 34, 104, 68);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "bold 11px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText(title, cx, cy - 12);
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "10px Segoe UI";
+    ctx.fillText(sub, cx, cy + 4);
+  }
+
+  drawZone(x0, y0, "INDUCCIÓN / QR", "(X0, Y0) S_PRES", "rgba(56,189,248,0.16)");
+  drawZone(x1, y1, "ESTIBA DESTINO", "(X1, Y1) QR OK", "rgba(34,197,94,0.18)");
+  drawZone(x0, y1, "AUDITORÍA QR", "(X0, Y1) Rechazo", "rgba(245,158,11,0.18)");
+  drawZone(x1, y0, "ZONA TRÁNSITO", "(X1, Y0) Aux", "rgba(100,116,139,0.12)");
+
+  // Induccion cylinder (Actuador 5)
+  const indExt = phys.ind * 24;
+  ctx.fillStyle = "#64748b";
+  ctx.fillRect(x0 - 95, y0 - 12, 34, 24);
+  ctx.fillStyle = Q.EV_IND ? "#38bdf8" : "#94a3b8";
+  ctx.fillRect(x0 - 61, y0 - 5, 10 + indExt, 10);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "10px Segoe UI"; ctx.textAlign = "left";
+  ctx.fillText("EV_IND", x0 - 96, y0 - 17);
+
+  // Package waiting at induction
+  if (phys.pkgAtInd) {
+    ctx.fillStyle = phys.pkgQrOk ? "#22c55e" : "#f59e0b";
+    ctx.fillRect(x0 - 18, y0 - 14, 36, 28);
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5;
+    ctx.strokeRect(x0 - 18, y0 - 14, 36, 28);
+    ctx.fillStyle = "#020617"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center";
+    ctx.fillText(phys.pkgQrOk ? "QR OK" : "QR ?", x0, y0 + 3);
+  }
+
+  // Scanner laser beam during P1
+  if (M.E_P1) {
+    ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x0 - 38, y0 - 30); ctx.lineTo(x0, y0); ctx.stroke();
+    ctx.fillStyle = "#fda4af"; ctx.font = "bold 10px Segoe UI"; ctx.textAlign = "center";
+    ctx.fillText("ESCANEANDO QR...", x0, y0 - 38);
+  }
+
+  // Rails X and Y
+  const px = x0 + phys.x * (x1 - x0);
+  const py = y0 - phys.y * (y0 - y1);
+
+  // Vertical bridge moving along X
+  ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(px, y1 - 45); ctx.lineTo(px, y0 + 45); ctx.stroke();
+
+  // Limit switch indicators
+  function drawSwitch(sx, sy, lbl, active) {
+    ctx.fillStyle = active ? "#22c55e" : "#334155";
+    ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = active ? "#86efac" : "#94a3b8";
+    ctx.font = "bold 10px monospace"; ctx.textAlign = "center";
+    ctx.fillText(lbl, sx, sy - 10);
+  }
+  drawSwitch(x0, y0 + 56, "FC_X0", I.FC_X0);
+  drawSwitch(x1, y0 + 56, "FC_X1", I.FC_X1);
+  drawSwitch(x1 + 74, y0, "FC_Y0", I.FC_Y0);
+  drawSwitch(x1 + 74, y1, "FC_Y1", I.FC_Y1);
+
+  // Carriage (XY head)
+  ctx.fillStyle = M.E_D1 || M.E_D2 ? "#dc2626" : "#0284c7";
+  ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 2;
+  ctx.fillRect(px - 24, py - 24, 48, 48);
+  ctx.strokeRect(px - 24, py - 24, 48, 48);
+
+  // Z cylinder depth visual ring
+  const zRadius = 8 + phys.z * 11;
+  ctx.fillStyle = I.FC_Z1 ? "#22c55e" : (Q.EV_Z ? "#facc15" : "#1e293b");
+  ctx.beginPath(); ctx.arc(px, py, zRadius, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
+
+  // Held package
+  if (phys.pkgHeld) {
+    ctx.fillStyle = M.Ruta_OK ? "#4ade80" : "#fbbf24";
+    ctx.fillRect(px - 15, py - 11, 30, 22);
+    ctx.strokeStyle = "#020617"; ctx.strokeRect(px - 15, py - 11, 30, 22);
+    ctx.fillStyle = "#020617"; ctx.font = "bold 9px monospace"; ctx.textAlign = "center";
+    ctx.fillText(M.Ruta_OK ? "OK" : "AUD", px, py + 3);
+  }
+
+  // Z-axis side gauge
+  const gx = 695, gyTop = 75, gh = 260;
+  ctx.fillStyle = "#1e293b"; ctx.fillRect(gx - 18, gyTop, 36, gh);
+  ctx.strokeStyle = "#64748b"; ctx.strokeRect(gx - 18, gyTop, 36, gh);
+  const zBarH = phys.z * (gh - 30);
+  ctx.fillStyle = Q.EV_Z ? "#38bdf8" : "#64748b";
+  ctx.fillRect(gx - 10, gyTop + 10, 20, 20 + zBarH);
+  ctx.fillStyle = Q.EV_GRIP ? "#22c55e" : "#94a3b8";
+  ctx.fillRect(gx - 14, gyTop + 28 + zBarH, 28, 10);
+  ctx.fillStyle = "#f1f5f9"; ctx.font = "bold 10px Segoe UI"; ctx.textAlign = "center";
+  ctx.fillText("EJE Z", gx, gyTop - 10);
+  ctx.fillStyle = I.FC_Z1 ? "#4ade80" : "#94a3b8";
+  ctx.fillText(I.FC_Z1 ? "FC_Z1=1" : "FC_Z1=0", gx, gyTop + gh + 16);
+  ctx.fillStyle = Q.EV_GRIP ? "#4ade80" : "#94a3b8";
+  ctx.fillText(Q.EV_GRIP ? "PINZA: ON" : "PINZA: OFF", gx, gyTop + gh + 30);
+
+  // Delivered counters visual pills inside zones
+  ctx.fillStyle = "#86efac"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
+  ctx.fillText(`Total: ${M.MW_Cont_OK}`, x1, y1 + 22);
+  ctx.fillStyle = "#fde68a";
+  ctx.fillText(`Total: ${M.MW_Cont_Aud}`, x0, y1 + 22);
+}
+
+// =========================================================================
+// ACTUALIZACION DE DOM (PILOTOS, GEMMA, GRAFCET, 14 DI / 10 DO)
+// =========================================================================
+function updateUI() {
+  document.getElementById("lampVerde").className = "lamp" + (Q.H_VERDE ? " green-on" : "");
+  document.getElementById("lampRojo").className  = "lamp" + (Q.H_ROJO ? " red-on" : "");
+  document.getElementById("lampAmbar").className = "lamp" + (Q.H_AMBAR ? " amber-on" : "");
+
+  const gStates = [
+    ["gA1", M.E_A1, "on-a"], ["gF1", M.E_F1, "on-f"], ["gA2", M.E_A2, "on-a"],
+    ["gF5", M.E_F5, "on-f"], ["gF4", M.E_F4, "on-f"], ["gA6", M.E_A6, "on-a"],
+    ["gD1", M.E_D1, "on-d"], ["gD2", M.E_D2, "on-d"]
+  ];
+  let activeG = "—";
+  gStates.forEach(([id, on, cls]) => {
+    const el = document.getElementById(id);
+    el.className = "gbox" + (on ? " " + cls : "");
+    if (on) activeG = id.slice(1);
+  });
+  document.getElementById("hdrState").textContent = `GEMMA ACTIVO: ${activeG}`;
+
+  const fMap = ["OK (MW20=0)", "EMERGENCIA (MW20=1)", "FALLO EXTERNO (MW20=2)", "WATCHDOG >8s (MW20=3)"];
+  const hf = document.getElementById("hdrFault");
+  hf.textContent = `DIAGNÓSTICO: ${fMap[M.MW_Codigo_Fallo]}`;
+  hf.style.color = M.MW_Codigo_Fallo === 0 ? "#4ade80" : "#f87171";
+
+  [["sP0",M.E_P0],["sP1",M.E_P1],["sP2",M.E_P2],["sP3",M.E_P3],["sP3B",M.E_P3B],
+   ["sP4A",M.E_P4A],["sP4B",M.E_P4B],["sP5",M.E_P5],["sP6",M.E_P6],["sP7",M.E_P7]].forEach(([id, on]) => {
+    document.getElementById(id).className = "st" + (on ? " on" : "");
+  });
+
+  document.getElementById("mOk").textContent = M.MW_Cont_OK;
+  document.getElementById("mAud").textContent = M.MW_Cont_Aud;
+  document.getElementById("mMan").textContent = M.E_F4 ? MAN_NAMES[M.Man_Idx] : "—";
+  document.getElementById("mWd").textContent = `${M.T_WD.toFixed(1)} s`;
+  document.getElementById("posLabel").textContent = `X=${Math.round(phys.x*100)}% | Y=${Math.round(phys.y*100)}% | Z=${I.FC_Z1?"ABAJO (FC_Z1)":"ARRIBA"}`;
+
+  const diItems = [
+    ["%I0.0 FC_X0", I.FC_X0], ["%I0.1 FC_X1", I.FC_X1], ["%I0.2 FC_Y0", I.FC_Y0],
+    ["%I0.3 FC_Y1", I.FC_Y1], ["%I0.4 FC_Z1", I.FC_Z1], ["%I0.5 S_PRES", I.S_PRES],
+    ["%I0.6 S_QR_OK", I.S_QR_OK], ["%I0.7 S_MARCHA", I.S_MARCHA], ["%I1.0 S_PARO (NC)", I.S_PARO],
+    ["%I1.1 S_EMERG (NC)", I.S_EMERG], ["%I1.2 S_REARME", I.S_REARME], ["%I1.3 SEL_M0", I.SEL_M0],
+    ["%I1.4 SEL_M1", I.SEL_M1], ["%I1.5 S_FALLO (NC)", I.S_FALLO]
+  ];
+  document.getElementById("diList").innerHTML = diItems.map(([k,v]) =>
+    `<div class="io-row"><span>${k}</span><span class="dot ${v?'on':''}"></span></div>`
+  ).join("");
+
+  const doItems = [
+    ["%Q0.0 KM_X_POS", Q.KM_X_POS], ["%Q0.1 KM_X_NEG", Q.KM_X_NEG],
+    ["%Q0.2 KM_Y_POS", Q.KM_Y_POS], ["%Q0.3 KM_Y_NEG", Q.KM_Y_NEG],
+    ["%Q0.4 EV_Z (Cilindro Z)", Q.EV_Z], ["%Q0.5 EV_GRIP (Pinza)", Q.EV_GRIP],
+    ["%Q0.6 EV_IND (Inducción)", Q.EV_IND], ["%Q0.7 H_VERDE", Q.H_VERDE],
+    ["%Q1.0 H_ROJO", Q.H_ROJO], ["%Q1.1 H_AMBAR", Q.H_AMBAR]
+  ];
+  document.getElementById("doList").innerHTML = doItems.map(([k,v]) =>
+    `<div class="io-row"><span>${k}</span><span class="dot ${v?'out-on':''}"></span></div>`
+  ).join("");
+}
+
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  plcScan(dt);
+  drawPlant();
+  updateUI();
+  requestAnimationFrame(loop);
+}
+
+logEv("Sistema S7-1200 inicializado en estado GEMMA A1 (Condiciones Iniciales OK). Carga una bolsa y pulsa S_MARCHA.");
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
